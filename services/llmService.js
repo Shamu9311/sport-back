@@ -4,6 +4,8 @@ import { GoogleGenerativeAI } from "@google/generative-ai";
 
 // Determinar el proveedor de LLM a utilizar
 const LLM_PROVIDER = process.env.LLM_PROVIDER || 'openai'; // Valor por defecto: OpenAI
+/** Modelo Gemini para las explicaciones (Evidence RAG) y el flujo legado. Se puede fijar con GEMINI_MODEL. */
+export const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 
 // Variables para los clientes LLM
 let openaiClient = null;
@@ -35,8 +37,9 @@ if (LLM_PROVIDER === 'gemini' || LLM_PROVIDER === 'both') {
     if (hasGeminiKey) {
         try {
             geminiClient = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-            // Usando un modelo Gemini compatible con la API actual
-            geminiModel = geminiClient.getGenerativeModel({ model: "gemini-2.5-flash-lite" });
+            // Modelo de explicaciones desde el 2026-12-02: gemini-3.5-flash-lite. gemini-2.5-flash-lite ya no está
+            // disponible para proyectos nuevos de Google AI Studio (404). Los embeddings siguen en gemini-embedding-001.
+            geminiModel = geminiClient.getGenerativeModel({ model: GEMINI_MODEL });
             console.log('Gemini client initialized successfully');
         } catch (error) {
             console.error('Error initializing Gemini client:', error);

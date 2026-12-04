@@ -152,7 +152,7 @@ export async function ingestManifest(client, manifest, { sha256 = null, allowExa
     'dose_unit', 'dose_relative', 'frequency', 'duration_protocol', 'timing_context', 'timing_details',
     'timing_evidence_strength', 'conditions', 'outcome', 'effect_direction', 'effect_size', 'effect_size_value',
     'effect_size_metric', 'statistical_significance', 'result_summary', 'practical_interpretation', 'limitations',
-    'evidence_strength', 'conflict_of_interest_notes', 'review_status',
+    'evidence_strength', 'conflict_of_interest_notes', 'review_status', 'comparator', 'outcome_domain',
   ];
   const claimIds = new Map();
   for (const claim of manifest.claims || []) {

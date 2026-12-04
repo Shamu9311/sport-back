@@ -1,3 +1,5 @@
+> **Documento histórico.** Describe un estado anterior del proyecto (MariaDB/MySQL, flujo con un número fijo de recomendaciones). La implementación vigente usa PostgreSQL/Supabase y Evidence RAG como flujo principal: ver `docs/EVIDENCE_RAG.md` y `data/evidence/README.md` §7.
+
 # TEST_IMPLEMENTATION_REPORT.md
 
 Informe de implementación y ejecución de la suite de pruebas para la tesis (SportBack-funcionalBack + Sport-Funcional).

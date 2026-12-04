@@ -1,0 +1,1300 @@
+{
+  "generated_at": "2026-12-02T02:39:27.370Z",
+  "counts": {
+    "fuentes": 26,
+    "fuentes_reviewed": 26,
+    "fuentes_fabricante": 12,
+    "claims": 71,
+    "claims_reviewed": 71,
+    "claims_con_comparator": 5,
+    "claims_con_outcome_domain": 27,
+    "chunks": 55,
+    "chunks_con_embedding_vigente": 55,
+    "productos_activos": 50,
+    "embeddings_producto": 50,
+    "ingredientes": 38,
+    "filas_composicion": 205,
+    "revisiones_ingredientes_pendientes": 13,
+    "recomendaciones": 85,
+    "recomendaciones_legacy": 81,
+    "recomendaciones_evidence_rag": 4,
+    "migraciones": 18
+  },
+  "sources": [
+    {
+      "source_key": "hearris-2022-120g-cho-forms",
+      "title": "13C-glucose-fructose labelling reveals comparable exogenous CHO oxidation during exercise when consuming 120 g/h in fluid, gel, jelly chew or co-ingestion",
+      "source_type": "crossover_trial",
+      "source_category": "scientific_evidence",
+      "evidence_level": "C",
+      "year": 2022,
+      "doi": "10.1152/japplphysiol.00091.2022",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35446596/",
+      "review_status": "reviewed",
+      "claims": 3,
+      "claims_reviewed": 3,
+      "chunks": 3
+    },
+    {
+      "source_key": "martinho-2022-bcaa-systematic-review",
+      "title": "Oral Branched-Chain Amino Acids Supplementation in Athletes: A Systematic Review",
+      "source_type": "systematic_review",
+      "source_category": "scientific_evidence",
+      "evidence_level": "A",
+      "year": 2022,
+      "doi": "10.3390/nu14194002",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9571679/",
+      "review_status": "reviewed",
+      "claims": 2,
+      "claims_reviewed": 2,
+      "chunks": 2
+    },
+    {
+      "source_key": "obrien-rowlands-2011-fructose-maltodextrin",
+      "title": "Fructose-maltodextrin ratio in a carbohydrate-electrolyte solution differentially affects exogenous carbohydrate oxidation rate, gut comfort, and performance",
+      "source_type": "crossover_trial",
+      "source_category": "scientific_evidence",
+      "evidence_level": "B",
+      "year": 2011,
+      "doi": "10.1152/ajpgi.00419.2010",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21071509/",
+      "review_status": "reviewed",
+      "claims": 2,
+      "claims_reviewed": 2,
+      "chunks": 2
+    },
+    {
+      "source_key": "peeling-2023-vitamins-minerals-athletes",
+      "title": "Considerations for the Consumption of Vitamin and Mineral Supplements in Athlete Populations",
+      "source_type": "narrative_review",
+      "source_category": "scientific_evidence",
+      "evidence_level": "C",
+      "year": 2023,
+      "doi": "10.1007/s40279-023-01875-4",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10721676/",
+      "review_status": "reviewed",
+      "claims": 3,
+      "claims_reviewed": 3,
+      "chunks": 2
+    },
+    {
+      "source_key": "vitale-getzin-2019-endurance-nutrition",
+      "title": "Nutrition and Supplement Update for the Endurance Athlete: Review and Recommendations",
+      "source_type": "narrative_review",
+      "source_category": "scientific_evidence",
+      "evidence_level": "C",
+      "year": 2019,
+      "doi": "10.3390/nu11061289",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6628334/",
+      "review_status": "reviewed",
+      "claims": 3,
+      "claims_reviewed": 3,
+      "chunks": 2
+    },
+    {
+      "source_key": "ais-bcaa-group-c",
+      "title": "AIS Sports Supplement Framework: Branched-chain amino acids (BCAA) / Leucine — Group C",
+      "source_type": "official_framework",
+      "source_category": "official_guideline",
+      "evidence_level": "A",
+      "year": null,
+      "doi": null,
+      "url": "https://www.ausport.gov.au/ais/nutrition/supplements/group_c",
+      "review_status": "reviewed",
+      "claims": 1,
+      "claims_reviewed": 1,
+      "chunks": 1
+    },
+    {
+      "source_key": "ais-electrolyte-supplements",
+      "title": "AIS Sports Supplement Framework: Electrolyte Replacement Supplements (Group A)",
+      "source_type": "official_framework",
+      "source_category": "official_guideline",
+      "evidence_level": "A",
+      "year": null,
+      "doi": null,
+      "url": "https://www.ausport.gov.au/ais/nutrition/supplements/group_a/sports-foods2/electrolyte-supplement2",
+      "review_status": "reviewed",
+      "claims": 2,
+      "claims_reviewed": 2,
+      "chunks": 2
+    },
+    {
+      "source_key": "ais-sports-drinks",
+      "title": "AIS Sports Supplement Framework: Sports Drinks (Group A)",
+      "source_type": "official_framework",
+      "source_category": "official_guideline",
+      "evidence_level": "A",
+      "year": null,
+      "doi": null,
+      "url": "https://www.ausport.gov.au/ais/nutrition/supplements/group_a/sports-foods2/sports-drink",
+      "review_status": "reviewed",
+      "claims": 4,
+      "claims_reviewed": 4,
+      "chunks": 3
+    },
+    {
+      "source_key": "ais-sports-gels",
+      "title": "AIS Sports Supplement Framework: Sports Gels (Group A)",
+      "source_type": "official_framework",
+      "source_category": "official_guideline",
+      "evidence_level": "A",
+      "year": null,
+      "doi": null,
+      "url": "https://www.ausport.gov.au/ais/nutrition/supplements/group_a/sports-foods2/sports-gels",
+      "review_status": "reviewed",
+      "claims": 4,
+      "claims_reviewed": 4,
+      "chunks": 3
+    },
+    {
+      "source_key": "guest-2021-issn-caffeine",
+      "title": "International society of sports nutrition position stand: caffeine and exercise performance",
+      "source_type": "position_stand",
+      "source_category": "official_guideline",
+      "evidence_level": "A",
+      "year": 2021,
+      "doi": "10.1186/s12970-020-00383-4",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7777221/",
+      "review_status": "reviewed",
+      "claims": 4,
+      "claims_reviewed": 4,
+      "chunks": 4
+    },
+    {
+      "source_key": "jager-2017-issn-protein",
+      "title": "International Society of Sports Nutrition Position Stand: protein and exercise",
+      "source_type": "position_stand",
+      "source_category": "official_guideline",
+      "evidence_level": "A",
+      "year": 2017,
+      "doi": "10.1186/s12970-017-0177-8",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/",
+      "review_status": "reviewed",
+      "claims": 3,
+      "claims_reviewed": 3,
+      "chunks": 2
+    },
+    {
+      "source_key": "kerksick-2017-issn-nutrient-timing",
+      "title": "International society of sports nutrition position stand: nutrient timing",
+      "source_type": "position_stand",
+      "source_category": "official_guideline",
+      "evidence_level": "A",
+      "year": 2017,
+      "doi": "10.1186/s12970-017-0189-4",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5596471/",
+      "review_status": "reviewed",
+      "claims": 3,
+      "claims_reviewed": 3,
+      "chunks": 3
+    },
+    {
+      "source_key": "kreider-2017-issn-creatine",
+      "title": "International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation in exercise, sport, and medicine",
+      "source_type": "position_stand",
+      "source_category": "official_guideline",
+      "evidence_level": "A",
+      "year": 2017,
+      "doi": "10.1186/s12970-017-0173-z",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5469049/",
+      "review_status": "reviewed",
+      "claims": 2,
+      "claims_reviewed": 2,
+      "chunks": 2
+    },
+    {
+      "source_key": "maughan-2018-ioc-supplements",
+      "title": "IOC consensus statement: dietary supplements and the high-performance athlete",
+      "source_type": "consensus",
+      "source_category": "official_guideline",
+      "evidence_level": "A",
+      "year": 2018,
+      "doi": "10.1136/bjsports-2018-099027",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5867441/",
+      "review_status": "reviewed",
+      "claims": 3,
+      "claims_reviewed": 3,
+      "chunks": 3
+    },
+    {
+      "source_key": "sis-advanced-multivitamin-current",
+      "title": "Science in Sport — Advanced Multivitamin (current product page)",
+      "source_type": "manufacturer_specification",
+      "source_category": "manufacturer_specification",
+      "evidence_level": null,
+      "year": null,
+      "doi": null,
+      "url": "https://www.scienceinsport.com/shop-sis/health-supplements/advanced-multivitamin",
+      "review_status": "reviewed",
+      "claims": 8,
+      "claims_reviewed": 8,
+      "chunks": 2
+    },
+    {
+      "source_key": "sis-beta-fuel-80-current",
+      "title": "Science in Sport — BETA Fuel 80 (current product page)",
+      "source_type": "manufacturer_specification",
+      "source_category": "manufacturer_specification",
+      "evidence_level": null,
+      "year": null,
+      "doi": null,
+      "url": "https://www.scienceinsport.com/shop-sis/all-products/beta-fuel-80",
+      "review_status": "reviewed",
+      "claims": 2,
+      "claims_reviewed": 2,
+      "chunks": 2
+    },
+    {
+      "source_key": "sis-beta-fuel-chews-current",
+      "title": "Science in Sport — BETA Fuel Energy Chews (current product page)",
+      "source_type": "manufacturer_specification",
+      "source_category": "manufacturer_specification",
+      "evidence_level": null,
+      "year": null,
+      "doi": null,
+      "url": "https://www.scienceinsport.com/eu/beta-fuel-energy-chews-sis",
+      "review_status": "reviewed",
+      "claims": 2,
+      "claims_reviewed": 2,
+      "chunks": 2
+    },
+    {
+      "source_key": "sis-beta-fuel-gel-current",
+      "title": "Science in Sport — BETA Fuel Energy Gel (current product page)",
+      "source_type": "manufacturer_specification",
+      "source_category": "manufacturer_specification",
+      "evidence_level": null,
+      "year": null,
+      "doi": null,
+      "url": "https://www.scienceinsport.com/shop-sis/all-products/beta-fuel-gel-pack",
+      "review_status": "reviewed",
+      "claims": 2,
+      "claims_reviewed": 2,
+      "chunks": 2
+    },
+    {
+      "source_key": "sis-beta-fuel-nootropics-current",
+      "title": "Science in Sport — BETA Fuel + Nootropics (current product page)",
+      "source_type": "manufacturer_specification",
+      "source_category": "manufacturer_specification",
+      "evidence_level": null,
+      "year": null,
+      "doi": null,
+      "url": "https://www.scienceinsport.com/beta-fuel-nootropics-pack",
+      "review_status": "reviewed",
+      "claims": 5,
+      "claims_reviewed": 5,
+      "chunks": 2
+    },
+    {
+      "source_key": "sis-go-electrolyte-powder-current",
+      "title": "Science in Sport — GO Electrolyte Powder (current product page)",
+      "source_type": "manufacturer_specification",
+      "source_category": "manufacturer_specification",
+      "evidence_level": null,
+      "year": null,
+      "doi": null,
+      "url": "https://www.scienceinsport.com/sis-go-electrolyte-powder",
+      "review_status": "reviewed",
+      "claims": 2,
+      "claims_reviewed": 2,
+      "chunks": 2
+    },
+    {
+      "source_key": "sis-go-energy-bakes-current",
+      "title": "Science in Sport — GO Energy Bakes (current product page)",
+      "source_type": "manufacturer_specification",
+      "source_category": "manufacturer_specification",
+      "evidence_level": null,
+      "year": null,
+      "doi": null,
+      "url": "https://www.scienceinsport.com/catalog/product/view/id/3516/s/sis-go-energy-bakes-12-pack-lemon/category/1894/www.scienceinsport.com/fuel-method",
+      "review_status": "reviewed",
+      "claims": 1,
+      "claims_reviewed": 1,
+      "chunks": 1
+    },
+    {
+      "source_key": "sis-go-energy-bar-current",
+      "title": "Science in Sport — GO Energy Bar Mini (current product page)",
+      "source_type": "manufacturer_specification",
+      "source_category": "manufacturer_specification",
+      "evidence_level": null,
+      "year": null,
+      "doi": null,
+      "url": "https://www.scienceinsport.com/eu/shop-sis/energy-hydration/go-energy-bars/go-energy-mini-30-bar",
+      "review_status": "reviewed",
+      "claims": 1,
+      "claims_reviewed": 1,
+      "chunks": 1
+    },
+    {
+      "source_key": "sis-go-hydro-current",
+      "title": "Science in Sport — GO Hydro Tablets (current EU product page)",
+      "source_type": "manufacturer_specification",
+      "source_category": "manufacturer_specification",
+      "evidence_level": null,
+      "year": null,
+      "doi": null,
+      "url": "https://www.scienceinsport.com/eu/go-hydro-tablets-sis",
+      "review_status": "reviewed",
+      "claims": 1,
+      "claims_reviewed": 1,
+      "chunks": 1
+    },
+    {
+      "source_key": "sis-immune-tablets-current",
+      "title": "Science in Sport — IMMUNE Tablets (current product page)",
+      "source_type": "manufacturer_specification",
+      "source_category": "manufacturer_specification",
+      "evidence_level": null,
+      "year": null,
+      "doi": null,
+      "url": "https://www.scienceinsport.com/orange-immune-tablets",
+      "review_status": "reviewed",
+      "claims": 4,
+      "claims_reviewed": 4,
+      "chunks": 2
+    },
+    {
+      "source_key": "sis-rego-rapid-recovery-current",
+      "title": "Science in Sport — REGO Rapid Recovery (current EU product page)",
+      "source_type": "manufacturer_specification",
+      "source_category": "manufacturer_specification",
+      "evidence_level": null,
+      "year": null,
+      "doi": null,
+      "url": "https://www.scienceinsport.com/eu/rego-rapid-recovery-chocolate-1-6kg",
+      "review_status": "reviewed",
+      "claims": 2,
+      "claims_reviewed": 2,
+      "chunks": 2
+    },
+    {
+      "source_key": "sis-rego-rapid-recovery-plus-current",
+      "title": "Science in Sport — REGO Rapid Recovery+ (official range page)",
+      "source_type": "manufacturer_specification",
+      "source_category": "manufacturer_specification",
+      "evidence_level": null,
+      "year": null,
+      "doi": null,
+      "url": "https://www.scienceinsport.com/eu/rego-recovery-range-sis",
+      "review_status": "reviewed",
+      "claims": 2,
+      "claims_reviewed": 2,
+      "chunks": 2
+    }
+  ],
+  "claims": [
+    {
+      "source_key": "ais-bcaa-group-c",
+      "claim_key": "ais-bcaa-insufficient",
+      "claim_type": "efficacy",
+      "sujeto": "bcaa",
+      "timing_context": [
+        "not_specified"
+      ],
+      "dmin": null,
+      "dmax": null,
+      "dose_unit": null,
+      "effect_direction": "insufficient",
+      "comparator": null,
+      "outcome_domain": null,
+      "evidence_strength": "A",
+      "review_status": "reviewed",
+      "conditions": {}
+    },
+    {
+      "source_key": "ais-electrolyte-supplements",
+      "claim_key": "ais-sodium-500-700mgl",
+      "claim_type": "dosage_guideline",
+      "sujeto": "sodium",
+      "timing_context": [
+        "during"
+      ],
+      "dmin": 500,
+      "dmax": 700,
+      "dose_unit": "mg/L",
+      "effect_direction": "mixed",
+      "comparator": null,
+      "outcome_domain": "hydration",
+      "evidence_strength": "C",
+      "review_status": "reviewed",
+      "conditions": {}
+    },
+    {
+      "source_key": "ais-electrolyte-supplements",
+      "claim_key": "ais-sodium-contextual-timing",
+      "claim_type": "timing_guideline",
+      "sujeto": "sodium",
+      "timing_context": [
+        "pre",
+        "during",
+        "post"
+      ],
+      "dmin": null,
+      "dmax": null,
+      "dose_unit": null,
+      "effect_direction": "positive",
+      "comparator": null,
+      "outcome_domain": "hydration",
+      "evidence_strength": "A",
+      "review_status": "reviewed",
+      "conditions": {
+        "notes": "Especialmente relevante en calor, sudoración prolongada o pérdidas elevadas; individualizar. sweat_loss=high se evalúa con el sweat_level=alto declarado en el perfil: es un proxy práctico de pérdidas elevadas por sudor, NO una medición de la concentración de sodio del sudor ni equivale a \"salty sweat\" (que el perfil actual no registra).",
+        "any_of": [
+          {
+            "environment": [
+              "heat"
+            ]
+          },
+          {
+            "sweat_loss": [
+              "high"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "source_key": "ais-sports-drinks",
+      "claim_key": "ais-drink-carb-1-2_5h",
+      "claim_type": "dosage_guideline",
+      "sujeto": "carbohydrate",
+      "timing_context": [
+        "during"
+      ],
+      "dmin": 30,
+      "dmax": 60,
+      "dose_unit": "g/h",
+      "effect_direction": "positive",
+      "comparator": null,
+      "outcome_domain": "performance",
+      "evidence_strength": "A",
+      "review_status": "reviewed",
+      "conditions": {
+        "exercise_type": [
+          "endurance",
+          "intermittent"
+        ],
+        "max_exercise_minutes": 150,
+        "min_exercise_minutes": 60
+      }
+    },
+    {
+      "source_key": "ais-sports-drinks",
+      "claim_key": "ais-drink-carb-45-75-small",
+      "claim_type": "dosage_guideline",
+      "sujeto": "carbohydrate",
+      "timing_context": [
+        "during"
+      ],
+      "dmin": null,
+      "dmax": null,
+      "dose_unit": null,
+      "effect_direction": "positive",
+      "comparator": null,
+      "outcome_domain": "performance",
+      "evidence_strength": null,
+      "review_status": "reviewed",
+      "conditions": {
+        "intensity": [
+          "high"
+        ],
+        "exercise_type": [
+          "endurance",
+          "intermittent"
+        ],
+        "max_exercise_minutes": 75,
+        "min_exercise_minutes": 45
+      }
+    },
+    {
+      "source_key": "ais-sports-drinks",
+      "claim_key": "ais-drink-carb-ultra",
+      "claim_type": "dosage_guideline",
+      "sujeto": "carbohydrate",
+      "timing_context": [
+        "during"
+      ],
+      "dmin": null,
+      "dmax": 90,
+      "dose_unit": "g/h",
+      "effect_direction": "positive",
+      "comparator": null,
+      "outcome_domain": "performance",
+      "evidence_strength": "A",
+      "review_status": "reviewed",
+      "conditions": {
+        "notes": "AIS expresa el umbral como >2.5–3 h; individualizar y practicar tolerancia.",
+        "exercise_type": [
+          "endurance"
+        ],
+        "min_exclusive": true,
+        "min_exercise_minutes": 150
+      }
+    },
+    {
+      "source_key": "ais-sports-drinks",
+      "claim_key": "ais-drink-timing",
+      "claim_type": "timing_guideline",
+      "sujeto": "carbohydrate",
+      "timing_context": [
+        "pre",
+        "during",
+        "post"
+      ],
+      "dmin": null,
+      "dmax": null,
+      "dose_unit": null,
+      "effect_direction": "positive",
+      "comparator": null,
+      "outcome_domain": null,
+      "evidence_strength": "A",
+      "review_status": "reviewed",
+      "conditions": {}
+    },
+    {
+      "source_key": "ais-sports-gels",
+      "claim_key": "ais-gel-carb-1-2_5h",
+      "claim_type": "dosage_guideline",
+      "sujeto": "carbohydrate",
+      "timing_context": [
+        "during"
+      ],
+      "dmin": 30,
+      "dmax": 60,
+      "dose_unit": "g/h",
+      "effect_direction": "positive",
+      "comparator": null,
+      "outcome_domain": "performance",
+      "evidence_strength": "A",
+      "review_status": "reviewed",
+      "conditions": {
+        "exercise_type": [
+          "endurance",
+          "intermittent"
+        ],
+        "max_exercise_minutes": 150,
+        "min_exercise_minutes": 60
+      }
+    },
+    {
+      "source_key": "ais-sports-gels",
+      "claim_key": "ais-gel-carb-45-75-small",
+      "claim_type": "dosage_guideline",
+      "sujeto": "carbohydrate",
+      "timing_context": [
+        "during"
+      ],
+      "dmin": null,
+      "dmax": null,
+      "dose_unit": null,
+      "effect_direction": "positive",
+      "comparator": null,
+      "outcome_domain": "performance",
+      "evidence_strength": null,
+      "review_status": "reviewed",
+      "conditions": {
+        "intensity": [
+          "high"
+        ],
+        "exercise_type": [
+          "endurance",
+          "intermittent"
+        ],
+        "max_exercise_minutes": 75,
+        "min_exercise_minutes": 45
+      }
+    },
+    {
+      "source_key": "ais-sports-gels",
+      "claim_key": "ais-gel-carb-ultra",
+      "claim_type": "dosage_guideline",
+      "sujeto": "carbohydrate",
+      "timing_context": [
+        "during"
+      ],
+      "dmin": null,
+      "dmax": 90,
+      "dose_unit": "g/h",
+      "effect_direction": "positive",
+      "comparator": null,
+      "outcome_domain": "performance",
+      "evidence_strength": "A",
+      "review_status": "reviewed",
+      "conditions": {
+        "exercise_type": [
+          "endurance"
+        ],
+        "min_exclusive": true,
+        "min_exercise_minutes": 150
+      }
+    },
+    {
+      "source_key": "ais-sports-gels",
+      "claim_key": "ais-gel-pre",
+      "claim_type": "timing_guideline",
+      "sujeto": "carbohydrate",
+      "timing_context": [
+        "pre"
+      ],
+      "dmin": null,
+      "dmax": null,
+      "dose_unit": null,
+      "effect_direction": "positive",
+      "comparator": null,
+      "outcome_domain": null,
+      "evidence_strength": "A",
+      "review_status": "reviewed",
+      "conditions": {}
+    },
+    {
+      "source_key": "guest-2021-issn-caffeine",
+      "claim_key": "caffeine-3-6mgkg-pre",
+      "claim_type": "dosage_guideline",
+      "sujeto": "caffeine",
+      "timing_context": [
+        "pre"
+      ],
+      "dmin": 3,
+      "dmax": 6,
+      "dose_unit": "mg/kg",
+      "effect_direction": "positive",
+      "comparator": null,
+      "outcome_domain": "performance",
+      "evidence_strength": "A",
+      "review_status": "reviewed",
+      "conditions": {
+        "exercise_type": [
+          "any"
+        ]
+      }
+    },
+    {
+      "source_key": "guest-2021-issn-caffeine",
+      "claim_key": "caffeine-endurance-efficacy",
+      "claim_type": "efficacy",
+      "sujeto": "caffeine",
+      "timing_context": [
+        "pre",
+        "flexible"
+      ],
+      "dmin": null,
+      "dmax": null,
+      "dose_unit": null,
+      "effect_direction": "positive",
+      "comparator": null,
+      "outcome_domain": "performance",
+      "evidence_strength": "A",
+      "review_status": "reviewed",
+      "conditions": {
+        "exercise_type": [
+          "endurance"
+        ]
+      }
+    },
+    {
+      "source_key": "guest-2021-issn-caffeine",
+      "claim_key": "caffeine-gels-chews",
+      "claim_type": "efficacy",
+      "sujeto": "caffeine",
+      "timing_context": [
+        "not_specified"
+      ],
+      "dmin": null,
+      "dmax": null,
+      "dose_unit": null,
+      "effect_direction": "positive",
+      "comparator": null,
+      "outcome_domain": null,
+      "evidence_strength": "A",
+      "review_status": "reviewed",
+      "conditions": {}
+    },
+    {
+      "source_key": "guest-2021-issn-caffeine",
+      "claim_key": "caffeine-minimal-effective-dose",
+      "claim_type": "dosage_guideline",
+      "sujeto": "caffeine",
+      "timing_context": [
+        "not_specified"
+      ],
+      "dmin": 2,
+      "dmax": 3,
+      "dose_unit": "mg/kg",
+      "effect_direction": "positive",
+      "comparator": null,
+      "outcome_domain": "performance",
+      "evidence_strength": "C",
+      "review_status": "reviewed",
+      "conditions": {}
+    },
+    {
+      "source_key": "hearris-2022-120g-cho-forms",
+      "claim_key": "120g-form-performance-neutral",
+      "claim_type": "efficacy",
+      "sujeto": "maltodextrin_fructose_1_0_8",
+      "timing_context": [
+        "during"
+      ],
+      "dmin": 120,
+      "dmax": null,
+      "dose_unit": "g/h",
+      "effect_direction": "neutral",
+      "comparator": "other_form",
+      "outcome_domain": "performance",
+      "evidence_strength": "C",
+      "review_status": "reviewed",
+      "conditions": {
+        "exercise_type": [
+          "endurance"
+        ]
+      }
+    },
+    {
+      "source_key": "hearris-2022-120g-cho-forms",
+      "claim_key": "120g-forms-oxidation-neutral",
+      "claim_type": "efficacy",
+      "sujeto": "maltodextrin_fructose_1_0_8",
+      "timing_context": [
+        "during"
+      ],
+      "dmin": 120,
+      "dmax": null,
+      "dose_unit": "g/h",
+      "effect_direction": "neutral",
+      "comparator": "other_form",
+      "outcome_domain": "metabolic",
+      "evidence_strength": "C",
+      "review_status": "reviewed",
+      "conditions": {
+        "exercise_type": [
+          "endurance"
+        ]
+      }
+    },
+    {
+      "source_key": "hearris-2022-120g-cho-forms",
+      "claim_key": "120g-gi-tolerance",
+      "claim_type": "safety",
+      "sujeto": "maltodextrin_fructose_1_0_8",
+      "timing_context": [
+        "during"
+      ],
+      "dmin": 120,
+      "dmax": null,
+      "dose_unit": "g/h",
+      "effect_direction": "positive",
+      "comparator": "other_form",
+      "outcome_domain": "gi_tolerance",
+      "evidence_strength": "C",
+      "review_status": "reviewed",
+      "conditions": {
+        "exercise_type": [
+          "endurance"
+        ]
+      }
+    },
+    {
+      "source_key": "jager-2017-issn-protein",
+      "claim_key": "protein-daily-1_4-2_0",
+      "claim_type": "dosage_guideline",
+      "sujeto": "protein",
+      "timing_context": [
+        "daily_chronic"
+      ],
+      "dmin": 1.4,
+      "dmax": 2,
+      "dose_unit": "g/kg/day",
+      "effect_direction": "positive",
+      "comparator": null,
+      "outcome_domain": "body_composition",
+      "evidence_strength": "A",
+      "review_status": "reviewed",
+      "conditions": {}
+    },
+    {
+      "source_key": "jager-2017-issn-protein",
+      "claim_key": "protein-pre-post",
+      "claim_type": "timing_guideline",
+      "sujeto": "protein",
+      "timing_context": [
+        "pre",
+        "post",
+        "flexible"
+      ],
+      "dmin": null,
+      "dmax": null,
+      "dose_unit": null,
+      "effect_direction": "positive",
+      "comparator": null,
+      "outcome_domain": "recovery",
+      "evidence_strength": "A",
+      "review_status": "reviewed",
+      "conditions": {
+        "exercise_type": [
+          "any"
+        ]
+      }
+    },
+    {
+      "source_key": "jager-2017-issn-protein",
+      "claim_key": "protein-serving-20-40",
+      "claim_type": "dosage_guideline",
+      "sujeto": "protein",
+      "timing_context": [
+        "daily_chronic",
+        "flexible"
+      ],
+      "dmin": 20,
+      "dmax": 40,
+      "dose_unit": "g",
+      "effect_direction": "positive",
+      "comparator": null,
+      "outcome_domain": "recovery",
+      "evidence_strength": "A",
+      "review_status": "reviewed",
+      "conditions": {}
+    },
+    {
+      "source_key": "kerksick-2017-issn-nutrient-timing",
+      "claim_key": "carbohydrate-30-60-during",
+      "claim_type": "dosage_guideline",
+      "sujeto": "carbohydrate",
+      "timing_context": [
+        "during"
+      ],
+      "dmin": 30,
+      "dmax": 60,
+      "dose_unit": "g/h",
+      "effect_direction": "positive",
+      "comparator": null,
+      "outcome_domain": "performance",
+      "evidence_strength": "A",
+      "review_status": "reviewed",
+      "conditions": {
+        "intensity": [
+          "high"
+        ],
+        "exercise_type": [
+          "endurance"
+        ],
+        "min_exercise_minutes": 60
+      }
+    },
+    {
+      "source_key": "kerksick-2017-issn-nutrient-timing",
+      "claim_key": "carbohydrate-rapid-post",
+      "claim_type": "dosage_guideline",
+      "sujeto": "carbohydrate",
+      "timing_context": [
+        "post"
+      ],
+      "dmin": 1.2,
+      "dmax": null,
+      "dose_unit": "g/kg/h",
+      "effect_direction": "positive",
+      "comparator": null,
+      "outcome_domain": "recovery",
+      "evidence_strength": "A",
+      "review_status": "reviewed",
+      "conditions": {
+        "notes": "Aplicable cuando se requiere recuperación rápida de glucógeno (<4 h).",
+        "requires": [
+          "short_recovery_window"
+        ]
+      }
+    },
+    {
+      "source_key": "kerksick-2017-issn-nutrient-timing",
+      "claim_key": "protein-20-40-spaced",
+      "claim_type": "dosage_guideline",
+      "sujeto": "protein",
+      "timing_context": [
+        "daily_chronic",
+        "flexible"
+      ],
+      "dmin": 20,
+      "dmax": 40,
+      "dose_unit": "g",
+      "effect_direction": "positive",
+      "comparator": null,
+      "outcome_domain": "recovery",
+      "evidence_strength": "A",
+      "review_status": "reviewed",
+      "conditions": {}
+    },
+    {
+      "source_key": "kreider-2017-issn-creatine",
+      "claim_key": "creatine-high-intensity",
+      "claim_type": "efficacy",
+      "sujeto": "creatine_monohydrate",
+      "timing_context": [
+        "daily_chronic"
+      ],
+      "dmin": null,
+      "dmax": null,
+      "dose_unit": null,
+      "effect_direction": "positive",
+      "comparator": null,
+      "outcome_domain": null,
+      "evidence_strength": "A",
+      "review_status": "reviewed",
+      "conditions": {}
+    },
+    {
+      "source_key": "kreider-2017-issn-creatine",
+      "claim_key": "creatine-loading-maintenance",
+      "claim_type": "dosage_guideline",
+      "sujeto": "creatine_monohydrate",
+      "timing_context": [
+        "daily_chronic"
+      ],
+      "dmin": 3,
+      "dmax": 5,
+      "dose_unit": "g/day",
+      "effect_direction": "positive",
+      "comparator": null,
+      "outcome_domain": null,
+      "evidence_strength": "A",
+      "review_status": "reviewed",
+      "conditions": {}
+    },
+    {
+      "source_key": "martinho-2022-bcaa-systematic-review",
+      "claim_key": "bcaa-muscle-soreness",
+      "claim_type": "efficacy",
+      "sujeto": "bcaa",
+      "timing_context": [
+        "not_specified"
+      ],
+      "dmin": null,
+      "dmax": null,
+      "dose_unit": null,
+      "effect_direction": "positive",
+      "comparator": null,
+      "outcome_domain": null,
+      "evidence_strength": "A",
+      "review_status": "reviewed",
+      "conditions": {}
+    },
+    {
+      "source_key": "martinho-2022-bcaa-systematic-review",
+      "claim_key": "bcaa-performance-bodycomp",
+      "claim_type": "efficacy",
+      "sujeto": "bcaa",
+      "timing_context": [
+        "not_specified"
+      ],
+      "dmin": null,
+      "dmax": null,
+      "dose_unit": null,
+      "effect_direction": "neutral",
+      "comparator": null,
+      "outcome_domain": null,
+      "evidence_strength": "A",
+      "review_status": "reviewed",
+      "conditions": {}
+    },
+    {
+      "source_key": "maughan-2018-ioc-supplements",
+      "claim_key": "ioc-caffeine-before-during-low-dose",
+      "claim_type": "dosage_guideline",
+      "sujeto": "caffeine",
+      "timing_context": [
+        "pre",
+        "during"
+      ],
+      "dmin": null,
+      "dmax": 3,
+      "dose_unit": "mg/kg",
+      "effect_direction": "positive",
+      "comparator": null,
+      "outcome_domain": "performance",
+      "evidence_strength": "A",
+      "review_status": "reviewed",
+      "conditions": {
+        "co_ingestion": [
+          "carbohydrate"
+        ],
+        "exercise_type": [
+          "endurance"
+        ]
+      }
+    },
+    {
+      "source_key": "maughan-2018-ioc-supplements",
+      "claim_key": "ioc-caffeine-pre",
+      "claim_type": "dosage_guideline",
+      "sujeto": "caffeine",
+      "timing_context": [
+        "pre"
+      ],
+      "dmin": 3,
+      "dmax": 6,
+      "dose_unit": "mg/kg",
+      "effect_direction": "positive",
+      "comparator": null,
+      "outcome_domain": "performance",
+      "evidence_strength": "A",
+      "review_status": "reviewed",
+      "conditions": {
+        "exercise_type": [
+          "any"
+        ]
+      }
+    },
+    {
+      "source_key": "maughan-2018-ioc-supplements",
+      "claim_key": "ioc-creatine-maintenance",
+      "claim_type": "dosage_guideline",
+      "sujeto": "creatine_monohydrate",
+      "timing_context": [
+        "daily_chronic"
+      ],
+      "dmin": null,
+      "dmax": null,
+      "dose_unit": null,
+      "effect_direction": "positive",
+      "comparator": null,
+      "outcome_domain": null,
+      "evidence_strength": "A",
+      "review_status": "reviewed",
+      "conditions": {}
+    },
+    {
+      "source_key": "obrien-rowlands-2011-fructose-maltodextrin",
+      "claim_key": "ratio-0_8-gut-comfort",
+      "claim_type": "safety",
+      "sujeto": "maltodextrin_fructose_1_0_8",
+      "timing_context": [
+        "during"
+      ],
+      "dmin": 1.8,
+      "dmax": null,
+      "dose_unit": "g/min",
+      "effect_direction": "positive",
+      "comparator": "other_formulation",
+      "outcome_domain": "gi_tolerance",
+      "evidence_strength": "B",
+      "review_status": "reviewed",
+      "conditions": {
+        "exercise_type": [
+          "endurance"
+        ]
+      }
+    },
+    {
+      "source_key": "obrien-rowlands-2011-fructose-maltodextrin",
+      "claim_key": "ratio-0_8-oxidation",
+      "claim_type": "efficacy",
+      "sujeto": "maltodextrin_fructose_1_0_8",
+      "timing_context": [
+        "during"
+      ],
+      "dmin": 1.8,
+      "dmax": null,
+      "dose_unit": "g/min",
+      "effect_direction": "positive",
+      "comparator": "other_formulation",
+      "outcome_domain": "metabolic",
+      "evidence_strength": "B",
+      "review_status": "reviewed",
+      "conditions": {
+        "exercise_type": [
+          "endurance"
+        ]
+      }
+    },
+    {
+      "source_key": "peeling-2023-vitamins-minerals-athletes",
+      "claim_key": "micronutrients-food-first",
+      "claim_type": "usage_instruction",
+      "sujeto": null,
+      "timing_context": [
+        "not_specified"
+      ],
+      "dmin": null,
+      "dmax": null,
+      "dose_unit": null,
+      "effect_direction": "not_applicable",
+      "comparator": null,
+      "outcome_domain": null,
+      "evidence_strength": "C",
+      "review_status": "reviewed",
+      "conditions": {}
+    },
+    {
+      "source_key": "peeling-2023-vitamins-minerals-athletes",
+      "claim_key": "micronutrients-individual-assessment",
+      "claim_type": "usage_instruction",
+      "sujeto": null,
+      "timing_context": [
+        "not_specified"
+      ],
+      "dmin": null,
+      "dmax": null,
+      "dose_unit": null,
+      "effect_direction": "not_applicable",
+      "comparator": null,
+      "outcome_domain": null,
+      "evidence_strength": "C",
+      "review_status": "reviewed",
+      "conditions": {
+        "notes": "Dosis, timing, co-ingesta e interacciones dependen del nutriente y del contexto individual; la revisión no establece reglas generales."
+      }
+    },
+    {
+      "source_key": "peeling-2023-vitamins-minerals-athletes",
+      "claim_key": "micronutrients-no-automatic-supplementation",
+      "claim_type": "usage_instruction",
+      "sujeto": null,
+      "timing_context": [
+        "not_specified"
+      ],
+      "dmin": null,
+      "dmax": null,
+      "dose_unit": null,
+      "effect_direction": "not_applicable",
+      "comparator": null,
+      "outcome_domain": null,
+      "evidence_strength": "C",
+      "review_status": "reviewed",
+      "conditions": {}
+    },
+    {
+      "source_key": "vitale-getzin-2019-endurance-nutrition",
+      "claim_key": "vitale-cho-events-1-2_5h",
+      "claim_type": "dosage_guideline",
+      "sujeto": "carbohydrate",
+      "timing_context": [
+        "during"
+      ],
+      "dmin": 30,
+      "dmax": 60,
+      "dose_unit": "g/h",
+      "effect_direction": "positive",
+      "comparator": null,
+      "outcome_domain": "performance",
+      "evidence_strength": "C",
+      "review_status": "reviewed",
+      "conditions": {
+        "exercise_type": [
+          "endurance"
+        ],
+        "max_exercise_minutes": 150,
+        "min_exercise_minutes": 60
+      }
+    },
+    {
+      "source_key": "vitale-getzin-2019-endurance-nutrition",
+      "claim_key": "vitale-cho-events-gt-2_5h",
+      "claim_type": "dosage_guideline",
+      "sujeto": "carbohydrate",
+      "timing_context": [
+        "during"
+      ],
+      "dmin": 60,
+      "dmax": 70,
+      "dose_unit": "g/h",
+      "effect_direction": "positive",
+      "comparator": null,
+      "outcome_domain": "performance",
+      "evidence_strength": "C",
+      "review_status": "reviewed",
+      "conditions": {
+        "notes": "La fuente lo enmarca en competición; la app usa la intensidad alta como proxy operativo (limitación documentada). Objetivo contextual, no obligatorio.",
+        "intensity": [
+          "high"
+        ],
+        "exercise_type": [
+          "endurance"
+        ],
+        "min_exclusive": true,
+        "min_exercise_minutes": 150
+      }
+    },
+    {
+      "source_key": "vitale-getzin-2019-endurance-nutrition",
+      "claim_key": "vitale-cho-up-to-90-if-tolerated",
+      "claim_type": "dosage_guideline",
+      "sujeto": "carbohydrate",
+      "timing_context": [
+        "during"
+      ],
+      "dmin": null,
+      "dmax": 90,
+      "dose_unit": "g/h",
+      "effect_direction": "positive",
+      "comparator": null,
+      "outcome_domain": "performance",
+      "evidence_strength": "C",
+      "review_status": "reviewed",
+      "conditions": {
+        "exercise_type": [
+          "endurance"
+        ],
+        "min_exclusive": true,
+        "min_exercise_minutes": 150
+      }
+    }
+  ],
+  "migrations": [
+    {
+      "filename": "001_extensions.sql"
+    },
+    {
+      "filename": "002_core_schema.sql"
+    },
+    {
+      "filename": "003_product_embeddings_vector.sql"
+    },
+    {
+      "filename": "004_evidence_layer.sql"
+    },
+    {
+      "filename": "005_security_rls.sql"
+    },
+    {
+      "filename": "006_embedding_model_default.sql"
+    },
+    {
+      "filename": "007_unaccent_search.sql"
+    },
+    {
+      "filename": "008_ingredients.sql"
+    },
+    {
+      "filename": "009_evidence_model_v2.sql"
+    },
+    {
+      "filename": "010_evidence_views_and_rls.sql"
+    },
+    {
+      "filename": "011_usage_instruction_general.sql"
+    },
+    {
+      "filename": "012_vitamin_b_codes.sql"
+    },
+    {
+      "filename": "013_beta_fuel_product_types.sql"
+    },
+    {
+      "filename": "014_evidence_rag.sql"
+    },
+    {
+      "filename": "015_hydro_berry_sodium.sql"
+    },
+    {
+      "filename": "016_recommendation_slots.sql"
+    },
+    {
+      "filename": "017_claim_comparator_context.sql"
+    },
+    {
+      "filename": "018_beta_fuel_80_per_serving.sql"
+    }
+  ]
+}

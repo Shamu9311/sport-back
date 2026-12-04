@@ -1,0 +1,571 @@
+
+ RUN  v4.1.11 D:/Tesis app sis/SportBack-funcionalBack
+
+ ❯ test/evidence/ingredients.test.js (11 tests | 11 skipped) 1419ms
+stderr | test/evidence/ingest.test.js
+⚠️ GEMINI_API_KEY is missing. Embeddings will not work.
+
+ ❯ test/evidence/ingest.test.js (16 tests | 16 skipped) 1242ms
+(node:30696) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stderr | test/evidence/recommendationFlow.test.js
+⚠️ GEMINI_API_KEY is missing. Embeddings will not work.
+
+stderr | test/evidence/recommendationFlow.test.js
+OpenAI API key is missing or empty.
+No LLM provider available. Using fallback recommendation system.
+
+ ❯ test/evidence/recommendationFlow.test.js (14 tests | 14 skipped) 1225ms
+stderr | test/evidence/retrieval.test.js
+⚠️ GEMINI_API_KEY is missing. Embeddings will not work.
+
+ ❯ test/evidence/retrieval.test.js (10 tests | 10 skipped) 1226ms
+(node:23852) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stderr | test/integration/flows.test.js
+⚠️ GEMINI_API_KEY is missing. Embeddings will not work.
+
+stderr | test/integration/flows.test.js
+OpenAI API key is missing or empty.
+No LLM provider available. Using fallback recommendation system.
+
+ ❯ test/integration/flows.test.js (9 tests | 9 failed) 11867ms
+     × FLUJO 1: register → login → verificar JWT 1269ms
+     × FLUJO 2: login → crear perfil → consultar → actualizar 1159ms
+     × FLUJO 3: training → recomendaciones mock → exactamente 4 1141ms
+     × FLUJO 3b: editar entrenamiento regenera las 4 recomendaciones sin estados parciales 1147ms
+     × FLUJO 4: feedback negativo excluye producto en nueva sesión 1252ms
+     × FLUJO 5: catálogo → filtros → detalle completo 1189ms
+     × FLUJO 5b: la búsqueda ignora tildes y mayúsculas (unaccent + ILIKE) 1138ms
+     × FLUJO 6: recomendaciones guardadas incluyen el contexto de la sesión 1142ms
+     × devuelve 400, 401, 403, 404 y 409 cuando corresponde 1147ms
+ ❯ test/db/schema.test.js (7 tests | 7 failed) 8798ms
+     × las migraciones son idempotentes (no hay pendientes) 1880ms
+     × product_embeddings.embedding es vector(768) 1146ms
+     × existen las tablas de la capa de evidencia con vector(768) en evidence_chunks 1173ms
+     × los CHECK reemplazan a los ENUM de MariaDB 1160ms
+     × email único sin distinguir mayúsculas (como utf8mb4_general_ci) 1138ms
+     × updated_at se actualiza por trigger (ON UPDATE CURRENT_TIMESTAMP) 1152ms
+     × verificación de integridad completa sin fallos 1146ms
+(node:7592) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stderr | test/rag/vectorFlow.test.js > Flujo vectorial RAG
+⚠️ GEMINI_API_KEY is missing. Embeddings will not work.
+
+stderr | test/rag/vectorFlow.test.js > Flujo vectorial RAG
+OpenAI API key is missing or empty.
+No LLM provider available. Using fallback recommendation system.
+
+stderr | test/rag/vectorFlow.test.js > Flujo SQL alternativo (USE_VECTOR_SEARCH=false)
+⚠️ GEMINI_API_KEY is missing. Embeddings will not work.
+
+stderr | test/rag/vectorFlow.test.js > Flujo SQL alternativo (USE_VECTOR_SEARCH=false)
+OpenAI API key is missing or empty.
+No LLM provider available. Using fallback recommendation system.
+
+stderr | test/rag/vectorFlow.test.js
+⚠️ GEMINI_API_KEY is missing. Embeddings will not work.
+
+stderr | test/rag/vectorFlow.test.js
+OpenAI API key is missing or empty.
+No LLM provider available. Using fallback recommendation system.
+
+ ❯ test/rag/vectorFlow.test.js (4 tests | 4 failed) 7148ms
+     × construye embedding de perfil de 768 dimensiones 1261ms
+     × recupera embeddings de productos y calcula similitud coseno 1156ms
+     × flujo completo vectorial persiste 4 recomendaciones 1141ms
+     × genera recomendaciones usando recuperación SQL 1257ms
+(node:29052) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stderr | test/security/security.test.js
+⚠️ GEMINI_API_KEY is missing. Embeddings will not work.
+
+stderr | test/security/security.test.js
+OpenAI API key is missing or empty.
+No LLM provider available. Using fallback recommendation system.
+
+ ❯ test/security/security.test.js (9 tests | 9 failed) 11866ms
+     × endpoint protegido sin JWT devuelve 401 1278ms
+     × JWT inválido devuelve 401 1154ms
+     × acceso a perfil de otro usuario devuelve 403 1164ms
+     × acceso a sesión de otro usuario devuelve 403 1148ms
+     × rate limiting en login tras múltiples intentos 1152ms
+     × payloads SQLi no destruyen tablas 1234ms
+     × cabeceras Helmet presentes 1148ms
+     × body JSON mayor a 100kb devuelve 413 1156ms
+     × token expirado devuelve 401 1182ms
+(node:18020) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stderr | test/unit/feedback.test.js > Feedback - unitarias con BD de test
+Error en register: error: (ENOTFOUND) tenant/user postgres.[proyecto-redactado] not found
+    at D:\Tesis app sis\SportBack-funcionalBack\node_modules\pg-pool\index.js:45:11
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at Function.findByEmail (D:/Tesis app sis/SportBack-funcionalBack/models/userModel.js:10:22)
+    at register (D:/Tesis app sis/SportBack-funcionalBack/controllers/authController.js:29:26) {
+  length: 84,
+  severity: 'FATAL',
+  code: 'XX000',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: undefined,
+  line: undefined,
+  routine: undefined
+}
+
+stderr | test/unit/feedback.test.js
+⚠️ GEMINI_API_KEY is missing. Embeddings will not work.
+
+stderr | test/unit/feedback.test.js
+OpenAI API key is missing or empty.
+No LLM provider available. Using fallback recommendation system.
+
+ ❯ test/unit/feedback.test.js (4 tests | 4 skipped) 2732ms
+ ❯ test/rag/pgvectorSearch.test.js (7 tests | 6 failed) 8603ms
+     × un producto es su propio vecino más cercano (similitud ≈ 1) 1371ms
+     × ordena por similitud descendente y coincide con el coseno calculado en JS 1167ms
+     × respeta topK y devuelve ids por defecto 1153ms
+     × excluye productos (feedback negativo) dentro de la consulta SQL 1204ms
+     × limita la búsqueda a un pool de candidatos 1327ms
+     × ignora productos inactivos 1148ms
+(node:29124) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:26008) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 10 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/evidence/ingest.test.js > Ingesta de evidencia (idempotencia, duplicados, relaciones)
+error: (ENOTFOUND) tenant/user postgres.[proyecto-redactado] not found
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ resetEvidenceAndIngredients test/evidence/helpers.js:31:3
+     29| export async function resetEvidenceAndIngredients() {
+     30|   if (process.env.NODE_ENV !== 'test') throw new Error('Solo en NODE_E…
+     31|   await pool.query(`TRUNCATE evidence_ingest_runs, product_evidence, e…
+       |   ^
+     32|                     evidence_chunks, evidence_sources, ingredient_mapp…
+     33|                     product_ingredients, formulation_ingredients, form…
+ ❯ test/evidence/ingest.test.js:18:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/46]⎯
+
+ FAIL  test/evidence/ingredients.test.js > Migración 008 y normalización de ingredientes
+error: (ENOTFOUND) tenant/user postgres.[proyecto-redactado] not found
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ resetEvidenceAndIngredients test/evidence/helpers.js:31:3
+     29| export async function resetEvidenceAndIngredients() {
+     30|   if (process.env.NODE_ENV !== 'test') throw new Error('Solo en NODE_E…
+     31|   await pool.query(`TRUNCATE evidence_ingest_runs, product_evidence, e…
+       |   ^
+     32|                     evidence_chunks, evidence_sources, ingredient_mapp…
+     33|                     product_ingredients, formulation_ingredients, form…
+ ❯ test/evidence/ingredients.test.js:16:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/46]⎯
+
+ FAIL  test/evidence/recommendationFlow.test.js [ test/evidence/recommendationFlow.test.js ]
+error: (ENOTFOUND) tenant/user postgres.[proyecto-redactado] not found
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ resetEvidenceAndIngredients test/evidence/helpers.js:31:3
+     29| export async function resetEvidenceAndIngredients() {
+     30|   if (process.env.NODE_ENV !== 'test') throw new Error('Solo en NODE_E…
+     31|   await pool.query(`TRUNCATE evidence_ingest_runs, product_evidence, e…
+       |   ^
+     32|                     evidence_chunks, evidence_sources, ingredient_mapp…
+     33|                     product_ingredients, formulation_ingredients, form…
+ ❯ test/evidence/recommendationFlow.test.js:73:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/46]⎯
+
+ FAIL  test/evidence/retrieval.test.js > Embeddings y recuperación de evidencia (servicio aislado)
+error: (ENOTFOUND) tenant/user postgres.[proyecto-redactado] not found
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ resetEvidenceAndIngredients test/evidence/helpers.js:31:3
+     29| export async function resetEvidenceAndIngredients() {
+     30|   if (process.env.NODE_ENV !== 'test') throw new Error('Solo en NODE_E…
+     31|   await pool.query(`TRUNCATE evidence_ingest_runs, product_evidence, e…
+       |   ^
+     32|                     evidence_chunks, evidence_sources, ingredient_mapp…
+     33|                     product_ingredients, formulation_ingredients, form…
+ ❯ test/evidence/retrieval.test.js:30:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/46]⎯
+
+ FAIL  test/integration/flows.test.js > Integración backend - flujos completos
+error: (ENOTFOUND) tenant/user postgres.[proyecto-redactado] not found
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ resetUserData test/db/resetTestDb.js:19:3
+     17|   }
+     18|   // TRUNCATE ... CASCADE reemplaza a SET FOREIGN_KEY_CHECKS = 0 de Ma…
+     19|   await pool.query(`TRUNCATE TABLE ${USER_DATA_TABLES.join(', ')} REST…
+       |   ^
+     20| }
+     21|
+ ❯ test/integration/flows.test.js:31:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/46]⎯
+
+ FAIL  test/rag/pgvectorSearch.test.js > Búsqueda vectorial en PostgreSQL (pgvector, distancia coseno <=>)
+error: (ENOTFOUND) tenant/user postgres.[proyecto-redactado] not found
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ test/rag/pgvectorSearch.test.js:16:5
+     14| describe('Búsqueda vectorial en PostgreSQL (pgvector, distancia coseno…
+     15|   afterAll(async () => {
+     16|     await pool.query('UPDATE products SET is_active = TRUE WHERE produ…
+       |     ^
+     17|   });
+     18|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/46]⎯
+
+ FAIL  test/rag/vectorFlow.test.js > Flujo vectorial RAG
+error: (ENOTFOUND) tenant/user postgres.[proyecto-redactado] not found
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ resetUserData test/db/resetTestDb.js:19:3
+     17|   }
+     18|   // TRUNCATE ... CASCADE reemplaza a SET FOREIGN_KEY_CHECKS = 0 de Ma…
+     19|   await pool.query(`TRUNCATE TABLE ${USER_DATA_TABLES.join(', ')} REST…
+       |   ^
+     20| }
+     21|
+ ❯ test/rag/vectorFlow.test.js:39:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/46]⎯
+
+ FAIL  test/rag/vectorFlow.test.js > Flujo SQL alternativo (USE_VECTOR_SEARCH=false)
+error: (ENOTFOUND) tenant/user postgres.[proyecto-redactado] not found
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ resetUserData test/db/resetTestDb.js:19:3
+     17|   }
+     18|   // TRUNCATE ... CASCADE reemplaza a SET FOREIGN_KEY_CHECKS = 0 de Ma…
+     19|   await pool.query(`TRUNCATE TABLE ${USER_DATA_TABLES.join(', ')} REST…
+       |   ^
+     20| }
+     21|
+ ❯ test/rag/vectorFlow.test.js:105:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/46]⎯
+
+ FAIL  test/security/security.test.js > Seguridad - controles automatizados
+error: (ENOTFOUND) tenant/user postgres.[proyecto-redactado] not found
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ resetUserData test/db/resetTestDb.js:19:3
+     17|   }
+     18|   // TRUNCATE ... CASCADE reemplaza a SET FOREIGN_KEY_CHECKS = 0 de Ma…
+     19|   await pool.query(`TRUNCATE TABLE ${USER_DATA_TABLES.join(', ')} REST…
+       |   ^
+     20| }
+     21|
+ ❯ test/security/security.test.js:25:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/46]⎯
+
+ FAIL  test/unit/feedback.test.js > Feedback - unitarias con BD de test
+AssertionError: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ createUserAndLogin test/helpers/authHelpers.js:33:30
+     31| export async function createUserAndLogin(overrides = {}) {
+     32|   const { payload, response: registerRes } = await registerUser(overri…
+     33|   expect(registerRes.status).toBe(201);
+       |                              ^
+     34|
+     35|   const loginRes = await loginUser(payload.email, payload.password);
+ ❯ test/unit/feedback.test.js:11:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/46]⎯
+
+ FAIL  test/unit/feedback.test.js > Feedback - unitarias con BD de test
+error: (ENOTFOUND) tenant/user postgres.[proyecto-redactado] not found
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ resetUserData test/db/resetTestDb.js:19:3
+     17|   }
+     18|   // TRUNCATE ... CASCADE reemplaza a SET FOREIGN_KEY_CHECKS = 0 de Ma…
+     19|   await pool.query(`TRUNCATE TABLE ${USER_DATA_TABLES.join(', ')} REST…
+       |   ^
+     20| }
+     21|
+ ❯ test/unit/feedback.test.js:21:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/46]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 35 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/db/schema.test.js > Esquema PostgreSQL migrado > las migraciones son idempotentes (no hay pendientes)
+error: (ENOTFOUND) tenant/user postgres.[proyecto-redactado] not found
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ test/db/schema.test.js:9:20
+      7| describe('Esquema PostgreSQL migrado', () => {
+      8|   it('las migraciones son idempotentes (no hay pendientes)', async () …
+      9|     const client = await pool.connect();
+       |                    ^
+     10|     try {
+     11|       const applied = await runMigrations(client, { log: () => {} });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/46]⎯
+
+ FAIL  test/db/schema.test.js > Esquema PostgreSQL migrado > product_embeddings.embedding es vector(768)
+error: (ENOTFOUND) tenant/user postgres.[proyecto-redactado] not found
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ test/db/schema.test.js:19:22
+     17|
+     18|   it('product_embeddings.embedding es vector(768)', async () => {
+     19|     const { rows } = await pool.query(`
+       |                      ^
+     20|       SELECT format_type(a.atttypid, a.atttypmod) AS type
+     21|       FROM pg_attribute a
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/46]⎯
+
+ FAIL  test/db/schema.test.js > Esquema PostgreSQL migrado > existen las tablas de la capa de evidencia con vector(768) en evidence_chunks
+error: (ENOTFOUND) tenant/user postgres.[proyecto-redactado] not found
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ test/db/schema.test.js:27:22
+     25|
+     26|   it('existen las tablas de la capa de evidencia con vector(768) en ev…
+     27|     const { rows } = await pool.query(`
+       |                      ^
+     28|       SELECT c.relname FROM pg_class c
+     29|       WHERE c.relnamespace = 'public'::regnamespace
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/46]⎯
+
+ FAIL  test/db/schema.test.js > Esquema PostgreSQL migrado > los CHECK reemplazan a los ENUM de MariaDB
+AssertionError: expected error: (ENOTFOUND) tenant/user postgres.q… { …(15) } to match object { code: '23514' }
+(17 matching properties omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "23514",
++ DatabaseError {
++   "code": "XX000",
+  }
+
+ ❯ test/db/schema.test.js:43:6
+     41|     await expect(
+     42|       pool.query("INSERT INTO product_categories (name) VALUES ('no-ex…
+     43|     ).rejects.toMatchObject({ code: '23514' });
+       |      ^
+     44|   });
+     45|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/46]⎯
+
+ FAIL  test/db/schema.test.js > Esquema PostgreSQL migrado > email único sin distinguir mayúsculas (como utf8mb4_general_ci)
+error: (ENOTFOUND) tenant/user postgres.[proyecto-redactado] not found
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ test/db/schema.test.js:48:5
+     46|   it('email único sin distinguir mayúsculas (como utf8mb4_general_ci)'…
+     47|     const email = `Case_${Date.now()}@Test.local`;
+     48|     await pool.query("INSERT INTO users (username, email, password) VA…
+       |     ^
+     49|     await expect(
+     50|       pool.query("INSERT INTO users (username, email, password) VALUES…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/46]⎯
+
+ FAIL  test/db/schema.test.js > Esquema PostgreSQL migrado > updated_at se actualiza por trigger (ON UPDATE CURRENT_TIMESTAMP)
+error: (ENOTFOUND) tenant/user postgres.[proyecto-redactado] not found
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ test/db/schema.test.js:56:25
+     54|
+     55|   it('updated_at se actualiza por trigger (ON UPDATE CURRENT_TIMESTAMP…
+     56|     const { rows: u } = await pool.query(
+       |                         ^
+     57|       "INSERT INTO users (username, email, password) VALUES ('t', $1, …
+     58|       [`trg_${Date.now()}@test.local`]
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/46]⎯
+
+ FAIL  test/db/schema.test.js > Esquema PostgreSQL migrado > verificación de integridad completa sin fallos
+error: (ENOTFOUND) tenant/user postgres.[proyecto-redactado] not found
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ test/db/schema.test.js:69:20
+     67|
+     68|   it('verificación de integridad completa sin fallos', async () => {
+     69|     const client = await pool.connect();
+       |                    ^
+     70|     try {
+     71|       const original = console.log;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/46]⎯
+
+ FAIL  test/integration/flows.test.js > Integración backend - flujos completos > FLUJO 1: register → login → verificar JWT
+ FAIL  test/integration/flows.test.js > Integración backend - flujos completos > FLUJO 2: login → crear perfil → consultar → actualizar
+ FAIL  test/integration/flows.test.js > Integración backend - flujos completos > FLUJO 3: training → recomendaciones mock → exactamente 4
+ FAIL  test/integration/flows.test.js > Integración backend - flujos completos > FLUJO 3b: editar entrenamiento regenera las 4 recomendaciones sin estados parciales
+ FAIL  test/integration/flows.test.js > Integración backend - flujos completos > FLUJO 4: feedback negativo excluye producto en nueva sesión
+ FAIL  test/integration/flows.test.js > Integración backend - flujos completos > FLUJO 5: catálogo → filtros → detalle completo
+ FAIL  test/integration/flows.test.js > Integración backend - flujos completos > FLUJO 5b: la búsqueda ignora tildes y mayúsculas (unaccent + ILIKE)
+ FAIL  test/integration/flows.test.js > Integración backend - flujos completos > FLUJO 6: recomendaciones guardadas incluyen el contexto de la sesión
+ FAIL  test/integration/flows.test.js > Integración backend - flujos completos > devuelve 400, 401, 403, 404 y 409 cuando corresponde
+error: (ENOTFOUND) tenant/user postgres.[proyecto-redactado] not found
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ resetUserData test/db/resetTestDb.js:19:3
+     17|   }
+     18|   // TRUNCATE ... CASCADE reemplaza a SET FOREIGN_KEY_CHECKS = 0 de Ma…
+     19|   await pool.query(`TRUNCATE TABLE ${USER_DATA_TABLES.join(', ')} REST…
+       |   ^
+     20| }
+     21|
+ ❯ test/integration/flows.test.js:27:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/46]⎯
+
+ FAIL  test/rag/pgvectorSearch.test.js > Búsqueda vectorial en PostgreSQL (pgvector, distancia coseno <=>) > un producto es su propio vecino más cercano (similitud ≈ 1)
+error: (ENOTFOUND) tenant/user postgres.[proyecto-redactado] not found
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ productVector test/rag/pgvectorSearch.test.js:7:20
+      5|
+      6| async function productVector(productId) {
+      7|   const { rows } = await pool.query(
+       |                    ^
+      8|     'SELECT embedding::text AS embedding FROM product_embeddings WHERE…
+      9|     [productId]
+ ❯ test/rag/pgvectorSearch.test.js:20:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/46]⎯
+
+ FAIL  test/rag/pgvectorSearch.test.js > Búsqueda vectorial en PostgreSQL (pgvector, distancia coseno <=>) > ordena por similitud descendente y coincide con el coseno calculado en JS
+error: (ENOTFOUND) tenant/user postgres.[proyecto-redactado] not found
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ productVector test/rag/pgvectorSearch.test.js:7:20
+      5|
+      6| async function productVector(productId) {
+      7|   const { rows } = await pool.query(
+       |                    ^
+      8|     'SELECT embedding::text AS embedding FROM product_embeddings WHERE…
+      9|     [productId]
+ ❯ test/rag/pgvectorSearch.test.js:27:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/46]⎯
+
+ FAIL  test/rag/pgvectorSearch.test.js > Búsqueda vectorial en PostgreSQL (pgvector, distancia coseno <=>) > respeta topK y devuelve ids por defecto
+error: (ENOTFOUND) tenant/user postgres.[proyecto-redactado] not found
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ productVector test/rag/pgvectorSearch.test.js:7:20
+      5|
+      6| async function productVector(productId) {
+      7|   const { rows } = await pool.query(
+       |                    ^
+      8|     'SELECT embedding::text AS embedding FROM product_embeddings WHERE…
+      9|     [productId]
+ ❯ test/rag/pgvectorSearch.test.js:37:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/46]⎯
+
+ FAIL  test/rag/pgvectorSearch.test.js > Búsqueda vectorial en PostgreSQL (pgvector, distancia coseno <=>) > excluye productos (feedback negativo) dentro de la consulta SQL
+error: (ENOTFOUND) tenant/user postgres.[proyecto-redactado] not found
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ productVector test/rag/pgvectorSearch.test.js:7:20
+      5|
+      6| async function productVector(productId) {
+      7|   const { rows } = await pool.query(
+       |                    ^
+      8|     'SELECT embedding::text AS embedding FROM product_embeddings WHERE…
+      9|     [productId]
+ ❯ test/rag/pgvectorSearch.test.js:44:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/46]⎯
+
+ FAIL  test/rag/pgvectorSearch.test.js > Búsqueda vectorial en PostgreSQL (pgvector, distancia coseno <=>) > limita la búsqueda a un pool de candidatos
+error: (ENOTFOUND) tenant/user postgres.[proyecto-redactado] not found
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ productVector test/rag/pgvectorSearch.test.js:7:20
+      5|
+      6| async function productVector(productId) {
+      7|   const { rows } = await pool.query(
+       |                    ^
+      8|     'SELECT embedding::text AS embedding FROM product_embeddings WHERE…
+      9|     [productId]
+ ❯ test/rag/pgvectorSearch.test.js:51:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/46]⎯
+
+ FAIL  test/rag/pgvectorSearch.test.js > Búsqueda vectorial en PostgreSQL (pgvector, distancia coseno <=>) > ignora productos inactivos
+error: (ENOTFOUND) tenant/user postgres.[proyecto-redactado] not found
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ test/rag/pgvectorSearch.test.js:57:5
+     55|
+     56|   it('ignora productos inactivos', async () => {
+     57|     await pool.query('UPDATE products SET is_active = FALSE WHERE prod…
+       |     ^
+     58|     const query = await productVector(3);
+     59|     const ids = await findSimilarProducts(query, 50);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/46]⎯
+
+ FAIL  test/rag/vectorFlow.test.js > Flujo vectorial RAG > construye embedding de perfil de 768 dimensiones
+ FAIL  test/rag/vectorFlow.test.js > Flujo vectorial RAG > recupera embeddings de productos y calcula similitud coseno
+ FAIL  test/rag/vectorFlow.test.js > Flujo vectorial RAG > flujo completo vectorial persiste 4 recomendaciones
+error: (ENOTFOUND) tenant/user postgres.[proyecto-redactado] not found
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ resetUserData test/db/resetTestDb.js:19:3
+     17|   }
+     18|   // TRUNCATE ... CASCADE reemplaza a SET FOREIGN_KEY_CHECKS = 0 de Ma…
+     19|   await pool.query(`TRUNCATE TABLE ${USER_DATA_TABLES.join(', ')} REST…
+       |   ^
+     20| }
+     21|
+ ❯ test/rag/vectorFlow.test.js:33:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/46]⎯
+
+ FAIL  test/rag/vectorFlow.test.js > Flujo SQL alternativo (USE_VECTOR_SEARCH=false) > genera recomendaciones usando recuperación SQL
+error: (ENOTFOUND) tenant/user postgres.[proyecto-redactado] not found
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ resetUserData test/db/resetTestDb.js:19:3
+     17|   }
+     18|   // TRUNCATE ... CASCADE reemplaza a SET FOREIGN_KEY_CHECKS = 0 de Ma…
+     19|   await pool.query(`TRUNCATE TABLE ${USER_DATA_TABLES.join(', ')} REST…
+       |   ^
+     20| }
+     21|
+ ❯ test/rag/vectorFlow.test.js:100:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/46]⎯
+
+ FAIL  test/security/security.test.js > Seguridad - controles automatizados > endpoint protegido sin JWT devuelve 401
+ FAIL  test/security/security.test.js > Seguridad - controles automatizados > JWT inválido devuelve 401
+ FAIL  test/security/security.test.js > Seguridad - controles automatizados > acceso a perfil de otro usuario devuelve 403
+ FAIL  test/security/security.test.js > Seguridad - controles automatizados > acceso a sesión de otro usuario devuelve 403
+ FAIL  test/security/security.test.js > Seguridad - controles automatizados > rate limiting en login tras múltiples intentos
+ FAIL  test/security/security.test.js > Seguridad - controles automatizados > payloads SQLi no destruyen tablas
+ FAIL  test/security/security.test.js > Seguridad - controles automatizados > cabeceras Helmet presentes
+ FAIL  test/security/security.test.js > Seguridad - controles automatizados > body JSON mayor a 100kb devuelve 413
+ FAIL  test/security/security.test.js > Seguridad - controles automatizados > token expirado devuelve 401
+error: (ENOTFOUND) tenant/user postgres.[proyecto-redactado] not found
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ resetUserData test/db/resetTestDb.js:19:3
+     17|   }
+     18|   // TRUNCATE ... CASCADE reemplaza a SET FOREIGN_KEY_CHECKS = 0 de Ma…
+     19|   await pool.query(`TRUNCATE TABLE ${USER_DATA_TABLES.join(', ')} REST…
+       |   ^
+     20| }
+     21|
+ ❯ test/security/security.test.js:21:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/46]⎯
+
+
+ Test Files  10 failed | 10 passed (20)
+      Tests  35 failed | 126 passed | 55 skipped (216)
+   Start at  20:26:51
+   Duration  92.20s (transform 3.68s, setup 392ms, import 27.36s, tests 57.12s, environment 3ms)
+

@@ -1,0 +1,78 @@
+diff --git a/src/utils/recommendationSlots.ts b/src/utils/recommendationSlots.ts
+index 28556fd..cb83d4c 100644
+--- a/src/utils/recommendationSlots.ts
++++ b/src/utils/recommendationSlots.ts
+@@ -45,28 +45,42 @@ const NUTRIENT_LABELS: Record<string, string> = {
+ 
+ const fmt = (n?: number | null) => (n == null ? '…' : String(n).replace('.', ','));
+ 
+-/** "30–90 g/h de carbohidrato". */
++/** "30–60 g/h de carbohidrato", "hasta 90 g/h … (máximo orientativo)". */
+ export function targetText(target?: RecommendationTarget | null): string | null {
+   if (!target || (target.min == null && target.max == null)) return null;
+-  const range = target.min != null && target.max != null && target.min !== target.max
+-    ? `${fmt(target.min)}–${fmt(target.max)}`
+-    : fmt(target.min ?? target.max);
+   const unit = target.unit === 'g' ? 'g por toma' : target.unit || '';
+-  return `${range} ${unit} de ${NUTRIENT_LABELS[target.nutrient] || target.nutrient}`.replace(/\s+/g, ' ').trim();
++  const nutrient = NUTRIENT_LABELS[target.nutrient] || target.nutrient;
++  let text: string;
++  if (target.type === 'up_to' || target.min == null) text = `hasta ${fmt(target.max)} ${unit} de ${nutrient} (máximo orientativo)`;
++  else if (target.max == null) text = `al menos ${fmt(target.min)} ${unit} de ${nutrient}`;
++  else if (target.min === target.max) text = `${fmt(target.min)} ${unit} de ${nutrient}`;
++  else text = `${fmt(target.min)}–${fmt(target.max)} ${unit} de ${nutrient}`;
++  return text.replace(/\s+/g, ' ').trim();
+ }
+ 
+ /** Líneas del plan de uso calculado por el servidor (no las inventa el modelo). */
+ export function usagePlanLines(plan?: RecommendationUsagePlan | null): string[] {
+   if (!plan) return [];
+   const lines: string[] = [];
+-  if (plan.type === 'rate' && plan.servings_per_hour_min != null) {
++  if (plan.type === 'rate' && plan.servings_per_hour_max != null) {
+     lines.push(
+-      `${fmt(plan.servings_per_hour_min)}–${fmt(plan.servings_per_hour_max)} porciones por hora` +
+-        (plan.interval_minutes_min && plan.interval_minutes_max
+-          ? ` (1 cada ~${plan.interval_minutes_min}–${plan.interval_minutes_max} min)`
+-          : '')
++      plan.servings_per_hour_min != null
++        ? `${fmt(plan.servings_per_hour_min)}–${fmt(plan.servings_per_hour_max)} porciones por hora en promedio` +
++            (plan.interval_minutes_min && plan.interval_minutes_max
++              ? ` (1 cada ~${plan.interval_minutes_min}–${plan.interval_minutes_max} min)`
++              : '')
++        : `Hasta ${fmt(plan.servings_per_hour_max)} porciones por hora (máximo orientativo, sin un mínimo fijado por la evidencia)`
+     );
++    if (plan.discrete) {
++      const d = plan.discrete;
++      const n = d.servings_min === d.servings_max ? `${d.servings_min}` : `${d.servings_min}–${d.servings_max}`;
++      const comp = (d.complements || []).map((c) => `${c.product_name} (${c.carbohydrate_g} g)`).join(' + ');
++      lines.push(
++        `En total: ${n} porción(es) de este producto en la sesión${comp ? ` + ${comp}` : ''} ≈ ${d.avg_g_per_hour_min}–${d.avg_g_per_hour_max} g/h.`
++      );
++    }
+     if (plan.repeat_same_product) lines.push('Puedes repetir el mismo producto durante toda la sesión.');
++    if (plan.orientative?.note) lines.push(plan.orientative.note);
+   }
+   for (const inc of plan.includes || []) {
+     lines.push(
+@@ -88,6 +102,20 @@ export function usagePlanLines(plan?: RecommendationUsagePlan | null): string[]
+   return lines;
+ }
+ 
++/** Notas de aplicabilidad de la evidencia (parcial o extrapolada). */
++export function applicabilityText(plan?: RecommendationUsagePlan | null): string | null {
++  const a = plan?.applicability;
++  if (!a || a.level === 'direct') return null;
++  const label = a.level === 'partial' ? 'Evidencia parcialmente aplicable' : 'Evidencia extrapolada';
++  return a.notes?.length ? `${label}. ${a.notes.join(' ')}` : `${label}.`;
++}
++
++/** Pérdida de cobertura de una alternativa frente al principal ("no cubre la cafeína"). */
++export function coverageLossText(lost?: FunctionalRole[] | null, timing?: string | null): string | null {
++  if (!lost || !lost.length) return null;
++  return `No cubre: ${lost.map((r) => roleLabel(r, timing)).join(', ')}`;
++}
++
+ /** Cafeína total de la sesión: suma de todas las porciones de todas las recomendaciones principales. */
+ export function sessionCaffeineText(recs: SavedRecommendation[] = []): string | null {
+   const parts = recs.map((r) => r.usage_plan?.caffeine).filter(Boolean) as NonNullable<RecommendationUsagePlan['caffeine']>[];

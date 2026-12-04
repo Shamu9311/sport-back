@@ -1,0 +1,114 @@
+{
+  "product": {
+    "product_id": 17,
+    "name": "BETA FUEL 80 Dual Source Energy Drink",
+    "description": "Polvo energético con 80g de carbohidratos en ratio 1:0.8 maltodextrina:fructosa. Favorecido por atletas de élite para eventos de más de 2 horas.",
+    "usage_recommendation": "Mezclar con agua. Consumir 80-120g de carbohidratos por hora durante eventos de resistencia.",
+    "is_active": true,
+    "type_id": 17,
+    "product_type": "BETA Fuel 80 Drink Powder"
+  },
+  "nutrition": [
+    {
+      "serving_size": "100g",
+      "energy_kcal": "378.00",
+      "protein_g": "0.00",
+      "carbs_g": "80.00",
+      "sugars_g": "5.40",
+      "sodium_mg": "0.80",
+      "potassium_mg": "0.00",
+      "magnesium_mg": "0.00",
+      "caffeine_mg": null,
+      "other_components": "None"
+    }
+  ],
+  "ingredients": [
+    {
+      "code": "carbohydrate",
+      "amount": 80,
+      "unit": "g",
+      "basis": "per_100g",
+      "serving_description": "100g"
+    },
+    {
+      "code": "fructose",
+      "amount": 0.8,
+      "unit": "ratio",
+      "basis": "unspecified",
+      "serving_description": null
+    },
+    {
+      "code": "maltodextrin",
+      "amount": 1,
+      "unit": "ratio",
+      "basis": "unspecified",
+      "serving_description": null
+    }
+  ],
+  "formulations": [
+    {
+      "code": "maltodextrin_fructose_1_0_8"
+    }
+  ],
+  "functional_role": [
+    {
+      "roles": [
+        "fueling"
+      ],
+      "nutrients": [
+        "carbohydrate"
+      ],
+      "classification_version": "v1.0"
+    }
+  ],
+  "manufacturer_claims": [
+    {
+      "source_key": "sis-beta-fuel-80-current",
+      "url": "https://www.scienceinsport.com/shop-sis/all-products/beta-fuel-80",
+      "source_status": "reviewed",
+      "claim_key": "beta80-carbs",
+      "claim_type": "composition",
+      "timing_context": [
+        "not_specified"
+      ],
+      "dose_text": "80 g por porción de 82 g",
+      "dose_value": 80,
+      "dose_value_max": null,
+      "dose_unit": "g",
+      "frequency": null,
+      "result_summary": "La ficha oficial actual declara 80 g de carbohidratos por porción de 82 g.",
+      "review_status": "reviewed"
+    },
+    {
+      "source_key": "sis-beta-fuel-80-current",
+      "url": "https://www.scienceinsport.com/shop-sis/all-products/beta-fuel-80",
+      "source_status": "reviewed",
+      "claim_key": "beta80-during",
+      "claim_type": "usage_instruction",
+      "timing_context": [
+        "during"
+      ],
+      "dose_text": "1 sobre en 600 ml de agua, como máximo 1 por hora",
+      "dose_value": 1,
+      "dose_value_max": 1,
+      "dose_unit": "servings_per_hour",
+      "frequency": "un sobre por hora (o combinado con otros productos BETA)",
+      "result_summary": "El fabricante indica usar BETA Fuel 80 durante ejercicio prolongado.",
+      "review_status": "reviewed"
+    }
+  ],
+  "pending_reviews": [
+    {
+      "review_id": 8,
+      "product_id": 17,
+      "product_name": "BETA FUEL 80 Dual Source Energy Drink",
+      "product_type": "BETA Fuel 80 Drink Powder",
+      "origin": "nutrition_column",
+      "raw_text": "sodium_mg=0.8 (100g)",
+      "suggested_code": "sodium",
+      "reason": "Valor de sodio inverosímil en mg; probable dato en gramos guardado en la columna de mg. No se convierte sin confirmar.",
+      "status": "pending",
+      "created_at": "2026-11-13T21:27:00.661Z"
+    }
+  ]
+}

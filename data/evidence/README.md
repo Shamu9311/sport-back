@@ -35,7 +35,7 @@ node scripts/verifyIntegrity.js
 
 Para escribir en la BD principal, los scripts exigen `--confirm`. Los manifiestos `example-*` solo se aceptan en la BD de test o con `--allow-examples`.
 
-## 3. Contrato del manifiesto (v1.1)
+## 3. Contrato del manifiesto (v1.1; ampliaciones v1.2 y v1.3 en §7.8)
 
 | Bloque | Contenido |
 |---|---|
@@ -168,79 +168,102 @@ Evidencia sobre un ingrediente **no demuestra** la eficacia de un producto que l
 - Las fuentes `retired` se omiten.
 - La búsqueda usa `<=>` con índice HNSW y la vista `v_retrievable_evidence_chunks`, que solo incluye `reviewed`.
 
-## 7. Evidence RAG en el recomendador (`USE_EVIDENCE_RAG=true`)
+## 7. Evidence RAG en el recomendador (`USE_EVIDENCE_RAG=true`, flujo principal)
 
-Con `USE_EVIDENCE_RAG=false` (valor por defecto) el recomendador sigue usando el flujo anterior sin cambios.
-Con `true` se usa este flujo (`services/evidenceRecommendationService.js`):
+Evidence RAG es el flujo principal del proyecto (`USE_EVIDENCE_RAG=true` en el entorno principal). Con `false` se conserva el flujo **anterior** (legado: `services/llmService.js` + `retrievalService.js`, número fijo de recomendaciones), sin cambios, solo por compatibilidad y para comparar. Arquitectura completa, contrato de la API y variables de entorno: [`docs/EVIDENCE_RAG.md`](../../docs/EVIDENCE_RAG.md).
 
 ```
-perfil + sesión → productos candidatos → ingredientes/formulaciones
-  → elegibilidad (claims revisados) → similitud pgvector (chunks revisados) → ranking
-  → contexto con refs (P/C/S/K) → Gemini (o respaldo determinista) → validación → recommendation_evidence
+perfil + sesión → candidatos (top-K vectorial ∪ estructurales, mismos filtros duros)
+  → elegibilidad: claim revisado APLICABLE → rol funcional → dieta/cafeína → cantidad útil → ficha oficial → ranking
+  → huecos fase + función (políticas P1–P4, cafeína acumulada, plan discreto, alternativas)   ← el SERVIDOR decide
+  → contexto con refs (P/C/S/K) → Gemini redacta SOLO las explicaciones                       ← Gemini explica
+  → validación por recomendación (respaldo determinista solo para la explicación inválida) → recommendation_evidence
 ```
 
 ### 7.1 Orden de decisión (`services/evidenceEligibilityService.js`)
 
-1. **Claim científico o de guía `reviewed`** (fuente `reviewed`, no fabricante): habilita nutriente + momento + condiciones. Solo `strong`/`moderate` (vista `v_claim_timing_support`); `limited` y `not_assessed` no habilitan.
-2. **Rol funcional compatible** (`product_type_functional_roles` + `functional_role_nutrients`, versión `v1.0`, por `product_type`): `fueling`, `hydration`, `recovery`, `no_fueling`. Restringe; nunca habilita.
-3. **Cantidad útil**: la dosis sale del propio claim (o, si no la declara, del claim con dosis del mismo sujeto y fuente).
-   - Carbohidrato durante (g/h): `porciones/h = objetivo ÷ g por porción`; 30–60 g/h (1–2.5 h) y hasta 90 g/h (>150 min) solo con formulación de varios carbohidratos.
-   - Cafeína (mg/kg del usuario): 3–6 mg/kg banda **principal**; 2–<3 mg/kg banda **contextual** (claim `caffeine-minimal-effective-dose`, nivel C, incierto). Por encima de 6 mg/kg no se propone aumentar y se avisa.
-   - Proteína: ≥20 g por toma. Sodio: ≥500 mg/L de bebida, con las condiciones estructuradas del claim.
-4. **Ficha oficial revisada del fabricante**: confirma o restringe forma y frecuencia (`usage_instruction` con `dose_unit` = `servings_per_hour` / `servings_per_day`). Nunca demuestra eficacia.
-5. **Ranking**: nivel × relación × fuerza del timing × dirección × condiciones × similitud; resta la evidencia neutral/insuficiente; `cadence_unverified` pesa menos.
+1. **Claim científico o de guía `reviewed`** (fuente `reviewed`, no fabricante) que habilite nutriente + momento (solo `strong`/`moderate`, vista `v_claim_timing_support`) **y que aplique a la sesión** (§7.3).
+2. **Rol funcional compatible** (`product_type_functional_roles` + `functional_role_nutrients`, `v1.0`). Restringe; nunca habilita.
+3. **Filtros duros**, repetidos aquí aunque los apliquen los recuperadores: restricciones dietéticas (mapa único `services/dietRules.js`, incluida "sin lactosa"), tolerancia a la cafeína y cafeína **desconocida o contradictoria** (no se asume 0: el producto se excluye).
+4. **Cantidad útil** según el tipo de objetivo (§7.2), con conversión de unidades (g/mg/µg; dimensiones distintas no se comparan).
+5. **Ficha oficial revisada del fabricante**: confirma o restringe forma, frecuencia y condiciones necesarias (`requires`). Nunca demuestra eficacia.
+6. **Ranking**: nivel × relación × fuerza del timing × dirección × condiciones × aplicabilidad × similitud; resta solo la evidencia neutral/negativa que responde a la **misma pregunta** (§7.4); `cadence_unverified` pesa menos. Los pesos son **heurísticas del recomendador**, no probabilidades científicas.
 
-### 7.2 Cadencia
+### 7.2 Dosis: tipos de objetivo
 
-| Estado | Qué permite |
-|---|---|
-| `cadence_verified` | Tasas por hora y varias porciones dentro del máximo de la ficha revisada |
-| `cadence_unverified` | **Una sola porción** que cumpla por sí sola la dosis; nunca porciones/h, repeticiones de cafeína ni `daily_chronic` |
-
-No se heredan instrucciones entre sabores o variantes salvo que la propia fuente oficial lo declare.
-
-### 7.3 Huecos (fase + función) y número de recomendaciones
-
-Cada par elegible se asigna a un **hueco** = fase + función neutra, derivada del nutriente y del momento (no del tipo de producto):
-
-| Nutriente | Momento | Función |
+| Tipo | Significado | Uso |
 |---|---|---|
-| carbohydrate | antes, durante (y después) | `fueling` |
-| protein | antes, después | `protein_support` |
-| sodium | cualquiera | `hydration` |
-| caffeine | cualquiera | `caffeine` |
-| cualquiera | `daily_chronic` | `supplementation` |
+| `range` | Rango explícito del claim (p. ej. 30–60 g/h) | Objetivo del plan |
+| `up_to` | Solo un máximo orientativo ("hasta 90 g/h") | Nunca es un objetivo obligatorio. En tasas por hora se muestra "hasta X porciones/h"; en dosis por toma, por kg o por concentración no justifica una cantidad útil (no es elegible) |
+| `at_least` | Solo mínimo | Objetivo con límite superior en la cadencia oficial |
+| `derived` | Dosis tomada de otro claim revisado que **también aplica a la sesión** (misma fuente; para dosis por toma, el mínimo eficaz puede venir de otro claim aplicable, banda contextual) | Objetivo del plan |
 
-- **1 principal por hueco**, elegido de forma determinista **antes** del LLM. Orden: banda principal > contextual; nivel de evidencia; relación (producto > formulación > ingrediente); `cadence_verified`; parte del objetivo alcanzable con la cadencia oficial; menos porciones; condiciones estructuradas; cubrir también la cafeína (o no aportar cafeína no buscada); feedback positivo; puntuación (la similitud vectorial solo entra aquí, al final). Las restricciones dietéticas y el feedback negativo excluyen antes.
-- **Hasta 2 alternativas** del mismo hueco ("en lugar de, no además"), con el motivo de no ser la principal. No cuentan en el máximo y Gemini no puede cambiarlas por la principal.
-- **Un producto que cubre varias funciones** de su fase ocupa todos esos huecos como una sola recomendación (`also_covers`).
-- **Repetición:** el mismo producto se repite según porciones/h = objetivo del claim ÷ gramos por porción; nunca se obliga a variar. Un producto puede aparecer en fases distintas, nunca dos veces en la misma.
-- **Cafeína acumulada:** se suman todas las porciones de todos los principales y fases. El máximo es el de los claims revisados aplicables a los momentos en que se consume (sin frontera fija). Si el plan necesario lo supera, el producto se descarta (y no aparece como alternativa); si solo lo supera el extremo alto, se limitan las porciones/h. Si la cafeína ya alcanza la banda, no se añade otro producto cafeinado. Un producto cafeinado con carbohidrato cuenta dentro del objetivo de carbohidrato y sustituye porciones del principal.
-- Sin mínimo y sin relleno de fases. Máximo 5 principales. `daily_chronic` nunca se deriva de la categoría del producto.
+- **Nunca se heredan dosis de claims no aplicables** (otra banda de duración, otro tipo de ejercicio, otro momento). La dosis de sodio de 500–700 mg/L es solo "durante": no se traslada a antes ni después.
+- **Carbohidrato por hora**: si hay un rango explícito aplicable, se usa; un "hasta X" aplicable se muestra aparte como máximo orientativo. Más de 60 g/h solo con una formulación de varios carbohidratos **declarada por el producto y habilitada por un claim revisado** para esa fase.
+- **Límites de duración**: `min_exercise_minutes` y `max_exercise_minutes` son inclusivos; `min_exclusive: true` expresa "más de X" (AIS "> 2.5 h").
+- **Redondeo seguro**: precisión completa interna; al mostrar, el mínimo se redondea hacia arriba y el máximo hacia abajo (nunca por encima de la dosis ni de la cadencia).
+- **Unidades no soportadas** (documentadas, no generan recomendaciones): `g/kg/h` (p. ej. recuperación rápida de glucógeno de Kerksick: requiere saber si hay un intervalo corto entre sesiones, dato que la app no registra) y `g/kg/día` (ingesta diaria total, no una toma).
 
-### 7.4 Trazabilidad
+### 7.3 Aplicabilidad contextual
 
-- `recommendation_evidence`: `recommendation_id`, `source_id`, `claim_id`, `chunk_id`, `relation_type`, `role` (`supports`, `caveat`, `dose_reference`, `usage_constraint`), `similarity`, `score`, `rank`. Un trigger impide registrar al fabricante como respaldo (solo `usage_constraint`).
-- `recommendations.evidence_mode` (`legacy` / `evidence_rag`), `cadence_status`, `evidence_note`.
-- `recommendations.functional_role`, `also_covers`, `target` (objetivo del claim) y `usage_plan` (plan del servidor); `recommendation_alternatives` (migración 016).
-- `training_sessions.recommendation_status` (`pending`, `ready`, `none`, `failed`) permite al frontend distinguir "generando" de "sin evidencia suficiente".
-- La API devuelve en cada recomendación `evidence[]` (título, año, tipo, resumen, DOI/URL, rol), sin similitud ni datos técnicos.
+Datos usados (ya existentes en perfil y sesión): tipo de sesión (`fuerza`, `hiit`, `cardio`…), modalidad (`sport_type` agrupado: ciclismo, carrera, triatlón, natación, fuerza), duración, intensidad, ambiente, sudoración, objetivo, sexo y nivel de actividad. No se piden datos nuevos.
 
-### 7.5 Contrato v1.2 (condiciones) — propuesto, pendiente de validación
+| Nivel | Cuándo | Efecto (heurística) |
+|---|---|---|
+| `direct` | Población y contexto dentro del alcance de la fuente. Una guía general sin deporte concreto es directa para los tipos de ejercicio de su alcance | peso 1.0 |
+| `partial` | Diferencias relevantes que limitan la aplicación (estudio en ciclistas aplicado a carrera, solo hombres, solo entrenados) | peso 0.9 y nota visible |
+| `extrapolated` | Hay que extrapolar fuera del contexto estudiado (otro tipo de ejercicio, o tipo de sesión no confirmable) | peso 0.7, banda contextual y nota |
+| `not_applicable` | Una condición necesaria no se cumple (`exercise_type` distinto, `requires` no evaluable, duración, intensidad…) | no habilita |
 
-- `conditions.sweat_loss`: `low` / `moderate` / `high`, que se compara con `user_profiles.sweat_level` (`bajo`/`medio`/`alto`).
-- `conditions.any_of`: lista de ≥2 disparadores; basta con que se cumpla uno (p. ej. `heat` **o** `sweat_loss: high`). El resto de condiciones del objeto sigue siendo obligatorio.
-- Usar `sweat_loss` o `any_of` exige `schema_version: "1.2"`.
-- Las pérdidas elevadas de sodio por sudor ("salty sweat") no se pueden estructurar: el perfil no tiene ese dato.
-- Las dosis en concentración (mg/L) se tratan como **rango**: por encima del máximo del claim no hay respaldo, salvo otro claim revisado o una preparación oficial que permita diluir (aún no estructurada en el contrato).
+Las características de la muestra (sexo, nivel) nunca son restricciones absolutas. Las notas libres (`conditions.notes`) son orientativas: las condiciones **necesarias** se declaran con `requires` y, si no se pueden evaluar, el claim no se aplica.
 
-### 7.6 Pendientes antes de activar `USE_EVIDENCE_RAG=true`
+### 7.4 Matices: misma pregunta científica
 
-1. **Revisar las fichas del fabricante del Batch 2 (`draft`)**, en especial las que aportan cadencia (25: 1–3/h; 17: 1/h; 5: 1/día). Mientras sigan en `draft`, ningún producto tiene `cadence_verified` y el carbohidrato "durante" no puede recomendarse.
-2. **Recuperación híbrida de candidatos.** Hoy Evidence RAG evalúa solo el top-20 vectorial, y un producto estructuralmente elegible (p. ej. el 25) puede quedar fuera. Propuesta:
-   - candidatos = top-K vectorial ∪ productos **estructuralmente elegibles**: tipo con rol compatible y que contengan (con cantidad declarada) un nutriente o formulación habilitado por algún claim revisado para los momentos posibles de la sesión;
-   - los mismos filtros duros que hoy (activos, restricciones dietéticas, tolerancia a cafeína, feedback negativo);
-   - la similitud vectorial solo ordena; no decide qué productos se evalúan;
-   - límite por rendimiento sobre el conjunto estructural (≈50 productos activos: sin coste apreciable).
-3. **Ingerir la condición v1.2 del claim de sodio AIS** solo tras validarla (calor **o** sudoración alta).
-4. **Concentraciones de sodio fuera de rango.** Ninguna bebida actual queda en 500–700 mg/L (GO Electrolyte 1000; HYDRO 1740 con el dato pendiente del producto 36). No se dan como respaldadas.
+Contrato v1.3: `comparator` (`placebo_or_none`, `other_form`, `other_dose`, `other_timing`, `other_formulation`) y `outcome_domain` (`performance`, `metabolic`, `gi_tolerance`, `recovery`, `hydration`, `body_composition`, `health`).
+
+- **Penaliza** solo la evidencia neutral/negativa/insuficiente que compara con placebo o sin ingesta, en el **mismo dominio** que la evidencia de apoyo, con población, contexto y dosis compatibles.
+- **El resto es contexto** (rol `context` en `recommendation_evidence`): se muestra sin penalizar. Ejemplo: Hearris et al. (2022) no encontró diferencias entre gel, bebida y chew; eso no es evidencia contra la eficacia del carbohidrato.
+- Un claim sin `comparator` no penaliza (no se puede saber a qué pregunta responde).
+
+### 7.5 Huecos, políticas y plan completo
+
+Huecos = fase + función neutra (`fueling`, `protein_support`, `hydration`, `caffeine`, `supplementation`): 1 principal por hueco, hasta 2 alternativas (no cuentan), máximo 5 principales; un producto que cubre varias funciones con el **mismo plan** ocupa todos esos huecos como una recomendación (`also_covers`). Un producto no aparece dos veces en la misma fase.
+
+**Políticas operativas** (`services/recommendationPolicy.js`, versión `p-2026-11-24`). Son decisiones del sistema, no conclusiones de las fuentes; se guardan en `usage_plan.policy_notes` y la UI las muestra aparte ("Criterios del sistema"):
+
+| Política | Regla | Justificación del umbral |
+|---|---|---|
+| **P1 proteína** | Máx. 1 toma por sesión, preferentemente después; nunca tras una sesión corta (< 60 min) o ligera de resistencia aeróbica salvo objetivo muscular/recuperación; "antes" solo en fuerza/HIIT o con objetivo muscular y si no hay opción después. Se presenta como apoyo **opcional** | 60 min = duración mínima que el corpus usa para la nutrición intra-sesión (AIS/Kerksick). Jäger/ISSN cubre también a deportistas de resistencia y prioriza la ingesta diaria total |
+| **P2 tolerancia baja a cafeína** | Máx. 50 mg por porción **y** por sesión; nunca se recomienda un producto por su cafeína | Política conservadora del sistema, no umbral científico |
+| **P3 hueco de cafeína** | Solo con objetivo de rendimiento/resistencia, intensidad media o alta y evidencia aplicable; es opcional y nunca se llena solo porque haya un producto elegible | El claim IOC de dosis bajas antes/durante conserva su contexto (resistencia, junto con carbohidrato: `co_ingestion`) |
+| **P4 "fases finales de ejercicio prolongado"** | Las fichas que lo exigen (`requires: late_phase_prolonged`) solo se habilitan con > 150 min | El fabricante no fija una duración; se adopta el límite del corpus para ejercicio prolongado (AIS "> 2.5 h") |
+
+**Cafeína acumulada**: porciones enteras de todos los principales y fases, frente al máximo de los claims aplicables a esos momentos (sin frontera fija). Si las porciones necesarias para el objetivo la superan, el producto se descarta (y no se ofrece como alternativa); si solo la supera el extremo alto, se limita el número de porciones. Nota obligatoria: las dosis ergogénicas no son límites universales de seguridad.
+
+**Plan discreto y coherente**: porciones/h = objetivo ÷ g por porción (promedio) y, además, porciones **enteras** en la sesión dentro del objetivo total, descontando el carbohidrato de los productos complementarios de la misma fase (p. ej. un gel con cafeína que sustituye a un gel). Si no existe una cantidad entera viable, el producto no se recomienda. El límite diario de la ficha se suma entre fases. Las alternativas se reevalúan dentro del plan completo (cafeína, cadencia, coherencia) y avisan si pierden una función (`coverage_loss`).
+
+### 7.6 El servidor decide; Gemini explica
+
+`services/evidencePromptService.js`. El servidor fija productos, alternativas, fases, cantidades, intervalos, objetivos, **instrucciones** (plan + ficha oficial) y **avisos obligatorios**; `timing_minutes` es `null` salvo dato estructurado. Gemini recibe esas decisiones y devuelve solo `{ explanations: [{ product_ref, explanation, evidence }] }`. Cada explicación se valida por separado (refs existentes y del producto, al menos un claim de apoyo, sin cantidades que no figuren en el plan o la evidencia citada); si falta o es inválida, se usa la explicación determinista **solo para esa recomendación**. El conjunto de recomendaciones, cantidades y fases es idéntico con Gemini válido, parcialmente válido o no disponible (`mode`: `llm`, `llm_partial`, `fallback`).
+
+### 7.7 Trazabilidad
+
+- `recommendation_evidence`: `role` ∈ `supports`, `caveat`, `context`, `dose_reference`, `usage_constraint` (017). El fabricante solo como `usage_constraint` (trigger).
+- `recommendations`: `evidence_mode`, `cadence_status`, `evidence_note` (014); `functional_role`, `also_covers`, `target` (con `type` y `upper_orientative`) y `usage_plan` (con `discrete`, `orientative`, `policy_notes`, `optional`, `applicability`) (016); `recommendation_alternatives` (016).
+- `evidence_claims.comparator` / `outcome_domain` (017).
+- `training_sessions.recommendation_status` (`pending`, `ready`, `none`, `failed`).
+
+### 7.8 Contrato v1.3
+
+Añade `conditions.exercise_type`, `conditions.min_exclusive`, `conditions.requires` (`short_recovery_window`, `late_phase_prolonged`), `conditions.co_ingestion` (`carbohydrate`), `conditions.final_window_minutes` (ventana orientativa al final de la sesión declarada por la fuente) y los campos de claim `comparator` y `outcome_domain`. Exigen `schema_version: "1.3"`. v1.2 (`sweat_loss`, `any_of`) sigue vigente.
+
+- Un claim de consenso o de posición general no lleva `comparator`: solo se declara cuando el claim es una comparación específica verificada (p. ej. formatos en Hearris, formulaciones en O'Brien).
+- Una guía de dosis sin cifra (`dosage_guideline` sin dosis, p. ej. AIS 45–75 min "cantidades pequeñas o enjuague") nunca hereda una dosis de otro claim: queda como contexto y no genera recomendaciones.
+- Los objetivos de una fuente de nivel C enmarcados en competición (Vitale y Getzin 2019, 60–70 g/h > 2.5 h) se muestran como **objetivo contextual** aparte del rango principal, no obligatorio; solo con intensidad alta (proxy operativo documentado: la app no distingue entrenamiento de competición).
+
+### 7.9 Estado del corpus (ingesta definitiva del 2026-12-02)
+
+- Contrato v1.3 **ingerido**: 23 claims actualizados en 10 manifiestos, 2 claims nuevos de AIS (45–75 min, contexto) y la fuente nueva **Vitale y Getzin (2019)** (nivel C, 3 claims; `batch3/`).
+- Total: 26 fuentes y 71 claims revisados; 55 fragmentos con embedding vigente (solo se generaron los 4 fragmentos nuevos).
+- Fuentes candidatas **no incorporadas** (no se pudieron verificar los originales): Jeukendrup (2014), Thomas, Erdman y Burke (2016). Schoenfeld et al. (2013) y la ficha de ayuda de SiS (en-GB) quedan como borradores en `proposals/`.
+- Instrucciones del fabricante verificadas: ventana de la última hora de BETA Fuel + Nootropics confirmada el 2026-12-01 en el centro de ayuda oficial ("Beta Fuel vs Nootropics").

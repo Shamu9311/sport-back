@@ -13,7 +13,7 @@ const EVIDENCE_JSON = `
              'role', re.role)
            ORDER BY re.rank NULLS LAST, re.recommendation_evidence_id)
       FROM (SELECT DISTINCT ON (x.claim_id, x.role) x.* FROM recommendation_evidence x
-             WHERE x.recommendation_id = r.recommendation_id AND x.role IN ('supports','caveat','usage_constraint')
+             WHERE x.recommendation_id = r.recommendation_id AND x.role IN ('supports','caveat','context','usage_constraint')
              ORDER BY x.claim_id, x.role, x.rank NULLS LAST) re
       JOIN evidence_sources s ON s.source_id = re.source_id
       LEFT JOIN evidence_claims c ON c.claim_id = re.claim_id

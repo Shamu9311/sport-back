@@ -121,10 +121,18 @@ export function validateBusinessRules(manifest, ctx = {}) {
     }
     if (isManufacturer && claim.sample_size) errors.push(`${where}: sample_size no aplica a una especificación del fabricante`);
 
-    // Condiciones v1.2 (sudoración y disparadores alternativos) exigen declarar el contrato 1.2
+    // Campos de contrato más recientes exigen declarar una versión que los incluya
     const cond = claim.conditions || {};
-    if ((cond.sweat_loss || cond.any_of) && manifest.schema_version !== '1.2') {
-      errors.push(`${where}: conditions.sweat_loss / conditions.any_of requieren schema_version "1.2"`);
+    const version = String(manifest.schema_version || '1.0');
+    if ((cond.sweat_loss || cond.any_of) && !['1.2', '1.3'].includes(version)) {
+      errors.push(`${where}: conditions.sweat_loss / conditions.any_of requieren schema_version "1.2" o superior`);
+    }
+    const v13 = ['exercise_type', 'min_exclusive', 'requires', 'co_ingestion', 'final_window_minutes'].filter((k) => cond[k] !== undefined);
+    if ((v13.length || claim.comparator !== undefined || claim.outcome_domain !== undefined) && version !== '1.3') {
+      errors.push(`${where}: ${[...v13.map((k) => 'conditions.' + k), ...(claim.comparator !== undefined ? ['comparator'] : []), ...(claim.outcome_domain !== undefined ? ['outcome_domain'] : [])].join(', ')} requieren schema_version "1.3"`);
+    }
+    if (cond.min_exclusive !== undefined && cond.min_exercise_minutes === undefined) {
+      errors.push(`${where}: conditions.min_exclusive requiere min_exercise_minutes`);
     }
 
     // Sujeto del claim (contrato v1.1)

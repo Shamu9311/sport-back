@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.3",
+  "source": {
+    "source_key": "schoenfeld-2013-protein-timing-meta",
+    "source_type": "meta_analysis",
+    "title": "The effect of protein timing on muscle strength and hypertrophy: a meta-analysis",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3879660/",
+    "accessed_date": "2026-11-24",
+    "review_status": "draft",
+    "language": "en",
+    "doi": "10.1186/1550-2783-10-53",
+    "pmid": "24299050",
+    "year": 2013,
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "open_access": true,
+    "peer_reviewed": true,
+    "notes": "BORRADOR: texto completo leído en PMC el 2026-11-24; pendiente de revisión humana del resumen, la población y el nivel de evidencia antes de marcar reviewed."
+  },
+  "chunks": [
+    {
+      "chunk_key": "timing-total-intake",
+      "section": "summary",
+      "content": "Resumen propio (borrador): en este metaanálisis de 23 ensayos, el efecto del momento de la ingesta proteica alrededor del entrenamiento de fuerza sobre la fuerza y la hipertrofia no fue significativo tras ajustar por la ingesta proteica total, que fue el principal predictor. La mayoría de los estudios incluyó sujetos no entrenados.",
+      "content_kind": "own_summary",
+      "heading": "Momento de la ingesta frente a ingesta total"
+    }
+  ],
+  "claims": [
+    {
+      "claim_key": "protein-timing-not-significant-when-total-controlled",
+      "claim_type": "efficacy",
+      "ingredient": "protein",
+      "effect_direction": "neutral",
+      "comparator": "other_timing",
+      "outcome_domain": "body_composition",
+      "outcome": "fuerza e hipertrofia muscular",
+      "result_summary": "Borrador: tras ajustar por la ingesta proteica total, tomar la proteína cerca del entrenamiento de fuerza no mostró un efecto significativo sobre la fuerza ni la hipertrofia; la ingesta total fue el factor principal.",
+      "statistical_significance": "not_significant",
+      "review_status": "draft",
+      "timing_context": ["pre", "post"],
+      "timing_evidence_strength": "moderate",
+      "population": "adultos en entrenamiento de fuerza; mayoría no entrenados",
+      "training_status": "mixed",
+      "conditions": { "exercise_type": ["strength"] },
+      "limitations": "Pocos estudios igualaron la ingesta proteica total; conclusión tentativa según los autores.",
+      "chunk_keys": ["timing-total-intake"]
+    }
+  ]
+}

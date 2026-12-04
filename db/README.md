@@ -33,8 +33,10 @@ Con `NODE_ENV=test`, el backend y los scripts usan **siempre** `TEST_DATABASE_UR
 | `014_evidence_rag.sql` | Evidence RAG: clasificación funcional versionada (`product_type_functional_roles`, `functional_role_nutrients`), `recommendation_evidence` (con trigger ciencia/fabricante), `recommendations.evidence_mode/cadence_status/evidence_note` y `training_sessions.recommendation_status/note` |
 | `015_hydro_berry_sodium.sql` | Corrección de catálogo (`@catalog-correction`): sodio del producto 36 (HYDRO Tablet Berry) 870 → 345 mg según su ficha oficial revisada |
 | `016_recommendation_slots.sql` | Evidence RAG por huecos: `recommendations.functional_role/also_covers/target/usage_plan` (solo `evidence_rag`) y `recommendation_alternatives` (hasta 2 por recomendación, nunca el propio principal; trigger y RLS) |
+| `017_claim_comparator_context.sql` | Contrato v1.3: `evidence_claims.comparator` y `outcome_domain` (pregunta científica del claim) y rol `context` en `recommendation_evidence` (matiz que no penaliza). Aditiva |
+| `018_beta_fuel_80_per_serving.sql` | Corrección de catálogo (`@catalog-correction`): fila por porción del producto 17 (BETA FUEL 80: 80 g de carbohidrato por sobre de 82 g en 600 ml) tomada de la ficha oficial revisada. No toca sodio, cafeína ni datos nutricionales (sin regenerar embeddings) |
 
-La capa de evidencia solo participa en las recomendaciones con `USE_EVIDENCE_RAG=true` (por defecto `false`: se mantiene el flujo anterior). El contrato, la escala de niveles A–D, las reglas de timing y el flujo de curación están en [`data/evidence/README.md`](../data/evidence/README.md).
+Evidence RAG (`USE_EVIDENCE_RAG=true`) es el flujo principal; con `false` se usa el flujo anterior (legado). Ver [`docs/EVIDENCE_RAG.md`](../docs/EVIDENCE_RAG.md). El contrato, la escala de niveles A–D, las reglas de timing y el flujo de curación están en [`data/evidence/README.md`](../data/evidence/README.md).
 
 ```bash
 node scripts/normalizeIngredients.js --dry-run | --confirm

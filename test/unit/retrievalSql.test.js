@@ -76,5 +76,16 @@ describe('Recuperación SQL alternativa - unitarias', () => {
     await getCandidateProductsWithSQL({ ...userProfile, caffeine_tolerance: 'no' });
     const sql = pool.query.mock.calls[0][0];
     expect(sql).toMatch(/caffeine_mg/i);
+    // Producto marcado "con cafeína" sin cantidad declarada: no se asume 0
+    expect(sql).toMatch(/con cafeina/);
+  });
+
+  it('aplica TODAS las restricciones dietéticas (incluida "sin lactosa") con una cláusula por restricción', async () => {
+    pool.query.mockResolvedValue({ rows: [] });
+    await getCandidateProductsWithSQL({ ...userProfile, dietary_restrictions: 'vegano, libre de lactosa' });
+    const [sql, params] = pool.query.mock.calls[0];
+    expect((sql.match(/EXISTS \(SELECT 1 FROM product_attributes_mapping dm/g) || []).length).toBe(2);
+    expect(params).toContainEqual(['vegano']);
+    expect(params).toContainEqual(['libre de lactosa']);
   });
 });

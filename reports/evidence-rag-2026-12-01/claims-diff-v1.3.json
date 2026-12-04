@@ -1,0 +1,478 @@
+[
+  {
+    "file": "batch1/01_maughan_2018_ioc.json",
+    "source_key": "maughan-2018-ioc-supplements",
+    "source_title": "IOC consensus statement: dietary supplements and the high-performance athlete",
+    "claim_key": "ioc-caffeine-pre",
+    "before": {},
+    "proposed": {
+      "conditions": {
+        "exercise_type": [
+          "any"
+        ]
+      },
+      "comparator": "placebo_or_none",
+      "outcome_domain": "performance"
+    },
+    "justification": "El consenso IOC presenta 3–6 mg/kg ~60 min antes como protocolo general (resistencia y otras modalidades); no restringe el tipo de ejercicio.",
+    "reference": "IOC 2018, sección de cafeína (Tabla 3, suplementos con buena evidencia); resumida en el fragmento del manifiesto. DOI 10.1136/bjsports-2018-099027; fragmento `caffeine-protocol` («Protocolo de cafeína»)",
+    "expected_impact": "Ninguno visible hoy: ningún producto alcanza 3 mg/kg en una sola porción con cadencia verificada antes del ejercicio. Permite que la penalización por matices compare la misma pregunta (placebo, rendimiento)."
+  },
+  {
+    "file": "batch1/01_maughan_2018_ioc.json",
+    "source_key": "maughan-2018-ioc-supplements",
+    "source_title": "IOC consensus statement: dietary supplements and the high-performance athlete",
+    "claim_key": "ioc-caffeine-before-during-low-dose",
+    "before": {},
+    "proposed": {
+      "conditions": {
+        "exercise_type": [
+          "endurance"
+        ],
+        "co_ingestion": [
+          "carbohydrate"
+        ]
+      },
+      "comparator": "placebo_or_none",
+      "outcome_domain": "performance"
+    },
+    "justification": "El IOC describe dosis bajas (< 3 mg/kg, ~200 mg) antes y durante ejercicio de resistencia, habitualmente con carbohidrato. Se estructura como exercise_type endurance + co_ingestion carbohydrate. VERIFICACIÓN PARCIAL: el contexto se obtuvo de un resumen del texto; conviene confirmarlo en la tabla original.",
+    "reference": "IOC 2018, sección de cafeína (protocolos de dosis bajas durante el ejercicio). DOI 10.1136/bjsports-2018-099027; fragmento `caffeine-protocol` («Protocolo de cafeína»)",
+    "expected_impact": "La cafeína durante solo se considera en sesiones de resistencia aeróbica y con carbohidrato en la misma fase. Combinado con P3/P4, elimina la cafeína en sesiones cortas o de fuerza."
+  },
+  {
+    "file": "batch1/02_guest_2021_caffeine.json",
+    "source_key": "guest-2021-issn-caffeine",
+    "source_title": "International society of sports nutrition position stand: caffeine and exercise performance",
+    "claim_key": "caffeine-3-6mgkg-pre",
+    "before": {},
+    "proposed": {
+      "conditions": {
+        "exercise_type": [
+          "any"
+        ]
+      },
+      "comparator": "placebo_or_none",
+      "outcome_domain": "performance"
+    },
+    "justification": "La posición ISSN sobre cafeína (Guest 2021) cubre múltiples modalidades: no se restringe el tipo de ejercicio.",
+    "reference": "Guest et al. 2021, posición ISSN (puntos sobre dosis 3–6 mg/kg). DOI 10.1186/s12970-020-00383-4; fragmento `dose-timing` («Dosis y momento»)",
+    "expected_impact": "Sin cambio en las recomendaciones actuales; habilita la comparación de matices por dominio."
+  },
+  {
+    "file": "batch1/02_guest_2021_caffeine.json",
+    "source_key": "guest-2021-issn-caffeine",
+    "source_title": "International society of sports nutrition position stand: caffeine and exercise performance",
+    "claim_key": "caffeine-endurance-efficacy",
+    "before": {},
+    "proposed": {
+      "conditions": {
+        "exercise_type": [
+          "endurance"
+        ]
+      },
+      "comparator": "placebo_or_none",
+      "outcome_domain": "performance"
+    },
+    "justification": "Claim de eficacia en resistencia aeróbica; el exercise_type evita aplicarlo a fuerza.",
+    "reference": "Guest et al. 2021, apartado de rendimiento de resistencia. DOI 10.1186/s12970-020-00383-4; fragmento `position-summary` («Resumen de posición»)",
+    "expected_impact": "Ninguno directo hoy (es claim de apoyo)."
+  },
+  {
+    "file": "batch1/02_guest_2021_caffeine.json",
+    "source_key": "guest-2021-issn-caffeine",
+    "source_title": "International society of sports nutrition position stand: caffeine and exercise performance",
+    "claim_key": "caffeine-minimal-effective-dose",
+    "before": {},
+    "proposed": {
+      "comparator": "placebo_or_none",
+      "outcome_domain": "performance"
+    },
+    "justification": "Solo añade comparator/outcome_domain (frente a placebo, rendimiento).",
+    "reference": "Guest et al. 2021, dosis mínima efectiva (fragmento minimal-effective-dose). DOI 10.1186/s12970-020-00383-4; fragmento `minimal-effective-dose` («Dosis mínima efectiva»)",
+    "expected_impact": "Ninguno: sigue siendo el mínimo eficaz contextual (2 mg/kg) para la cafeína durante."
+  },
+  {
+    "file": "batch1/03_jager_2017_protein.json",
+    "source_key": "jager-2017-issn-protein",
+    "source_title": "International Society of Sports Nutrition Position Stand: protein and exercise",
+    "claim_key": "protein-daily-1_4-2_0",
+    "before": {},
+    "proposed": {
+      "outcome_domain": "body_composition"
+    },
+    "justification": "Solo outcome_domain (composición corporal / balance diario).",
+    "reference": "Jäger et al. 2017, punto 2. DOI 10.1186/s12970-017-0177-8; fragmento `daily-protein` («Ingesta diaria»)",
+    "expected_impact": "Ninguno (daily_chronic de macronutrientes nunca se recomienda)."
+  },
+  {
+    "file": "batch1/03_jager_2017_protein.json",
+    "source_key": "jager-2017-issn-protein",
+    "source_title": "International Society of Sports Nutrition Position Stand: protein and exercise",
+    "claim_key": "protein-serving-20-40",
+    "before": {},
+    "proposed": {
+      "outcome_domain": "recovery"
+    },
+    "justification": "Solo outcome_domain (recuperación / síntesis proteica).",
+    "reference": "Jäger et al. 2017, punto 5 (0.25 g/kg o 20–40 g). DOI 10.1186/s12970-017-0177-8; fragmento `serving-timing` («Dosis por toma y timing»)",
+    "expected_impact": "Ninguno."
+  },
+  {
+    "file": "batch1/03_jager_2017_protein.json",
+    "source_key": "jager-2017-issn-protein",
+    "source_title": "International Society of Sports Nutrition Position Stand: protein and exercise",
+    "claim_key": "protein-pre-post",
+    "before": {},
+    "proposed": {
+      "conditions": {
+        "exercise_type": [
+          "any"
+        ]
+      },
+      "outcome_domain": "recovery"
+    },
+    "justification": "La posición ISSN (Jäger 2017) cubre también a deportistas de resistencia (punto 13) y presenta el momento como cuestión de tolerancia individual (punto 8): exercise_type any. No se marca como \"parcial\" en resistencia.",
+    "reference": "Jäger et al. 2017, Position statement puntos 8 y 13. DOI 10.1186/s12970-017-0177-8; fragmento `serving-timing` («Dosis por toma y timing»)",
+    "expected_impact": "Sin cambio en la elegibilidad; la limitación de la proteína (1 toma, después) es la política P1, no una conclusión de Jäger."
+  },
+  {
+    "file": "batch1/04_kerksick_2017_timing.json",
+    "source_key": "kerksick-2017-issn-nutrient-timing",
+    "source_title": "International society of sports nutrition position stand: nutrient timing",
+    "claim_key": "carbohydrate-30-60-during",
+    "before": {
+      "conditions": {
+        "min_exercise_minutes": 60,
+        "intensity": [
+          "high"
+        ]
+      }
+    },
+    "proposed": {
+      "conditions": {
+        "min_exercise_minutes": 60,
+        "intensity": [
+          "high"
+        ],
+        "exercise_type": [
+          "endurance"
+        ]
+      },
+      "outcome_domain": "performance"
+    },
+    "justification": "Recomendación de carbohidrato durante ejercicio prolongado de alta intensidad (resistencia aeróbica).",
+    "reference": "Kerksick et al. 2017, posición ISSN sobre nutrient timing (carbohidrato durante el ejercicio). DOI 10.1186/s12970-017-0189-4; fragmento `carb-during` («Carbohidratos durante ejercicio»)",
+    "expected_impact": "Una sesión de fuerza larga deja de recibir geles por este claim."
+  },
+  {
+    "file": "batch1/04_kerksick_2017_timing.json",
+    "source_key": "kerksick-2017-issn-nutrient-timing",
+    "source_title": "International society of sports nutrition position stand: nutrient timing",
+    "claim_key": "carbohydrate-rapid-post",
+    "before": {
+      "conditions": {
+        "notes": "Aplicable cuando se requiere recuperación rápida de glucógeno (<4 h)."
+      }
+    },
+    "proposed": {
+      "conditions": {
+        "notes": "Aplicable cuando se requiere recuperación rápida de glucógeno (<4 h).",
+        "requires": [
+          "short_recovery_window"
+        ]
+      },
+      "outcome_domain": "recovery"
+    },
+    "justification": "La recarga rápida de glucógeno (~1.2 g/kg/h) solo aplica si hay poco tiempo de recuperación entre sesiones (< 4 h), dato que la app no registra: condición NECESARIA (requires), no nota libre.",
+    "reference": "Kerksick et al. 2017, recuperación rápida de glucógeno. DOI 10.1186/s12970-017-0189-4; fragmento `rapid-glycogen` («Recuperación rápida»)",
+    "expected_impact": "Ninguno visible (la unidad g/kg/h ya no se soporta), pero deja la condición declarada para el futuro."
+  },
+  {
+    "file": "batch1/04_kerksick_2017_timing.json",
+    "source_key": "kerksick-2017-issn-nutrient-timing",
+    "source_title": "International society of sports nutrition position stand: nutrient timing",
+    "claim_key": "protein-20-40-spaced",
+    "before": {},
+    "proposed": {
+      "outcome_domain": "recovery"
+    },
+    "justification": "Solo outcome_domain.",
+    "reference": "Kerksick et al. 2017, proteína repartida. DOI 10.1186/s12970-017-0189-4; fragmento `protein-spacing` («Distribución de proteína»)",
+    "expected_impact": "Ninguno."
+  },
+  {
+    "file": "batch1/06_ais_sports_gels.json",
+    "source_key": "ais-sports-gels",
+    "source_title": "AIS Sports Supplement Framework: Sports Gels (Group A)",
+    "claim_key": "ais-gel-carb-1-2_5h",
+    "before": {
+      "conditions": {
+        "min_exercise_minutes": 60,
+        "max_exercise_minutes": 150
+      }
+    },
+    "proposed": {
+      "conditions": {
+        "min_exercise_minutes": 60,
+        "max_exercise_minutes": 150,
+        "exercise_type": [
+          "endurance"
+        ]
+      },
+      "outcome_domain": "performance"
+    },
+    "justification": "AIS describe los geles para ejercicio de resistencia de 1–2.5 h: exercise_type endurance.",
+    "reference": "AIS Sports Supplement Framework — Sports Gels (rangos de uso por duración). https://www.ausport.gov.au/ais/nutrition/supplements/group_a/sports-foods2/sports-gels; fragmento `carb-targets` («Objetivos de carbohidratos»)",
+    "expected_impact": "Fuerza larga sin geles; resistencia sin cambio."
+  },
+  {
+    "file": "batch1/06_ais_sports_gels.json",
+    "source_key": "ais-sports-gels",
+    "source_title": "AIS Sports Supplement Framework: Sports Gels (Group A)",
+    "claim_key": "ais-gel-carb-ultra",
+    "before": {
+      "conditions": {
+        "min_exercise_minutes": 150
+      }
+    },
+    "proposed": {
+      "conditions": {
+        "min_exercise_minutes": 150,
+        "exercise_type": [
+          "endurance"
+        ],
+        "min_exclusive": true
+      },
+      "outcome_domain": "performance"
+    },
+    "justification": "AIS expresa el umbral como \"> 2.5 h\": min_exclusive evita aplicar las dos bandas a la vez a los 150 min exactos.",
+    "reference": "AIS — Sports Gels (ejercicio de más de 2.5 h, hasta 90 g/h con varios carbohidratos). https://www.ausport.gov.au/ais/nutrition/supplements/group_a/sports-foods2/sports-gels; fragmento `carb-targets` («Objetivos de carbohidratos»)",
+    "expected_impact": "A 150 min exactos solo aplica 30–60 g/h; \"hasta 90\" queda como máximo orientativo desde 151 min."
+  },
+  {
+    "file": "batch1/07_ais_sports_drinks.json",
+    "source_key": "ais-sports-drinks",
+    "source_title": "AIS Sports Supplement Framework: Sports Drinks (Group A)",
+    "claim_key": "ais-drink-carb-1-2_5h",
+    "before": {
+      "conditions": {
+        "min_exercise_minutes": 60,
+        "max_exercise_minutes": 150
+      }
+    },
+    "proposed": {
+      "conditions": {
+        "min_exercise_minutes": 60,
+        "max_exercise_minutes": 150,
+        "exercise_type": [
+          "endurance"
+        ]
+      },
+      "outcome_domain": "performance"
+    },
+    "justification": "Igual que el claim de geles: bebidas deportivas para resistencia de 1–2.5 h.",
+    "reference": "AIS — Sports Drinks (rangos por duración). https://www.ausport.gov.au/ais/nutrition/supplements/group_a/sports-foods2/sports-drink; fragmento `drink-carb-targets` («Objetivos de carbohidratos»)",
+    "expected_impact": "Igual que ais-gel-carb-1-2_5h."
+  },
+  {
+    "file": "batch1/07_ais_sports_drinks.json",
+    "source_key": "ais-sports-drinks",
+    "source_title": "AIS Sports Supplement Framework: Sports Drinks (Group A)",
+    "claim_key": "ais-drink-carb-ultra",
+    "before": {
+      "conditions": {
+        "min_exercise_minutes": 150,
+        "notes": "AIS expresa el umbral como >2.5–3 h; individualizar y practicar tolerancia."
+      }
+    },
+    "proposed": {
+      "conditions": {
+        "min_exercise_minutes": 150,
+        "notes": "AIS expresa el umbral como >2.5–3 h; individualizar y practicar tolerancia.",
+        "exercise_type": [
+          "endurance"
+        ],
+        "min_exclusive": true
+      },
+      "outcome_domain": "performance"
+    },
+    "justification": "Igual que el claim ultra de geles (\"> 2.5–3 h\").",
+    "reference": "AIS — Sports Drinks (ejercicio de más de 2.5–3 h); la nota del manifiesto ya recoge el umbral. https://www.ausport.gov.au/ais/nutrition/supplements/group_a/sports-foods2/sports-drink; fragmento `drink-carb-targets` («Objetivos de carbohidratos»)",
+    "expected_impact": "Igual que ais-gel-carb-ultra."
+  },
+  {
+    "file": "batch1/08_ais_electrolytes.json",
+    "source_key": "ais-electrolyte-supplements",
+    "source_title": "AIS Sports Supplement Framework: Electrolyte Replacement Supplements (Group A)",
+    "claim_key": "ais-sodium-contextual-timing",
+    "before": {
+      "conditions": {
+        "any_of": [
+          {
+            "environment": [
+              "heat"
+            ]
+          },
+          {
+            "sweat_loss": [
+              "high"
+            ]
+          }
+        ],
+        "notes": "Especialmente relevante en calor, sudoración prolongada o pérdidas elevadas; individualizar. sweat_loss=high se evalúa con el sweat_level=alto declarado en el perfil: es un proxy práctico de pérdidas elevadas por sudor, NO una medición de la concentración de sodio del sudor ni equivale a \"salty sweat\" (que el perfil actual no registra)."
+      }
+    },
+    "proposed": {
+      "conditions": {
+        "any_of": [
+          {
+            "environment": [
+              "heat"
+            ]
+          },
+          {
+            "sweat_loss": [
+              "high"
+            ]
+          }
+        ],
+        "notes": "Especialmente relevante en calor, sudoración prolongada o pérdidas elevadas; individualizar. sweat_loss=high se evalúa con el sweat_level=alto declarado en el perfil: es un proxy práctico de pérdidas elevadas por sudor, NO una medición de la concentración de sodio del sudor ni equivale a \"salty sweat\" (que el perfil actual no registra)."
+      },
+      "outcome_domain": "hydration"
+    },
+    "justification": "Solo outcome_domain (hidratación).",
+    "reference": "AIS — Electrolyte Replacement Supplements. https://www.ausport.gov.au/ais/nutrition/supplements/group_a/sports-foods2/electrolyte-supplement2; fragmento `electrolyte-timing` («Situaciones y timing»)",
+    "expected_impact": "Ninguno."
+  },
+  {
+    "file": "batch1/08_ais_electrolytes.json",
+    "source_key": "ais-electrolyte-supplements",
+    "source_title": "AIS Sports Supplement Framework: Electrolyte Replacement Supplements (Group A)",
+    "claim_key": "ais-sodium-500-700mgl",
+    "before": {},
+    "proposed": {
+      "outcome_domain": "hydration"
+    },
+    "justification": "Solo outcome_domain (hidratación). La dosis sigue siendo solo \"durante\".",
+    "reference": "AIS — Electrolyte Replacement Supplements. https://www.ausport.gov.au/ais/nutrition/supplements/group_a/sports-foods2/electrolyte-supplement2; fragmento `sodium-caveat` («Sodio durante ejercicio»)",
+    "expected_impact": "Ninguno."
+  },
+  {
+    "file": "batch1/11_obrien_2011_ratio.json",
+    "source_key": "obrien-rowlands-2011-fructose-maltodextrin",
+    "source_title": "Fructose-maltodextrin ratio in a carbohydrate-electrolyte solution differentially affects exogenous carbohydrate oxidation rate, gut comfort, and performance",
+    "claim_key": "ratio-0_8-oxidation",
+    "before": {},
+    "proposed": {
+      "conditions": {
+        "exercise_type": [
+          "endurance"
+        ]
+      },
+      "comparator": "other_formulation",
+      "outcome_domain": "metabolic"
+    },
+    "justification": "Ensayo en ciclistas entrenados que compara proporciones fructosa:maltodextrina: comparator other_formulation, dominio metabólico, resistencia aeróbica.",
+    "reference": "O'Brien y Rowlands 2011, resultados de oxidación exógena. DOI 10.1152/ajpgi.00419.2010; fragmento `protocol` («Protocolo»), fragmento `results` («Resultados»)",
+    "expected_impact": "Se aplica como parcial a carrera (estudio en ciclistas). No penaliza nada (compara formulaciones)."
+  },
+  {
+    "file": "batch1/11_obrien_2011_ratio.json",
+    "source_key": "obrien-rowlands-2011-fructose-maltodextrin",
+    "source_title": "Fructose-maltodextrin ratio in a carbohydrate-electrolyte solution differentially affects exogenous carbohydrate oxidation rate, gut comfort, and performance",
+    "claim_key": "ratio-0_8-gut-comfort",
+    "before": {},
+    "proposed": {
+      "conditions": {
+        "exercise_type": [
+          "endurance"
+        ]
+      },
+      "comparator": "other_formulation",
+      "outcome_domain": "gi_tolerance"
+    },
+    "justification": "Igual que el anterior, dominio tolerancia gastrointestinal.",
+    "reference": "O'Brien y Rowlands 2011, confort gastrointestinal. DOI 10.1152/ajpgi.00419.2010; fragmento `protocol` («Protocolo»), fragmento `results` («Resultados»)",
+    "expected_impact": "Ninguno directo."
+  },
+  {
+    "file": "batch1/12_hearris_2022_120g.json",
+    "source_key": "hearris-2022-120g-cho-forms",
+    "source_title": "13C-glucose-fructose labelling reveals comparable exogenous CHO oxidation during exercise when consuming 120 g/h in fluid, gel, jelly chew or co-ingestion",
+    "claim_key": "120g-forms-oxidation-neutral",
+    "before": {},
+    "proposed": {
+      "conditions": {
+        "exercise_type": [
+          "endurance"
+        ]
+      },
+      "comparator": "other_form",
+      "outcome_domain": "metabolic"
+    },
+    "justification": "Compara gel, bebida y chew a 120 g/h: es una comparación de FORMATOS (other_form), no de eficacia del carbohidrato.",
+    "reference": "Hearris et al. 2022, resultados de oxidación entre formas de entrega. DOI 10.1152/japplphysiol.00091.2022; fragmento `protocol` («Protocolo»), fragmento `oxidation-tolerance` («Oxidación y tolerancia»)",
+    "expected_impact": "Ya no puede penalizar la eficacia del carbohidrato; se muestra como contexto."
+  },
+  {
+    "file": "batch1/12_hearris_2022_120g.json",
+    "source_key": "hearris-2022-120g-cho-forms",
+    "source_title": "13C-glucose-fructose labelling reveals comparable exogenous CHO oxidation during exercise when consuming 120 g/h in fluid, gel, jelly chew or co-ingestion",
+    "claim_key": "120g-gi-tolerance",
+    "before": {},
+    "proposed": {
+      "conditions": {
+        "exercise_type": [
+          "endurance"
+        ]
+      },
+      "comparator": "other_form",
+      "outcome_domain": "gi_tolerance"
+    },
+    "justification": "Igual, dominio tolerancia gastrointestinal.",
+    "reference": "Hearris et al. 2022, síntomas gastrointestinales. DOI 10.1152/japplphysiol.00091.2022; fragmento `protocol` («Protocolo»), fragmento `oxidation-tolerance` («Oxidación y tolerancia»)",
+    "expected_impact": "Contexto, sin penalización."
+  },
+  {
+    "file": "batch1/12_hearris_2022_120g.json",
+    "source_key": "hearris-2022-120g-cho-forms",
+    "source_title": "13C-glucose-fructose labelling reveals comparable exogenous CHO oxidation during exercise when consuming 120 g/h in fluid, gel, jelly chew or co-ingestion",
+    "claim_key": "120g-form-performance-neutral",
+    "before": {},
+    "proposed": {
+      "conditions": {
+        "exercise_type": [
+          "endurance"
+        ]
+      },
+      "comparator": "other_form",
+      "outcome_domain": "performance"
+    },
+    "justification": "Igual, dominio rendimiento: \"sin diferencias entre formatos\" no equivale a \"sin eficacia\".",
+    "reference": "Hearris et al. 2022, capacidad de ejercicio entre formas. DOI 10.1152/japplphysiol.00091.2022; fragmento `exercise-capacity` («Capacidad de ejercicio»)",
+    "expected_impact": "Contexto, sin penalización."
+  },
+  {
+    "file": "batch2/09_sis-beta-fuel-nootropics-current.json",
+    "source_key": "sis-beta-fuel-nootropics-current",
+    "source_title": "Science in Sport — BETA Fuel + Nootropics (current product page)",
+    "claim_key": "nootropics-current-use",
+    "before": {
+      "conditions": {
+        "notes": "Uso en las fases finales del ejercicio de resistencia prolongado (instrucción del fabricante)."
+      }
+    },
+    "proposed": {
+      "conditions": {
+        "notes": "Uso en las fases finales del ejercicio de resistencia prolongado (instrucción del fabricante).",
+        "requires": [
+          "late_phase_prolonged"
+        ]
+      }
+    },
+    "justification": "La ficha oficial indica uso en las fases finales del ejercicio de resistencia prolongado: condición NECESARIA (requires late_phase_prolonged). El fabricante no fija duración; la interpretación > 150 min es la política P4 del recomendador.",
+    "reference": "Ficha oficial BETA Fuel + Nootropics (fragmento current-use); confirmado en el centro de ayuda de SiS (\"Beta Fuel - Recommended use\": fases finales, máximo 1/día). \"Which gel when\" no se pudo leer (HTTP 405).. https://www.scienceinsport.com/beta-fuel-nootropics-pack; fragmento `current-use` («Uso del fabricante»)",
+    "expected_impact": "Nootropics deja de aparecer en sesiones de 30, 60 y 90 min; se mantiene en > 150 min con máximo 1/día y sustitución de 1 gel."
+  }
+]

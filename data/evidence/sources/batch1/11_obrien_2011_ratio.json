@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.3",
   "source": {
     "source_key": "obrien-rowlands-2011-fructose-maltodextrin",
     "source_type": "crossover_trial",
@@ -69,7 +69,14 @@
       "chunk_keys": [
         "protocol",
         "results"
-      ]
+      ],
+      "conditions": {
+        "exercise_type": [
+          "endurance"
+        ]
+      },
+      "comparator": "other_formulation",
+      "outcome_domain": "metabolic"
     },
     {
       "claim_key": "ratio-0_8-gut-comfort",
@@ -97,7 +104,14 @@
       "chunk_keys": [
         "protocol",
         "results"
-      ]
+      ],
+      "conditions": {
+        "exercise_type": [
+          "endurance"
+        ]
+      },
+      "comparator": "other_formulation",
+      "outcome_domain": "gi_tolerance"
     }
   ],
   "product_relations": [],

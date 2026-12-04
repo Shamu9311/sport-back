@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.3",
+  "source": {
+    "source_key": "vitale-getzin-2019-endurance-nutrition",
+    "source_type": "narrative_review",
+    "title": "Nutrition and Supplement Update for the Endurance Athlete: Review and Recommendations",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6628334/",
+    "accessed_date": "2026-12-01",
+    "review_status": "reviewed",
+    "language": "en",
+    "doi": "10.3390/nu11061289",
+    "year": 2019,
+    "journal": "Nutrients",
+    "open_access": true,
+    "license": "CC BY 4.0",
+    "peer_reviewed": true,
+    "notes": "Texto completo verificado el 2026-12-01 (PDF publicado en eScholarship; PMC con verificación anti-bot). Sin financiación externa ni conflictos de interés declarados. Las recomendaciones de carbohidrato durante el ejercicio (§3.1.2 \"During Competition, Fueling\" y Tabla 1) están enmarcadas para competición. LIMITACIÓN DOCUMENTADA: la app no distingue entrenamiento de competición; la intensidad alta se usa como proxy operativo y el objetivo de 60–70 g/h se presenta como contextual, no obligatorio, nunca en entrenamientos suaves o moderados.",
+    "reviewed_by": "Samuel Pérez Arpi",
+    "reviewed_at": "2026-12-02T02:29:09.052Z",
+    "evidence_level": "C",
+    "evidence_level_rationale": "C: revisión narrativa (búsqueda en PubMed/Medline sin metaanálisis ni evaluación formal de calidad), revisada por pares."
+  },
+  "chunks": [
+    {
+      "chunk_key": "fueling-during-competition",
+      "section": "recommendation",
+      "content_kind": "own_summary",
+      "heading": "3.1.2 During Competition, Fueling",
+      "content": "Resumen propio: para eventos de menos de 60 min no se requiere carbohidrato exógeno; para eventos de 1–2.5 h se recomiendan habitualmente 30–60 g/h; para eventos de más de 2.5 h, 60–70 g/h y hasta 90 g/h si se toleran, con mezclas de glucosa y fructosa a ingestas altas. Los autores recomiendan practicar el plan a intensidad de competición por la tolerancia gastrointestinal y reducir el carbohidrato alrededor de un 10% en calor."
+    },
+    {
+      "chunk_key": "table-1-during-exercise",
+      "section": "table",
+      "content_kind": "own_summary",
+      "heading": "Tabla 1, columna During Exercise",
+      "content": "Resumen propio: la Tabla 1 resume el carbohidrato durante el ejercicio como 30–60 g/h (< 2.5 h), 60–70 g/h (> 2.5 h) y 90 g/h (> 2.5 h, si se tolera)."
+    }
+  ],
+  "claims": [
+    {
+      "claim_key": "vitale-cho-events-1-2_5h",
+      "claim_type": "dosage_guideline",
+      "ingredient": "carbohydrate",
+      "effect_direction": "positive",
+      "outcome": "rendimiento en eventos de resistencia",
+      "outcome_domain": "performance",
+      "result_summary": "En competición, para eventos de 1–2.5 h se recomiendan habitualmente 30–60 g/h de carbohidrato.",
+      "statistical_significance": "not_tested",
+      "review_status": "reviewed",
+      "timing_context": [
+        "during"
+      ],
+      "timing_evidence_strength": "moderate",
+      "dose_value": 30,
+      "dose_value_max": 60,
+      "dose_unit": "g/h",
+      "population": "deportistas de resistencia (eventos y competición)",
+      "conditions": {
+        "min_exercise_minutes": 60,
+        "max_exercise_minutes": 150,
+        "exercise_type": [
+          "endurance"
+        ]
+      },
+      "limitations": "Revisión narrativa; coincide con AIS 1–2.5 h. Enmarcada para eventos.",
+      "chunk_keys": [
+        "fueling-during-competition",
+        "table-1-during-exercise"
+      ],
+      "evidence_strength": "C"
+    },
+    {
+      "claim_key": "vitale-cho-events-gt-2_5h",
+      "claim_type": "dosage_guideline",
+      "ingredient": "carbohydrate",
+      "effect_direction": "positive",
+      "outcome": "rendimiento en eventos de resistencia de más de 2.5 h",
+      "outcome_domain": "performance",
+      "result_summary": "En competición, para eventos de más de 2.5 h se asocian ingestas de 60–70 g/h de carbohidrato con mejor rendimiento.",
+      "statistical_significance": "not_tested",
+      "review_status": "reviewed",
+      "timing_context": [
+        "during"
+      ],
+      "timing_evidence_strength": "moderate",
+      "dose_value": 60,
+      "dose_value_max": 70,
+      "dose_unit": "g/h",
+      "population": "deportistas de resistencia (eventos y competición)",
+      "conditions": {
+        "min_exercise_minutes": 150,
+        "min_exclusive": true,
+        "exercise_type": [
+          "endurance"
+        ],
+        "intensity": [
+          "high"
+        ],
+        "notes": "La fuente lo enmarca en competición; la app usa la intensidad alta como proxy operativo (limitación documentada). Objetivo contextual, no obligatorio."
+      },
+      "limitations": "Recomendación para eventos: no generalizar a entrenamientos suaves o moderados. Practicar la tolerancia gastrointestinal; reducir ~10% en calor según los autores.",
+      "chunk_keys": [
+        "fueling-during-competition",
+        "table-1-during-exercise"
+      ],
+      "evidence_strength": "C"
+    },
+    {
+      "claim_key": "vitale-cho-up-to-90-if-tolerated",
+      "claim_type": "dosage_guideline",
+      "ingredient": "carbohydrate",
+      "effect_direction": "positive",
+      "outcome": "rendimiento en eventos de resistencia de más de 2.5 h",
+      "outcome_domain": "performance",
+      "result_summary": "En competición, en eventos de más de 2.5 h, hasta 90 g/h si se toleran, con mezclas de glucosa y fructosa a ingestas altas.",
+      "statistical_significance": "not_tested",
+      "review_status": "reviewed",
+      "timing_context": [
+        "during"
+      ],
+      "timing_evidence_strength": "moderate",
+      "dose_value_max": 90,
+      "dose_unit": "g/h",
+      "population": "deportistas de resistencia (eventos y competición)",
+      "conditions": {
+        "min_exercise_minutes": 150,
+        "min_exclusive": true,
+        "exercise_type": [
+          "endurance"
+        ]
+      },
+      "limitations": "Máximo orientativo condicionado a la tolerancia; no es un objetivo obligatorio.",
+      "chunk_keys": [
+        "fueling-during-competition",
+        "table-1-during-exercise"
+      ],
+      "evidence_strength": "C"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.3",
+  "source": {
+    "source_key": "sis-beta-fuel-recommended-use-help",
+    "source_type": "manufacturer_specification",
+    "title": "Science in Sport — Beta Fuel: Recommended use (help centre)",
+    "organization": "Science in Sport (SiS)",
+    "url": "https://help.scienceinsport.com/en-GB/beta-fuel---recommended-use-563007",
+    "accessed_date": "2026-11-24",
+    "review_status": "draft",
+    "language": "en",
+    "notes": "BORRADOR. Instrucciones del fabricante (nunca evidencia de eficacia). La página muestra 'Updated 10 months ago' (fecha relativa). La página 'Which gel when' (https://www.scienceinsport.com/sports-nutrition/which-gel-when/) devolvió HTTP 405 y NO se ha verificado; no se incluye la mención a 'la última hora de la carrera'. El fabricante no declara una duración mínima."
+  },
+  "chunks": [
+    {
+      "chunk_key": "nootropics-use",
+      "section": "product_information",
+      "content": "Resumen propio (borrador): el centro de ayuda de SiS indica que BETA Fuel + Nootropics aporta un estímulo mental pensado sobre todo para las fases finales del ejercicio y recomienda como máximo una porción al día. No indica una duración mínima de sesión.",
+      "content_kind": "own_summary",
+      "heading": "BETA Fuel + Nootropics"
+    }
+  ],
+  "claims": [
+    {
+      "claim_key": "nootropics-final-phases-max-1-day",
+      "claim_type": "usage_instruction",
+      "product_specific": true,
+      "product_id": 5,
+      "effect_direction": "not_applicable",
+      "result_summary": "Borrador: el fabricante indica su uso en las fases finales del ejercicio y un máximo de una porción al día.",
+      "statistical_significance": "not_tested",
+      "review_status": "draft",
+      "timing_context": ["during"],
+      "timing_evidence_strength": "not_assessed",
+      "frequency": "máximo 1 porción al día, en las fases finales del ejercicio",
+      "dose_value_max": 1,
+      "dose_unit": "servings_per_day",
+      "conditions": { "requires": ["late_phase_prolonged"], "notes": "Fases finales del ejercicio (fabricante). Sin duración mínima declarada: la interpretación operativa > 150 min es la política P4 del recomendador, no del fabricante." },
+      "chunk_keys": ["nootropics-use"]
+    }
+  ],
+  "product_relations": [
+    { "product_id": 5, "relation_type": "manufacturer_specification", "rationale": "Instrucción oficial del propio producto." }
+  ],
+  "product_ingredients": []
+}

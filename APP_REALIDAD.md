@@ -1,3 +1,5 @@
+> **Documento histórico.** Describe un estado anterior del proyecto (MariaDB/MySQL, flujo con un número fijo de recomendaciones). La implementación vigente usa PostgreSQL/Supabase y Evidence RAG como flujo principal: ver `docs/EVIDENCE_RAG.md` y `data/evidence/README.md` §7.
+
 # APP_REALIDAD.md — Estado real de la aplicación (auditoría de código)
 
 > **Propósito:** documentar EXACTAMENTE lo que la aplicación hace hoy, con evidencia en código, para contrastarlo con lo que se afirme en una tesis de pregrado.

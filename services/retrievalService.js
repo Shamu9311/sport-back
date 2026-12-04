@@ -3,6 +3,8 @@ import pool from '../config/db.js';
 import { generateUserProfileEmbedding } from './embeddingServices.js';
 import { findSimilarProducts } from './vectorSearchService.js';
 import Feedback from '../models/feedbackModel.js';
+import { checkDiet, dietSqlClauses } from './dietRules.js';
+import { LOW_TOLERANCE_CAFFEINE_MAX_MG } from './recommendationPolicy.js';
 
 const MAX_CANDIDATE_PRODUCTS = 20; // Número máximo de productos a recuperar
 // Mínimo de candidatos por momento de consumo (pre / durante / post / diario) que recibe el LLM
@@ -39,35 +41,19 @@ export function balanceByUsageContext(rankedProducts, max = MAX_CANDIDATE_PRODUC
  * fuente de candidatos aplique exactamente las mismas reglas.
  */
 export function passesHardFilters(product, userProfile) {
-    // Restricciones dietéticas
-    if (userProfile.dietary_restrictions && userProfile.dietary_restrictions.toLowerCase() !== 'no') {
-        const restrictions = userProfile.dietary_restrictions.toLowerCase();
-        const attributes = (Array.isArray(product.attributes) ? product.attributes.join(',') : (product.attributes || '')).toLowerCase();
+    // Restricciones dietéticas: mapa único (dietRules.js), igual en todos los recuperadores
+    if (!checkDiet(product.attributes, userProfile.dietary_restrictions).ok) return false;
 
-        if (restrictions.includes('vegano') && !attributes.includes('vegano')) {
-            return false;
-        }
-        if (restrictions.includes('vegetariano') &&
-            !attributes.includes('vegetariano') &&
-            !attributes.includes('vegano')) {
-            return false;
-        }
-        if (restrictions.includes('libre de gluten') && !attributes.includes('libre de gluten')) {
-            return false;
-        }
-    }
-
-    // Tolerancia a cafeína
+    // Tolerancia a cafeína. Una cantidad desconocida no se asume 0: con tolerancia "no" o "bajo" se excluye el
+    // producto marcado "con cafeína" sin cantidad declarada.
     if (userProfile.caffeine_tolerance) {
         const tolerance = userProfile.caffeine_tolerance.toLowerCase();
-        const caffeine = product.caffeine_mg || 0;
-
-        if (tolerance === 'no' && caffeine > 0) {
-            return false;
-        }
-        if (tolerance === 'bajo' && caffeine > 50) {
-            return false;
-        }
+        const caffeine = Number(product.caffeine_mg || 0);
+        const flagged = String(product.attributes || '').toLowerCase().includes('con cafeina');
+        if ((tolerance === 'no' || tolerance === 'bajo') && flagged && !(caffeine > 0)) return false;
+        if (tolerance === 'no' && caffeine > 0) return false;
+        // P2: política conservadora del sistema (no es un umbral científico)
+        if (tolerance === 'bajo' && caffeine > LOW_TOLERANCE_CAFFEINE_MAX_MG) return false;
     }
 
     return true;
@@ -244,42 +230,20 @@ async function getCandidateProductsWithSQL(userProfile, excludedProductIds = [])
         whereClauses.push(`NOT (p.product_id = ANY($${queryParams.length}::int[]))`);
     }
 
-    // Filtrar por restricciones dietéticas
-    // Esto es simplificado. Si tienes una tabla de unión para user_profile_dietary_restrictions, la query sería más compleja.
-    // Por ahora, asumimos que userProfile.dietary_restrictions es un string que coincide con un product_attributes.name
-    // Ejemplo: 'vegano', 'libre de gluten'. Si son múltiples, necesitarás parsear el string o mejorar la BD.
-    if (userProfile.dietary_restrictions && userProfile.dietary_restrictions.toLowerCase() !== 'no') {
-        // Suponemos que dietary_restrictions es una sola palabra como 'vegetariano', 'vegano', etc.
-        // Esta parte necesitará ser más robusta si el usuario puede tener múltiples restricciones.
-        // Por ahora, vamos a asumir que es UNA de las opciones de product_attributes.name
-        // Podrías necesitar una subconsulta o JOINs más complejos si el usuario tiene 'vegetariano, libre de gluten'
-        const restrictions = userProfile.dietary_restrictions.split(',').map(r => r.trim().toLowerCase());
-        
-        // Ejemplo MUY simplificado, puede no cubrir todos los casos de product_attributes bien
-        // Necesitarías un mapeo o lógica más compleja para restricciones múltiples o compuestas
-        restrictions.forEach(restriction => {
-            // Esta condición es general y puede no ser 100% precisa para todos los mapeos posibles
-            // ej. un producto 'vegano' también es 'vegetariano'.
-            // Necesitas tener los product_attributes BIEN definidos para esto.
-             if (restriction === 'vegetariano') {
-                whereClauses.push(`(pa.name = 'vegetariano' OR pa.name = 'vegano')`); // Vegano implica vegetariano
-            } else if (restriction === 'vegano') {
-                 whereClauses.push(`pa.name = 'vegano'`);
-            } else if (restriction === 'libre de gluten') {
-                 whereClauses.push(`pa.name = 'libre de gluten'`);
-            } // ... y así sucesivamente para otras restricciones mapeadas a tus 'product_attributes.name'
-            // Este es un punto crítico a refinar basado en cómo modeles las restricciones y los atributos
-        });
-    }
+    // Restricciones dietéticas: una cláusula EXISTS por restricción (mismo mapa que el resto de recuperadores)
+    whereClauses.push(...dietSqlClauses(userProfile.dietary_restrictions, (value) => { queryParams.push(value); return queryParams.length; }));
 
     // Filtrar/priorizar por tolerancia a la cafeína
     if (userProfile.caffeine_tolerance) {
         switch (userProfile.caffeine_tolerance.toLowerCase()) {
             case 'no':
                 whereClauses.push(`(pn.caffeine_mg IS NULL OR pn.caffeine_mg = 0)`);
+                whereClauses.push(`NOT EXISTS (SELECT 1 FROM product_attributes_mapping cm JOIN product_attributes ca ON ca.attribute_id = cm.attribute_id
+                    WHERE cm.product_id = p.product_id AND lower(ca.name) = 'con cafeina' AND COALESCE(pn.caffeine_mg, 0) = 0)`);
                 break;
             case 'bajo': // Permitir bajo o nulo
-                whereClauses.push(`(pn.caffeine_mg IS NULL OR pn.caffeine_mg <= 50)`); // 50mg como ejemplo de bajo
+                // P2: política conservadora del sistema (no es un umbral científico)
+                whereClauses.push(`(pn.caffeine_mg IS NULL OR pn.caffeine_mg <= ${Number(LOW_TOLERANCE_CAFFEINE_MAX_MG)})`);
                 break;
             // Para 'medio' o 'alto', podríamos no filtrar o incluso priorizar los que SÍ tienen cafeína,
             // pero eso se vuelve más una priorización que un filtro duro.

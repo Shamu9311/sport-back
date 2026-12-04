@@ -1,0 +1,466 @@
+diff --git a/data/evidence/sources/batch1/01_maughan_2018_ioc.json b/data/evidence/sources/batch1/01_maughan_2018_ioc.json
+index 3f8eaa3..4a48be7 100644
+--- a/data/evidence/sources/batch1/01_maughan_2018_ioc.json
++++ b/data/evidence/sources/batch1/01_maughan_2018_ioc.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema_version": "1.0",
++  "schema_version": "1.3",
+   "source": {
+     "source_key": "maughan-2018-ioc-supplements",
+     "source_type": "consensus",
+@@ -71,7 +71,14 @@
+       "evidence_strength": "A",
+       "chunk_keys": [
+         "caffeine-protocol"
+-      ]
++      ],
++      "conditions": {
++        "exercise_type": [
++          "any"
++        ]
++      },
++      "comparator": "placebo_or_none",
++      "outcome_domain": "performance"
+     },
+     {
+       "claim_key": "ioc-caffeine-before-during-low-dose",
+@@ -95,7 +102,17 @@
+       "evidence_strength": "A",
+       "chunk_keys": [
+         "caffeine-protocol"
+-      ]
++      ],
++      "conditions": {
++        "exercise_type": [
++          "endurance"
++        ],
++        "co_ingestion": [
++          "carbohydrate"
++        ]
++      },
++      "comparator": "placebo_or_none",
++      "outcome_domain": "performance"
+     },
+     {
+       "claim_key": "ioc-creatine-maintenance",
+diff --git a/data/evidence/sources/batch1/02_guest_2021_caffeine.json b/data/evidence/sources/batch1/02_guest_2021_caffeine.json
+index dfce584..afe2254 100644
+--- a/data/evidence/sources/batch1/02_guest_2021_caffeine.json
++++ b/data/evidence/sources/batch1/02_guest_2021_caffeine.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema_version": "1.0",
++  "schema_version": "1.3",
+   "source": {
+     "source_key": "guest-2021-issn-caffeine",
+     "source_type": "position_stand",
+@@ -75,7 +75,14 @@
+       "evidence_strength": "A",
+       "chunk_keys": [
+         "dose-timing"
+-      ]
++      ],
++      "conditions": {
++        "exercise_type": [
++          "any"
++        ]
++      },
++      "comparator": "placebo_or_none",
++      "outcome_domain": "performance"
+     },
+     {
+       "claim_key": "caffeine-endurance-efficacy",
+@@ -98,7 +105,14 @@
+       "evidence_strength": "A",
+       "chunk_keys": [
+         "position-summary"
+-      ]
++      ],
++      "conditions": {
++        "exercise_type": [
++          "endurance"
++        ]
++      },
++      "comparator": "placebo_or_none",
++      "outcome_domain": "performance"
+     },
+     {
+       "claim_key": "caffeine-gels-chews",
+@@ -142,7 +156,9 @@
+       "evidence_strength": "C",
+       "chunk_keys": [
+         "minimal-effective-dose"
+-      ]
++      ],
++      "comparator": "placebo_or_none",
++      "outcome_domain": "performance"
+     }
+   ],
+   "product_relations": [],
+diff --git a/data/evidence/sources/batch1/03_jager_2017_protein.json b/data/evidence/sources/batch1/03_jager_2017_protein.json
+index 4e6dab6..af3b3bc 100644
+--- a/data/evidence/sources/batch1/03_jager_2017_protein.json
++++ b/data/evidence/sources/batch1/03_jager_2017_protein.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema_version": "1.0",
++  "schema_version": "1.3",
+   "source": {
+     "source_key": "jager-2017-issn-protein",
+     "source_type": "position_stand",
+@@ -62,7 +62,8 @@
+       "evidence_strength": "A",
+       "chunk_keys": [
+         "daily-protein"
+-      ]
++      ],
++      "outcome_domain": "body_composition"
+     },
+     {
+       "claim_key": "protein-serving-20-40",
+@@ -87,7 +88,8 @@
+       "evidence_strength": "A",
+       "chunk_keys": [
+         "serving-timing"
+-      ]
++      ],
++      "outcome_domain": "recovery"
+     },
+     {
+       "claim_key": "protein-pre-post",
+@@ -108,7 +110,13 @@
+       "evidence_strength": "A",
+       "chunk_keys": [
+         "serving-timing"
+-      ]
++      ],
++      "conditions": {
++        "exercise_type": [
++          "any"
++        ]
++      },
++      "outcome_domain": "recovery"
+     }
+   ],
+   "product_relations": [],
+diff --git a/data/evidence/sources/batch1/04_kerksick_2017_timing.json b/data/evidence/sources/batch1/04_kerksick_2017_timing.json
+index c5d7908..f1c0394 100644
+--- a/data/evidence/sources/batch1/04_kerksick_2017_timing.json
++++ b/data/evidence/sources/batch1/04_kerksick_2017_timing.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema_version": "1.0",
++  "schema_version": "1.3",
+   "source": {
+     "source_key": "kerksick-2017-issn-nutrient-timing",
+     "source_type": "position_stand",
+@@ -67,13 +67,17 @@
+         "min_exercise_minutes": 60,
+         "intensity": [
+           "high"
++        ],
++        "exercise_type": [
++          "endurance"
+         ]
+       },
+       "outcome": "disponibilidad de combustible y rendimiento",
+       "evidence_strength": "A",
+       "chunk_keys": [
+         "carb-during"
+-      ]
++      ],
++      "outcome_domain": "performance"
+     },
+     {
+       "claim_key": "carbohydrate-rapid-post",
+@@ -93,13 +97,17 @@
+       "timing_details": "Recuperación postejercicio cuando el intervalo hasta la siguiente sesión es <4 h.",
+       "timing_evidence_strength": "moderate",
+       "conditions": {
+-        "notes": "Aplicable cuando se requiere recuperación rápida de glucógeno (<4 h)."
++        "notes": "Aplicable cuando se requiere recuperación rápida de glucógeno (<4 h).",
++        "requires": [
++          "short_recovery_window"
++        ]
+       },
+       "outcome": "resíntesis de glucógeno",
+       "evidence_strength": "A",
+       "chunk_keys": [
+         "rapid-glycogen"
+-      ]
++      ],
++      "outcome_domain": "recovery"
+     },
+     {
+       "claim_key": "protein-20-40-spaced",
+@@ -124,7 +132,8 @@
+       "evidence_strength": "A",
+       "chunk_keys": [
+         "protein-spacing"
+-      ]
++      ],
++      "outcome_domain": "recovery"
+     }
+   ],
+   "product_relations": [],
+diff --git a/data/evidence/sources/batch1/06_ais_sports_gels.json b/data/evidence/sources/batch1/06_ais_sports_gels.json
+index 24c305e..b03805f 100644
+--- a/data/evidence/sources/batch1/06_ais_sports_gels.json
++++ b/data/evidence/sources/batch1/06_ais_sports_gels.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema_version": "1.0",
++  "schema_version": "1.3",
+   "source": {
+     "source_key": "ais-sports-gels",
+     "source_type": "official_framework",
+@@ -51,13 +51,17 @@
+       "timing_evidence_strength": "moderate",
+       "conditions": {
+         "min_exercise_minutes": 60,
+-        "max_exercise_minutes": 150
++        "max_exercise_minutes": 150,
++        "exercise_type": [
++          "endurance"
++        ]
+       },
+       "outcome": "aporte de combustible para músculo y SNC",
+       "evidence_strength": "A",
+       "chunk_keys": [
+         "carb-targets"
+-      ]
++      ],
++      "outcome_domain": "performance"
+     },
+     {
+       "claim_key": "ais-gel-carb-ultra",
+@@ -76,13 +80,18 @@
+       "timing_details": "Durante ejercicio prolongado/ultra-resistencia.",
+       "timing_evidence_strength": "moderate",
+       "conditions": {
+-        "min_exercise_minutes": 150
++        "min_exercise_minutes": 150,
++        "exercise_type": [
++          "endurance"
++        ],
++        "min_exclusive": true
+       },
+       "outcome": "absorción, oxidación y rendimiento durante ejercicio prolongado",
+       "evidence_strength": "A",
+       "chunk_keys": [
+         "carb-targets"
+-      ]
++      ],
++      "outcome_domain": "performance"
+     },
+     {
+       "claim_key": "ais-gel-pre",
+diff --git a/data/evidence/sources/batch1/07_ais_sports_drinks.json b/data/evidence/sources/batch1/07_ais_sports_drinks.json
+index 0fc67d6..51bc545 100644
+--- a/data/evidence/sources/batch1/07_ais_sports_drinks.json
++++ b/data/evidence/sources/batch1/07_ais_sports_drinks.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema_version": "1.0",
++  "schema_version": "1.3",
+   "source": {
+     "source_key": "ais-sports-drinks",
+     "source_type": "official_framework",
+@@ -72,13 +72,17 @@
+       "timing_evidence_strength": "moderate",
+       "conditions": {
+         "min_exercise_minutes": 60,
+-        "max_exercise_minutes": 150
++        "max_exercise_minutes": 150,
++        "exercise_type": [
++          "endurance"
++        ]
+       },
+       "outcome": "aporte de combustible durante ejercicio",
+       "evidence_strength": "A",
+       "chunk_keys": [
+         "drink-carb-targets"
+-      ]
++      ],
++      "outcome_domain": "performance"
+     },
+     {
+       "claim_key": "ais-drink-carb-ultra",
+@@ -98,13 +102,18 @@
+       "timing_evidence_strength": "moderate",
+       "conditions": {
+         "min_exercise_minutes": 150,
+-        "notes": "AIS expresa el umbral como >2.5–3 h; individualizar y practicar tolerancia."
++        "notes": "AIS expresa el umbral como >2.5–3 h; individualizar y practicar tolerancia.",
++        "exercise_type": [
++          "endurance"
++        ],
++        "min_exclusive": true
+       },
+       "outcome": "aporte de combustible durante ejercicio",
+       "evidence_strength": "A",
+       "chunk_keys": [
+         "drink-carb-targets"
+-      ]
++      ],
++      "outcome_domain": "performance"
+     }
+   ],
+   "product_relations": [],
+diff --git a/data/evidence/sources/batch1/08_ais_electrolytes.json b/data/evidence/sources/batch1/08_ais_electrolytes.json
+index 5b28d59..916d5d8 100644
+--- a/data/evidence/sources/batch1/08_ais_electrolytes.json
++++ b/data/evidence/sources/batch1/08_ais_electrolytes.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema_version": "1.2",
++  "schema_version": "1.3",
+   "source": {
+     "source_key": "ais-electrolyte-supplements",
+     "source_type": "official_framework",
+@@ -66,7 +66,8 @@
+       "evidence_strength": "A",
+       "chunk_keys": [
+         "electrolyte-timing"
+-      ]
++      ],
++      "outcome_domain": "hydration"
+     },
+     {
+       "claim_key": "ais-sodium-500-700mgl",
+@@ -90,7 +91,8 @@
+       "evidence_strength": "C",
+       "chunk_keys": [
+         "sodium-caveat"
+-      ]
++      ],
++      "outcome_domain": "hydration"
+     }
+   ],
+   "product_relations": [],
+diff --git a/data/evidence/sources/batch1/11_obrien_2011_ratio.json b/data/evidence/sources/batch1/11_obrien_2011_ratio.json
+index dd7a4a9..fb74a31 100644
+--- a/data/evidence/sources/batch1/11_obrien_2011_ratio.json
++++ b/data/evidence/sources/batch1/11_obrien_2011_ratio.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema_version": "1.0",
++  "schema_version": "1.3",
+   "source": {
+     "source_key": "obrien-rowlands-2011-fructose-maltodextrin",
+     "source_type": "crossover_trial",
+@@ -69,7 +69,14 @@
+       "chunk_keys": [
+         "protocol",
+         "results"
+-      ]
++      ],
++      "conditions": {
++        "exercise_type": [
++          "endurance"
++        ]
++      },
++      "comparator": "other_formulation",
++      "outcome_domain": "metabolic"
+     },
+     {
+       "claim_key": "ratio-0_8-gut-comfort",
+@@ -97,7 +104,14 @@
+       "chunk_keys": [
+         "protocol",
+         "results"
+-      ]
++      ],
++      "conditions": {
++        "exercise_type": [
++          "endurance"
++        ]
++      },
++      "comparator": "other_formulation",
++      "outcome_domain": "gi_tolerance"
+     }
+   ],
+   "product_relations": [],
+diff --git a/data/evidence/sources/batch1/12_hearris_2022_120g.json b/data/evidence/sources/batch1/12_hearris_2022_120g.json
+index 305b7ed..917610b 100644
+--- a/data/evidence/sources/batch1/12_hearris_2022_120g.json
++++ b/data/evidence/sources/batch1/12_hearris_2022_120g.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema_version": "1.0",
++  "schema_version": "1.3",
+   "source": {
+     "source_key": "hearris-2022-120g-cho-forms",
+     "source_type": "crossover_trial",
+@@ -77,7 +77,14 @@
+       "chunk_keys": [
+         "protocol",
+         "oxidation-tolerance"
+-      ]
++      ],
++      "conditions": {
++        "exercise_type": [
++          "endurance"
++        ]
++      },
++      "comparator": "other_form",
++      "outcome_domain": "metabolic"
+     },
+     {
+       "claim_key": "120g-gi-tolerance",
+@@ -107,7 +114,14 @@
+       "chunk_keys": [
+         "protocol",
+         "oxidation-tolerance"
+-      ]
++      ],
++      "conditions": {
++        "exercise_type": [
++          "endurance"
++        ]
++      },
++      "comparator": "other_form",
++      "outcome_domain": "gi_tolerance"
+     },
+     {
+       "claim_key": "120g-form-performance-neutral",
+@@ -136,7 +150,14 @@
+       "conflict_of_interest_notes": "Estudio financiado por Science in Sport PLC; varios autores declararon relaciones de consultoría con SiS y un autor tenía afiliación con la empresa.",
+       "chunk_keys": [
+         "exercise-capacity"
+-      ]
++      ],
++      "conditions": {
++        "exercise_type": [
++          "endurance"
++        ]
++      },
++      "comparator": "other_form",
++      "outcome_domain": "performance"
+     }
+   ],
+   "product_relations": [],
+diff --git a/data/evidence/sources/batch2/09_sis-beta-fuel-nootropics-current.json b/data/evidence/sources/batch2/09_sis-beta-fuel-nootropics-current.json
+index 5943150..65bf006 100644
+--- a/data/evidence/sources/batch2/09_sis-beta-fuel-nootropics-current.json
++++ b/data/evidence/sources/batch2/09_sis-beta-fuel-nootropics-current.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema_version": "1.1",
++  "schema_version": "1.3",
+   "source": {
+     "source_key": "sis-beta-fuel-nootropics-current",
+     "source_type": "manufacturer_specification",
+@@ -126,7 +126,10 @@
+       "dose_value_max": 1,
+       "dose_unit": "servings_per_day",
+       "conditions": {
+-        "notes": "Uso en las fases finales del ejercicio de resistencia prolongado (instrucción del fabricante)."
++        "notes": "Uso en las fases finales del ejercicio de resistencia prolongado (instrucción del fabricante).",
++        "requires": [
++          "late_phase_prolonged"
++        ]
+       },
+       "statistical_significance": "not_tested",
+       "review_status": "reviewed",

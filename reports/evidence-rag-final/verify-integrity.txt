@@ -1,0 +1,41 @@
+🎯 Destino: DATABASE_URL → [BD principal]
+✅ Extensión pgvector instalada — v0.8.2
+✅ Migraciones aplicadas — 18/18
+✅ Conteo product_categories — 4 (dump: 4)
+✅ Conteo product_types — 18 (dump: 18)
+✅ Conteo products — 50 (dump: 50)
+✅ Conteo product_attributes — 11 (dump: 11)
+✅ Conteo product_attributes_mapping — 296 (dump: 296)
+✅ Conteo flavors — 26 (dump: 26)
+✅ Conteo product_flavors — 83 (dump: 83)
+✅ Conteo product_nutrition — 51 (dump: 51)
+✅ Sin huérfanos en products.type_id — 0
+✅ Sin huérfanos en product_nutrition.product_id — 0
+✅ Sin huérfanos en recommendations.session_id — 0
+✅ Sin huérfanos en product_embeddings.product_id — 0
+✅ Todas las FKs/CHECKs validadas
+✅ Embeddings de 768 dimensiones — 50 vectores, 0 con otra dimensión
+✅ Embeddings con norma > 0
+✅ Embeddings generados con gemini-embedding-001 — gemini-embedding-001: 50
+✅ Productos activos con embedding — todos
+✅ Búsqueda coseno pgvector (un vector es su propio vecino más cercano) — similitud 1.000000
+✅ Fabricante sin claims de eficacia/seguridad
+✅ Fuentes científicas/guías revisadas con nivel A–D
+✅ Embeddings de evidencia de 768 dims y norma > 0
+✅ Claim ↔ chunk de la misma fuente
+✅ not_applicable solo en composición/instrucciones
+✅ usage_instruction sin sujeto solo en evidencia científica/guía oficial (v1.1)
+✅ Productos activos con clasificación funcional (014)
+✅ Nutrientes de la clasificación funcional existen en el catálogo
+✅ recommendation_evidence: el fabricante nunca respalda eficacia
+✅ recommendation_evidence: respaldo solo con evidencia revisada
+✅ Huecos (016): un principal por sesión + fase + función
+✅ Alternativas (016): distintas del principal y solo en Evidence RAG
+✅ product_ingredients con ingredientes activos
+ℹ️  evidencia: {"sources":26,"reviewed":26,"claims":71,"chunks":55,"chunks_pending":0,"product_ingredients":205,"ingredient_reviews_pending":13}
+✅ Secuencias IDENTITY sincronizadas
+✅ RLS activado en todas las tablas public
+✅ Sin privilegios de anon/authenticated sobre tablas
+ℹ️  users: 19 filas
+
+✅ Integridad verificada.

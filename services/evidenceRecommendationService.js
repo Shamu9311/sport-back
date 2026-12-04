@@ -10,7 +10,9 @@ import {
   normalizeSession, loadEligibilityInputs, computeEligibility, selectSlots,
   PHASE_ORDER, PHASE_TO_TIMING,
 } from './evidenceEligibilityService.js';
-import { buildEvidenceContext, buildEvidencePrompt, validateEvidenceResponse, buildDeterministicResponse } from './evidencePromptService.js';
+import {
+  buildEvidenceContext, buildEvidencePrompt, validateExplanations, buildDeterministicResponse, serverInstructions, mandatoryNotes,
+} from './evidencePromptService.js';
 import { callLLMJson, isLLMAvailable } from './llmService.js';
 import { passesHardFilters } from './retrievalService.js';
 import Feedback from '../models/feedbackModel.js';
@@ -70,13 +72,14 @@ export function buildSessionQueryText(profile, session) {
   ].filter(Boolean).join('; ');
 }
 
-function summarizeOmittedPhases(finalPhases, eligible, rejected) {
+function summarizeOmittedPhases(finalPhases, eligible, rejected, decisions = []) {
   return PHASE_ORDER.filter((p) => !finalPhases.has(p)).map((phase) => {
     if (phase === 'diario') {
       return { timing: phase, reason: 'Ningún claim revisado justifica un uso diario para los productos candidatos (no se infiere de la categoría).' };
     }
     if (eligible.some((e) => e.phase === phase)) {
-      return { timing: phase, reason: 'Había opciones con evidencia, pero no se seleccionaron para esta sesión.' };
+      const policy = decisions.find((d) => d.slot?.startsWith(`${phase}|`) && !d.product_id);
+      return { timing: phase, reason: policy ? `Había opciones con evidencia, pero no se recomiendan: ${policy.reason}.` : 'Había opciones con evidencia, pero no se seleccionaron para esta sesión.' };
     }
     const timing = PHASE_TO_TIMING[phase];
     const counts = {};
@@ -87,16 +90,6 @@ function summarizeOmittedPhases(finalPhases, eligible, rejected) {
 }
 
 /** Filas de recommendation_evidence para una recomendación aceptada. */
-/** Quita del plan las sustituciones que apuntan a recomendaciones que el LLM omitió. */
-function planForAccepted(plan, acceptedIds) {
-  if (!plan) return plan;
-  const out = { ...plan };
-  if (out.includes) out.includes = out.includes.filter((x) => acceptedIds.has(x.product_id));
-  if (out.includes && !out.includes.length) delete out.includes;
-  if (out.replaces && !acceptedIds.has(out.replaces.product_id)) delete out.replaces;
-  return out;
-}
-
 /** Cafeína total de la sesión: suma de todas las porciones de todas las recomendaciones finales. */
 export function sessionCaffeine(recommendations, session, band = null) {
   const parts = recommendations.map((r) => r.usage_plan?.caffeine).filter(Boolean);
@@ -140,13 +133,18 @@ export function buildEvidenceRows(accepted) {
   const relationOf = (claim) => (claim.formulation_id ? 'formulation' : claim.product_id ? 'direct_product' : 'ingredient');
   for (const c of accepted.cited) {
     const s = support.get(c.claim_id);
-    const claim = s?.claim || pair.caveats.find((cv) => cv.claim.claim_id === c.claim_id)?.claim;
+    const claim = s?.claim || pair.caveats.find((cv) => cv.claim.claim_id === c.claim_id)?.claim
+      || (pair.context || []).find((cx) => cx.claim.claim_id === c.claim_id)?.claim;
     const base = {
       source_id: claim.source_id, claim_id: claim.claim_id, relation_type: s?.relation || relationOf(claim), role: c.role,
       similarity: s ? Math.round(s.similarity * 1e5) / 1e5 : null, score: s ? Math.round(s.score * 1e5) / 1e5 : null,
     };
     if (c.chunks.length) c.chunks.forEach((k) => rows.push({ ...base, chunk_id: k.chunk_id, rank: ++rank }));
     else rows.push({ ...base, chunk_id: null, rank: ++rank });
+  }
+  for (const cx of pair.context || []) {
+    if (rows.some((r) => r.claim_id === cx.claim.claim_id)) continue;
+    rows.push({ source_id: cx.claim.source_id, claim_id: cx.claim.claim_id, chunk_id: null, relation_type: relationOf(cx.claim), role: 'context', similarity: null, score: null, rank: ++rank });
   }
   for (const ref of pair.doseRefs) {
     if (rows.some((r) => r.claim_id === ref.claim_id)) continue;
@@ -204,10 +202,23 @@ export async function generateEvidenceRecommendations({ profile = {}, trainingDa
   }
   ({ eligible, rejected, caffeineBands } = computeEligibility(inputs, session, { similarity, positiveProductIds }));
 
-  // La selección del principal de cada hueco es determinista y previa al LLM: Gemini solo redacta u omite.
+  // El servidor decide TODO el plan (principales, alternativas, cantidades, fases) antes del LLM.
   const slotResult = selectSlots(eligible, { session, caffeineBands });
   const selected = slotResult.selected;
   const shortlist = selected;
+  if (!selected.length) {
+    return {
+      recommendations: [], omittedPhases: summarizeOmittedPhases(new Set(), eligible, rejected, slotResult.decisions),
+      llmReasoning: 'Hay evidencia aplicable, pero las políticas del recomendador no justifican ningún producto en esta sesión.',
+      promptUsed: null, context: null, mode: 'none', discarded: [], candidateStats, caffeine: null,
+      slotDecisions: slotResult.decisions, policyVersion: slotResult.policy_version,
+    };
+  }
+  shortlist.forEach((pair) => {
+    pair.instructions_text = serverInstructions(pair);
+    // Las políticas van en usage_plan.policy_notes (la UI las muestra aparte de la evidencia)
+    pair.notes = mandatoryNotes(pair, { includePolicies: false });
+  });
 
   // Fragmentos recuperables de los claims del contexto (solo evidencia revisada)
   const contextClaimIds = [...new Set(shortlist.flatMap((p) => p.supporting.map((s) => s.claim.claim_id)))];
@@ -223,85 +234,81 @@ export async function generateEvidenceRecommendations({ profile = {}, trainingDa
     chunksByClaim.set(id, own.slice(0, 2));
   }
 
-  const omittedBefore = summarizeOmittedPhases(new Set(shortlist.map((p) => p.phase)), [], rejected);
+  const omittedBefore = summarizeOmittedPhases(new Set(shortlist.map((p) => p.phase)), [], rejected, slotResult.decisions);
   const { context, refs } = buildEvidenceContext({ profile, session, shortlist, chunksByClaim, omittedPhases: omittedBefore });
   const prompt = buildEvidencePrompt(context);
 
-  let mode;
-  let response;
+  // Gemini solo redacta explicaciones; si no está disponible, todas son deterministas (mismo plan)
+  let llmMode;
+  let llmError = null;
+  let response = null;
   if (llmOverride) {
     try {
-      mode = 'llm';
+      llmMode = 'llm';
       response = await llmOverride({ prompt, context, refs, selected, shortlist });
     } catch (error) {
-      mode = 'fallback';
-      response = buildDeterministicResponse({ selected, refs });
+      llmMode = 'fallback';
+      llmError = error.message;
     }
   } else if (process.env.MOCK_LLM === 'true') {
-    mode = 'mock';
+    llmMode = 'mock';
     response = buildDeterministicResponse({ selected, refs });
   } else if (!isLLMAvailable()) {
-    mode = 'fallback';
-    response = buildDeterministicResponse({ selected, refs });
+    llmMode = 'fallback';
   } else {
     try {
-      mode = 'llm';
+      llmMode = 'llm';
       response = await callLLMJson(prompt);
     } catch (error) {
-      console.error('Evidence RAG: error del LLM, se usa el respaldo determinista:', error.message);
-      mode = 'fallback';
-      response = buildDeterministicResponse({ selected, refs });
+      console.error('Evidence RAG: error del LLM, se usan explicaciones deterministas:', error.message);
+      llmMode = 'fallback';
+      llmError = error.message;
     }
   }
 
-  let { accepted, discarded } = validateEvidenceResponse(response, { refs, shortlist });
-  if (mode === 'llm' && !accepted.length && discarded.length) {
-    // El modelo propuso algo, pero nada fue válido: se usa el respaldo determinista (también trazable)
-    mode = 'fallback';
-    ({ accepted } = validateEvidenceResponse(buildDeterministicResponse({ selected, refs }), { refs, shortlist }));
-  }
+  const { accepted, discarded } = validateExplanations(response, { refs, shortlist, session });
+  const fromLLM = accepted.filter((a) => a.source === 'llm').length;
+  const mode = llmMode === 'mock' ? 'mock'
+    : fromLLM === accepted.length && fromLLM > 0 ? 'llm' : fromLLM > 0 ? 'llm_partial' : 'fallback';
 
-  const acceptedIds = new Set(accepted.map((a) => a.pair.product_id));
   const recommendations = accepted.map((a) => ({
     product_id: a.pair.product_id,
     product_name: a.pair.product_name,
     consumption_timing: a.pair.phase,
-    timing_minutes: a.timing_minutes,
+    timing_minutes: null, // el servidor no fija un minuto que la evidencia o la ficha no estructuran
     interval_minutes: a.pair.plan.type === 'rate' ? a.pair.plan.interval_minutes : null,
     quantity: a.pair.plan.quantity,
-    instructions: a.instructions || null,
-    reasoning: a.reasoning,
-    evidence_note: a.evidence_note || null,
+    instructions: a.pair.instructions_text,
+    reasoning: a.explanation,
+    explanation_source: a.source,
+    evidence_note: a.pair.notes.join(' ') || null,
     cadence_status: a.pair.status,
     nutrient: a.pair.nutrient,
     role: a.pair.role,
     also_covers: a.pair.also_covers,
     target: a.pair.target,
     also_meets: a.pair.also_meets,
-    usage_plan: planForAccepted(a.pair.usage_plan, acceptedIds),
+    usage_plan: a.pair.usage_plan,
     alternatives: a.pair.alternatives,
     warnings: a.pair.warnings,
     evidence: buildEvidenceRows(a),
   }));
   const finalPhases = new Set(recommendations.map((r) => r.consumption_timing));
-  const omittedPhases = summarizeOmittedPhases(finalPhases, eligible, rejected);
-  if (Array.isArray(response?.omitted_phases)) {
-    for (const o of response.omitted_phases) {
-      const target = omittedPhases.find((x) => x.timing === o?.timing);
-      if (target && typeof o.reason === 'string' && o.reason.trim()) target.reason = o.reason.trim().slice(0, 300);
-    }
-  }
+  const omittedPhases = summarizeOmittedPhases(finalPhases, eligible, rejected, slotResult.decisions);
 
   return {
     recommendations,
     omittedPhases,
-    llmReasoning: typeof response?.llm_overall_reasoning === 'string' ? response.llm_overall_reasoning.slice(0, 500) : 'Recomendaciones basadas en evidencia.',
+    llmReasoning: typeof response?.llm_overall_reasoning === 'string' && fromLLM
+      ? response.llm_overall_reasoning.slice(0, 500) : 'Recomendaciones basadas en evidencia (explicación determinista).',
     promptUsed: prompt,
     context,
     mode,
     discarded,
     candidateStats,
-    caffeine: sessionCaffeine(recommendations, session, slotResult.caffeine?.band),
+    caffeine: slotResult.caffeine,
     slotDecisions: slotResult.decisions,
+    policyVersion: slotResult.policy_version,
+    llmError,
   };
 }

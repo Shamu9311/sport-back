@@ -1,224 +1,173 @@
-// Pruebas unitarias (puras) de la elegibilidad Evidence RAG: no usan base de datos.
+// Pruebas unitarias (puras) de la elegibilidad Evidence RAG: dosis, aplicabilidad, unidades, matices y filtros duros.
 import { describe, it, expect } from 'vitest';
 import {
-  computeEligibility, selectRecommendations, normalizeSession, resolveDose, MAX_RECOMMENDATIONS,
+  computeEligibility, normalizeSession, resolveDose, computePlan, conditionsMatch, applicabilityOf, convertMass,
 } from '../../services/evidenceEligibilityService.js';
-import { buildEvidenceContext, validateEvidenceResponse, buildDeterministicResponse } from '../../services/evidencePromptService.js';
+import { passesHardFilters } from '../../services/retrievalService.js';
+import { checkDiet } from '../../services/dietRules.js';
+import {
+  roleMatrix, CORPUS, betaFuel, gel, rego, hydroBerry, nootropics, product, ing, withIngredient, claim, PROFILE, S, plan,
+  aisCho, aisUltra, kerksickCho, iocLow, guestMin, hearrisPerf, obrien,
+} from './fixtures/corpus.js';
 
-// Matriz rol → nutriente → fases (misma que la migración 014)
-const roleMatrix = {
-  fueling: { carbohydrate: ['pre', 'during'], caffeine: ['pre', 'during'], sodium: ['pre', 'during'] },
-  hydration: { sodium: ['pre', 'during', 'post'], caffeine: ['pre', 'during'] },
-  recovery: { protein: ['pre', 'post'], carbohydrate: ['post'] },
-};
-const ING = { carbohydrate: 1, protein: 2, caffeine: 6, sodium: 7, creatine_monohydrate: 30 };
-const ing = (code, amount, unit, serving = '1 porción') => ({ code, ingredient_id: ING[code], amount, unit, basis: 'per_serving', serving_description: serving });
-const product = (id, roles, nutrients, ingredients, extra = {}) => ({
-  product_id: id, name: `Producto ${id}`, type_name: 'tipo', roles, nutrients, ingredients, formulation_ids: [], instructions: [], ...extra,
-});
-let nextClaim = 100;
-const claim = (over) => ({
-  claim_id: nextClaim++, source_id: 1, claim_type: 'dosage_guideline', effect_direction: 'positive',
-  timing_evidence_strength: 'moderate', source_evidence_level: 'A', source_title: 'Fuente A', source_year: 2020,
-  result_summary: 'Resumen', conditions: {}, timing_context: [], justified_timings: [], chunk_ids: [], ...over,
-});
-const withIngredient = (code, over) => claim({ ingredient_id: ING[code], ingredient_code: code,
-  ingredient_category: ['carbohydrate', 'protein'].includes(code) ? 'macronutrient' : 'other', ...over });
+const elig = (products, training, profile = PROFILE, claims = CORPUS) =>
+  computeEligibility({ products, claims, roleMatrix }, normalizeSession(training, { ...PROFILE, ...profile }));
+const fuel = (r, id = 25) => r.eligible.find((e) => e.product_id === id && e.nutrient === 'carbohydrate' && e.timing === 'during');
 
-const choRate = withIngredient('carbohydrate', { source_id: 10, timing_context: ['during'], justified_timings: ['during'],
-  dose_value: 30, dose_value_max: 60, dose_unit: 'g/h', conditions: { min_exercise_minutes: 60, max_exercise_minutes: 150 } });
-const choUltra = withIngredient('carbohydrate', { source_id: 10, timing_context: ['during'], justified_timings: ['during'],
-  dose_value: null, dose_value_max: 90, dose_unit: 'g/h', conditions: { min_exercise_minutes: 150 } });
-const caf36 = withIngredient('caffeine', { source_id: 20, timing_context: ['pre'], justified_timings: ['pre'], dose_value: 3, dose_value_max: 6, dose_unit: 'mg/kg' });
-const cafLow = withIngredient('caffeine', { source_id: 21, timing_context: ['pre', 'during'], justified_timings: ['pre', 'during'], dose_value: null, dose_value_max: 3, dose_unit: 'mg/kg' });
-const cafMin = withIngredient('caffeine', { source_id: 20, timing_context: ['not_specified'], justified_timings: [], dose_value: 2, dose_value_max: 3, dose_unit: 'mg/kg', evidence_strength: 'C', timing_evidence_strength: 'not_assessed' });
-const protTiming = withIngredient('protein', { source_id: 30, claim_type: 'timing_guideline', timing_context: ['pre', 'post'], justified_timings: ['pre', 'post'] });
-const protDose = withIngredient('protein', { source_id: 30, timing_context: ['daily_chronic', 'flexible'], justified_timings: ['daily_chronic'], dose_value: 20, dose_value_max: 40, dose_unit: 'g' });
-const protDaily = withIngredient('protein', { source_id: 30, timing_context: ['daily_chronic'], justified_timings: ['daily_chronic'], dose_value: 1.4, dose_value_max: 2, dose_unit: 'g/kg/day' });
-const naContext = withIngredient('sodium', { source_id: 40, claim_type: 'timing_guideline', timing_context: ['pre', 'during', 'post'], justified_timings: ['pre', 'during', 'post'], conditions: { any_of: [{ environment: ['heat'] }, { sweat_loss: ['high'] }] } });
-const naDose = withIngredient('sodium', { source_id: 40, timing_context: ['during'], justified_timings: [], timing_evidence_strength: 'limited', effect_direction: 'mixed', dose_value: 500, dose_value_max: 700, dose_unit: 'mg/L' });
-const creatine = withIngredient('creatine_monohydrate', { source_id: 50, timing_context: ['daily_chronic'], justified_timings: ['daily_chronic'], dose_value: 3, dose_value_max: 5, dose_unit: 'g/day' });
-const ALL_CLAIMS = [choRate, choUltra, caf36, cafLow, cafMin, protTiming, protDose, protDaily, naContext, naDose, creatine];
-
-const verifiedGel = (id, perHour = 3) => product(id, ['fueling'], ['carbohydrate'], [ing('carbohydrate', 40, 'g')], {
-  instructions: [{ claim_id: 900 + id, source_id: 99, timing_context: ['during'], dose_unit: 'servings_per_hour', dose_value: 1, dose_value_max: perHour, frequency: `1–${perHour} por hora` }],
-});
-const unverifiedGel = product(2, ['fueling'], ['carbohydrate'], [ing('carbohydrate', 40, 'g')]);
-const immune = product(3, ['no_fueling'], [], [ing('carbohydrate', 2, 'g'), ing('sodium', 300, 'mg', '500ml drink')]);
-const rego = product(4, ['recovery'], ['protein', 'carbohydrate'], [ing('protein', 24, 'g'), ing('carbohydrate', 38, 'g')]);
-const caffeineGel = product(5, ['fueling'], ['carbohydrate', 'caffeine'], [ing('caffeine', 200, 'mg'), ing('carbohydrate', 40, 'g')]);
-const caffeine75 = product(6, ['fueling'], ['carbohydrate', 'caffeine'], [ing('caffeine', 75, 'mg'), ing('carbohydrate', 22, 'g')]);
-const drink = product(7, ['fueling', 'hydration'], ['carbohydrate', 'sodium'], [ing('sodium', 500, 'mg', '500ml drink'), ing('carbohydrate', 36, 'g', '500ml drink')]); // 1000 mg/L
-const drink600 = product(14, ['hydration'], ['sodium'], [ing('sodium', 300, 'mg', '500ml drink')]); // 600 mg/L
-const bcaa = product(8, ['no_fueling'], [], [ing('protein', 4, 'g')]);
-
-const run = (products, sessionData, profile = { weight: 70 }, claims = ALL_CLAIMS) =>
-  computeEligibility({ products, claims, roleMatrix }, normalizeSession(sessionData, profile));
-const pairs = (result, phase) => result.eligible.filter((e) => e.phase === phase);
-const S90 = { durationMin: 90, intensity: 'alto', weather: 'moderado', type: 'resistencia' };
-
-describe('Evidence RAG — elegibilidad (reglas del diseño aprobado)', () => {
-  it('carbohidrato durante: porciones/h dinámicas y solo con cadencia oficial verificada', () => {
-    const r = run([verifiedGel(1), unverifiedGel], S90);
-    const during = pairs(r, 'durante');
-    expect(during.map((p) => p.product_id)).toEqual([1]);
-    expect(during[0].status).toBe('cadence_verified');
-    expect(during[0].plan.servings_per_hour).toEqual([0.8, 1.5]); // 30–60 g/h ÷ 40 g
-    expect(r.rejected.some((x) => x.product_id === 2 && x.timing === 'during' && /cadence_unverified/.test(x.reason))).toBe(true);
+describe('Dosis de carbohidrato: rangos explícitos, máximos orientativos y límites de duración', () => {
+  it('59 min no habilita carbohidrato durante; 60 min sí (30–60 g/h)', () => {
+    expect(fuel(elig([betaFuel], S(59)))).toBeUndefined();
+    expect(fuel(elig([betaFuel], S(60))).dose).toMatchObject({ lo: 30, hi: 60, target_type: 'range' });
   });
 
-  it('>150 min: hasta 90 g/h solo con formulación de varios carbohidratos; sin ella se limita a 60 g/h', () => {
-    const multi = { ...verifiedGel(1), formulation_ids: [1] };
-    const single = verifiedGel(9);
-    const r = run([multi, single], { ...S90, durationMin: 180 });
-    expect(pairs(r, 'durante').find((p) => p.product_id === 1).plan.servings_per_hour).toEqual([0.8, 2.3]);
-    expect(pairs(r, 'durante').find((p) => p.product_id === 9).plan.servings_per_hour).toEqual([0.8, 1.5]);
+  it('150 min: aplica la banda 1–2.5 h (máx. inclusivo) y no la de "> 2.5 h" (min_exclusive)', () => {
+    const p = fuel(elig([betaFuel], S(150)));
+    expect(p.dose).toMatchObject({ lo: 30, hi: 60, upper_orientative: null });
+    expect(p.supporting.map((s) => s.claim.claim_key)).not.toContain('ais-gel-carb-ultra');
   });
 
-  it('la cadencia oficial limita: si el objetivo mínimo exige más porciones de las permitidas, no es viable', () => {
-    const r = run([product(11, ['fueling'], ['carbohydrate'], [ing('carbohydrate', 5, 'g')], {
-      instructions: [{ claim_id: 911, source_id: 99, timing_context: ['during'], dose_unit: 'servings_per_hour', dose_value_max: 3 }] })], S90);
-    expect(pairs(r, 'durante')).toHaveLength(0);
-    expect(r.rejected.some((x) => /porciones\/h y la ficha permite 3/.test(x.reason))).toBe(true);
+  it('180 min e intensidad alta: rango explícito aplicable (Kerksick 30–60) y "hasta 90" solo como máximo orientativo', () => {
+    const p = fuel(elig([betaFuel], S(180)));
+    expect(p.dose).toMatchObject({ lo: 30, hi: 60, target_type: 'range', upper_orientative: 90 });
+    expect(p.orientative_plan.servings_per_hour[1]).toBeLessThanOrEqual(2.25);
   });
 
-  it('BCAA, IMMUNE y multivitamínicos (no_fueling) nunca aportan combustible aunque tengan carbohidrato', () => {
-    const r = run([immune, bcaa], { ...S90, weather: 'calido' });
+  it('no hereda mínimos de claims no aplicables: a 180 min el claim AIS "hasta 90" no toma el 30 de la banda 1–2.5 h', () => {
+    const d = resolveDose(aisUltra, 'during', CORPUS, normalizeSession(S(180, { intensity: 'bajo' }), PROFILE));
+    expect(d).toMatchObject({ lo: null, hi: 90, target_type: 'up_to' });
+  });
+
+  it('180 min e intensidad baja: solo un máximo orientativo → plan "hasta", sin mínimo obligatorio', () => {
+    const p = fuel(elig([betaFuel], S(180, { intensity: 'bajo' })));
+    expect(p.dose).toMatchObject({ lo: null, hi: 90, target_type: 'up_to' });
+    expect(p.plan.servings_per_hour[0]).toBeNull();
+    expect(p.plan.quantity).toMatch(/^hasta/);
+  });
+
+  it('> 60 g/h solo con formulación de varios carbohidratos habilitada por un claim revisado', () => {
+    const single = fuel(elig([gel(1, 40)], S(180, { intensity: 'bajo' })), 1);
+    expect(single.dose.hi).toBe(60);
+    const declaredButNoClaim = fuel(elig([gel(1, 40, { formulation: true })], S(180, { intensity: 'bajo' }), PROFILE, CORPUS.filter((c) => c !== obrien)), 1);
+    expect(declaredButNoClaim.dose.hi).toBe(60);
+  });
+
+  it('redondeo seguro: nunca supera el máximo ni la cadencia (2.25/h → 2.2/h; mínimo hacia arriba)', () => {
+    const p = computePlan({ dose: { kind: 'rate', unit: 'g/h', lo: 30, hi: 90 }, amount: { amount: 40, unit: 'g' }, session: {},
+      status: 'cadence_verified', cadence: { per: 'hour', max: 3 }, nutrient: 'carbohydrate' });
+    expect(p.servings_per_hour).toEqual([0.8, 2.2]);
+    expect(p.achievable_g_per_hour[1]).toBeLessThanOrEqual(90);
+    expect(p.achievable_g_per_hour[0]).toBeGreaterThanOrEqual(30);
+    const capped = computePlan({ dose: { kind: 'rate', unit: 'g/h', lo: 30, hi: 90 }, amount: { amount: 22, unit: 'g' }, session: {},
+      status: 'cadence_verified', cadence: { per: 'hour', max: 3 }, nutrient: 'carbohydrate' });
+    expect(capped.servings_per_hour[1]).toBe(3);
+  });
+});
+
+describe('Unidades', () => {
+  it('convierte g/mg/µg y rechaza dimensiones distintas', () => {
+    expect(convertMass(400, 'ug', 'mg')).toBeCloseTo(0.4);
+    expect(convertMass(1, 'g', 'mg')).toBe(1000);
+    expect(convertMass(1, 'ml', 'g')).toBeNull();
+    const p = computePlan({ dose: { kind: 'per_intake', unit: 'g', lo: 20, hi: 40 }, amount: { amount: 20000, unit: 'mg' }, session: {}, status: 'cadence_unverified' });
+    expect(p).toMatchObject({ viable: true, servings: 1 });
+    const bad = computePlan({ dose: { kind: 'per_intake', unit: 'g', lo: 20, hi: 40 }, amount: { amount: 250, unit: 'ml' }, session: {}, status: 'cadence_unverified' });
+    expect(bad.viable).toBe(false);
+  });
+
+  it('g/kg/h (recuperación rápida de glucógeno) no está soportado y exige un dato que la app no registra', () => {
+    const r = elig([rego], S(90));
+    expect(r.rejected.some((x) => /recuperación corto|g\/kg\/h/.test(x.reason))).toBe(true);
+    expect(r.eligible.some((e) => e.timing === 'post' && e.nutrient === 'carbohydrate')).toBe(false);
+  });
+
+  it('un máximo sin mínimo eficaz aplicable no justifica una dosis por toma; con el mínimo de Guest es contextual', () => {
+    const session = normalizeSession(S(180), PROFILE);
+    const noFloor = resolveDose(iocLow, 'during', CORPUS.filter((c) => c !== guestMin), session);
+    expect(noFloor.target_type).toBe('up_to');
+    expect(computePlan({ dose: noFloor, amount: { amount: 75, unit: 'mg' }, session, status: 'cadence_verified', cadence: { per: 'hour', max: 3 } }).viable).toBe(false);
+    const withFloor = resolveDose(iocLow, 'during', CORPUS, session);
+    expect(withFloor).toMatchObject({ lo: 2, hi: 3, tier: 'contextual', target_type: 'derived' });
+  });
+});
+
+describe('Aplicabilidad contextual', () => {
+  it('una guía general sin deporte concreto es directamente aplicable a su tipo de ejercicio', () => {
+    expect(applicabilityOf(aisCho, normalizeSession(S(90, { sport_type: 'trail' }), PROFILE)).level).toBe('direct');
+  });
+  it('un estudio en ciclistas es parcial para carrera a pie y extrapolado para fuerza', () => {
+    expect(applicabilityOf(obrien, normalizeSession(S(90, { sport_type: '10k' }), PROFILE)).level).toBe('partial');
+    expect(applicabilityOf(obrien, normalizeSession(S(90, { sport_type: 'fuerza', type: 'fuerza' }), PROFILE)).level).toBe('extrapolated');
+  });
+  it('sexo y nivel de entrenamiento solo bajan a "parcial", nunca excluyen', () => {
+    const female = normalizeSession(S(180), { ...PROFILE, gender: 'mujer' });
+    expect(applicabilityOf(hearrisPerf, female)).toMatchObject({ level: 'partial' });
+  });
+  it('una guía de resistencia aeróbica no aplica a una sesión de fuerza (no_applicable → no habilita)', () => {
+    const r = elig([betaFuel], S(90, { sport_type: 'fuerza', type: 'fuerza' }));
+    expect(fuel(r)).toBeUndefined();
+    expect(r.rejected.some((x) => /resistencia aeróbica/.test(x.reason))).toBe(true);
+  });
+  it('si el tipo de sesión no se puede confirmar, la evidencia queda extrapolada (banda contextual)', () => {
+    const r = elig([betaFuel], S(90, { type: 'otro', sport_type: 'otro' }));
+    expect(fuel(r)).toMatchObject({ tier: 'contextual' });
+    expect(fuel(r).applicability.level).toBe('extrapolated');
+  });
+  it('una condición necesaria no evaluable (requires) no se considera satisfecha', () => {
+    expect(conditionsMatch(claim({ conditions: { requires: ['short_recovery_window'] } }), normalizeSession(S(90), PROFILE)).ok).toBe(false);
+    expect(conditionsMatch(claim({ conditions: { notes: 'texto libre' } }), normalizeSession(S(90), PROFILE)).ok).toBe(true);
+  });
+  it('sodio: la dosis 500–700 mg/L es solo "durante"; no se traslada a antes/después', () => {
+    const r = elig([hydroBerry], S(90, { weather: 'calido' }));
+    expect(r.eligible.filter((e) => e.nutrient === 'sodium').map((e) => e.timing)).toEqual(['during']);
+  });
+});
+
+describe('Matices: misma pregunta científica', () => {
+  it('Hearris (comparación de formatos) es contexto: no penaliza la eficacia del carbohidrato', () => {
+    const p = fuel(elig([betaFuel], S(180)));
+    expect(p.caveats).toHaveLength(0);
+    expect(p.context.map((c) => c.claim.claim_key)).toContain('120g-form-performance-neutral');
+    expect(p.context[0].why).toMatch(/formatos/);
+  });
+  it('evidencia neutral frente a placebo en el mismo dominio sí penaliza (y puede impedir)', () => {
+    const neutral = withIngredient('carbohydrate', { source_id: 50, effect_direction: 'neutral', timing_context: ['during'], source_evidence_level: 'A',
+      comparator: 'placebo_or_none', outcome_domain: 'performance', conditions: { exercise_type: ['endurance'] } });
+    const base = fuel(elig([betaFuel], S(90)));
+    const pen = fuel(elig([betaFuel], S(90), PROFILE, [...CORPUS, neutral]));
+    expect(pen.caveats).toHaveLength(1);
+    expect(pen.score).toBeLessThan(base.score);
+  });
+});
+
+describe('Filtros duros: dieta y cafeína', () => {
+  it('"sin lactosa" se aplica en la validación final y en los recuperadores', () => {
+    const noLactose = { ...betaFuel, attributes: 'vegano' };
+    expect(fuel(elig([noLactose], S(90), { dietary_restrictions: 'libre de lactosa' }))).toBeUndefined();
+    expect(checkDiet('vegano,libre de lactosa', 'vegetariano, libre de lactosa').ok).toBe(true);
+    expect(passesHardFilters({ attributes: ['vegano'] }, { dietary_restrictions: 'libre de lactosa' })).toBe(false);
+    expect(passesHardFilters({ attributes: ['libre de lactosa'] }, { dietary_restrictions: 'libre de lactosa' })).toBe(true);
+  });
+  it('tolerancia "no": exclusión absoluta de cualquier producto con cafeína', () => {
+    const r = elig([nootropics, gel(2, 22, { caffeine: 75 })], S(180), { caffeine_tolerance: 'no' });
     expect(r.eligible).toHaveLength(0);
-    expect(r.rejected.filter((x) => x.reason === 'rol no_fueling')).toHaveLength(2);
   });
-
-  it('recovery no pasa a "durante" por su carbohidrato; sí antes/después por proteína ≥20 g (1 porción)', () => {
-    const r = run([rego], S90);
-    expect(pairs(r, 'durante')).toHaveLength(0);
-    expect(pairs(r, 'antes').map((p) => p.nutrient)).toEqual(['protein']);
-    const post = pairs(r, 'despues')[0];
-    expect(post).toMatchObject({ nutrient: 'protein', status: 'cadence_unverified' });
-    expect(post.plan.servings).toBe(1);
+  it('tolerancia baja: > 50 mg por porción se excluye como política conservadora (no umbral científico)', () => {
+    const r = elig([nootropics], S(180), { caffeine_tolerance: 'bajo' });
+    expect(r.rejected.some((x) => /P2/.test(x.reason))).toBe(true);
   });
-
-  it('cafeína: 3–6 mg/kg es la banda principal; 2–<3 mg/kg solo contextual (claim de dosis mínima)', () => {
-    const at60 = run([caffeineGel], S90, { weight: 60 });
-    expect(pairs(at60, 'antes').find((p) => p.nutrient === 'caffeine')).toMatchObject({ tier: 'principal' }); // 3.33 mg/kg
-    const at70 = run([caffeineGel], S90, { weight: 70 });
-    const pre70 = pairs(at70, 'antes').find((p) => p.nutrient === 'caffeine');
-    expect(pre70).toMatchObject({ tier: 'contextual' }); // 2.86 mg/kg
-    expect(pre70.plan.dose_mg_per_kg).toBe(2.86);
-    expect(pre70.score).toBeLessThan(pairs(at60, 'antes').find((p) => p.nutrient === 'caffeine').score);
-  });
-
-  it('sin el claim de dosis mínima revisado, la banda 2–<3 mg/kg no existe', () => {
-    const r = run([caffeineGel], S90, { weight: 70 }, ALL_CLAIMS.filter((c) => c !== cafMin));
-    expect(pairs(r, 'antes').filter((p) => p.nutrient === 'caffeine')).toHaveLength(0);
-  });
-
-  it('no suma porciones de cafeína sin cadencia verificada para alcanzar la dosis', () => {
-    const r = run([caffeine75], S90, { weight: 70 }); // 75 mg = 1.07 mg/kg
-    expect(r.eligible.filter((p) => p.nutrient === 'caffeine')).toHaveLength(0);
-    expect(r.rejected.some((x) => x.nutrient === 'caffeine' && /requiere cadencia oficial verificada/.test(x.reason))).toBe(true);
-  });
-
-  it('una instrucción oficial revisada que no contempla la fase la restringe', () => {
-    const restricted = { ...rego, instructions: [{ claim_id: 940, source_id: 99, timing_context: ['post'], dose_unit: null }] };
-    const r = run([restricted], S90);
-    expect(pairs(r, 'antes')).toHaveLength(0);
-    expect(pairs(r, 'despues')).toHaveLength(1);
-  });
-
-  it('sodio: se habilita con calor O sudoración alta; no con humedad ni en condiciones normales', () => {
-    const sodium = (r) => r.eligible.filter((p) => p.nutrient === 'sodium');
-    expect(sodium(run([drink600], S90, { weight: 70, sweat_level: 'medio' }))).toHaveLength(0);
-    expect(sodium(run([drink600], { ...S90, weather: 'humedo' }, { weight: 70, sweat_level: 'medio' }))).toHaveLength(0);
-    const hot = run([drink600], { ...S90, weather: 'calido' }, { weight: 70, sweat_level: 'medio' });
-    expect(pairs(hot, 'durante').find((p) => p.nutrient === 'sodium').plan.concentration_mg_per_l).toBe(600);
-    const sweaty = run([drink600], S90, { weight: 70, sweat_level: 'alto' });
-    expect(sodium(sweaty).map((p) => p.phase).sort()).toEqual(['antes', 'despues', 'durante']);
-  });
-
-  it('sodio: 500–700 mg/L es un rango; por encima no lo respalda el claim general (sin inventar dosis mayores)', () => {
-    const r = run([drink], { ...S90, weather: 'calido' }, { weight: 70, sweat_level: 'alto' });
-    expect(r.eligible.filter((p) => p.nutrient === 'sodium')).toHaveLength(0);
-    expect(r.rejected.some((x) => x.nutrient === 'sodium' && x.reason.includes('1000 mg/L supera el rango respaldado (500–700 mg/L)'))).toBe(true);
-    const ok = run([drink600], { ...S90, weather: 'calido' });
-    expect(pairs(ok, 'durante')[0].plan.target_mg_per_l).toEqual([500, 700]);
-  });
-
-  it('daily_chronic nunca se deriva de guías de macronutrientes ni sin cadencia verificada', () => {
-    const r = run([rego, product(12, ['recovery'], ['protein', 'creatine_monohydrate'], [ing('creatine_monohydrate', 5, 'g')])], S90);
-    expect(pairs(r, 'diario')).toHaveLength(0);
-    expect(r.rejected.some((x) => /macronutrientes/.test(x.reason))).toBe(true);
-  });
-
-  it('resolveDose hereda la dosis por toma de la misma fuente, no la guía diaria total', () => {
-    const dose = resolveDose(protTiming, 'post', ALL_CLAIMS);
-    expect(dose).toMatchObject({ kind: 'per_intake', lo: 20, unit: 'g' });
-  });
-
-  it('la evidencia neutral/insuficiente matiza o impide la recomendación', () => {
-    const multi = { ...verifiedGel(1), formulation_ids: [1] };
-    const weakCaveat = claim({ source_id: 60, formulation_id: 1, effect_direction: 'neutral', timing_context: ['during'], source_evidence_level: 'C' });
-    const matizada = run([multi], S90, { weight: 70 }, [...ALL_CLAIMS, weakCaveat]);
-    expect(pairs(matizada, 'durante')[0].caveats.map((c) => c.claim.claim_id)).toContain(weakCaveat.claim_id);
-    const strongCaveats = [1, 2, 3].map((i) => claim({ source_id: 70 + i, ingredient_id: ING.carbohydrate, ingredient_code: 'carbohydrate',
-      effect_direction: 'insufficient', timing_context: ['during'], source_evidence_level: 'A' }));
-    const weakSupport = { ...choRate, source_evidence_level: 'D' };
-    const blocked = run([verifiedGel(1)], S90, { weight: 70 }, [weakSupport, ...strongCaveats]);
-    expect(pairs(blocked, 'durante')).toHaveLength(0);
-    expect(blocked.rejected.some((x) => /neutral\/insuficiente/.test(x.reason))).toBe(true);
-  });
-
-  it('no fuerza cuatro recomendaciones: puede devolver solo una', () => {
-    const r = run([verifiedGel(1)], S90);
-    expect(selectRecommendations(r.eligible).map((s) => s.phase)).toEqual(['durante']);
-  });
-
-  it('devuelve 1, 2, 3 o más recomendaciones válidas hasta el máximo (1 principal por hueco fase + función)', () => {
-    const session = normalizeSession({ ...S90, weather: 'calido' }, { weight: 60 });
-    const r = run([verifiedGel(1), rego, drink600, caffeineGel, { ...verifiedGel(13), product_id: 13 }], { ...S90, weather: 'calido' }, { weight: 60 });
-    const sel = selectRecommendations(r.eligible, { session, caffeineBands: r.caffeineBands });
-    expect(sel.length).toBeGreaterThanOrEqual(3);
-    expect(sel.length).toBeLessThanOrEqual(MAX_RECOMMENDATIONS);
-    const slots = sel.flatMap((s) => [s.role, ...s.also_covers].map((fn) => `${s.phase}|${fn}`));
-    expect(new Set(slots).size).toBe(slots.length);
-    // Un producto puede repetirse en fases distintas, nunca dos veces en la misma fase
-    const perPhase = sel.map((s) => `${s.product_id}|${s.phase}`);
-    expect(new Set(perPhase).size).toBe(perPhase.length);
-    expect(sel.filter((s) => s.phase === 'durante' && s.role === 'fueling')).toHaveLength(1);
+  it('cafeína desconocida o contradictoria no se asume 0', () => {
+    const unknown = product(60, ['fueling'], ['carbohydrate'], [ing('carbohydrate', 40, 'g')], { attributes: 'con cafeina,vegano' });
+    const contradictory = { ...gel(61, 40, { caffeine: 75 }), nutrition_caffeine_mg: 100 };
+    const r = elig([unknown, contradictory], S(90));
+    expect(r.eligible).toHaveLength(0);
+    expect(r.rejected.filter((x) => /cafeína desconocida/.test(x.reason))).toHaveLength(2);
+    expect(passesHardFilters({ attributes: ['con cafeina'], caffeine_mg: 0 }, { caffeine_tolerance: 'bajo' })).toBe(false);
   });
 });
 
-describe('Evidence RAG — validación de la respuesta del LLM', () => {
-  const r = run([verifiedGel(1), rego], S90);
-  const shortlist = r.eligible;
-  const { refs } = buildEvidenceContext({ profile: {}, session: normalizeSession(S90, { weight: 70 }), shortlist, chunksByClaim: new Map() });
-  const refOf = (claimId) => [...refs.claims.values()].find((c) => c.claim.claim_id === claimId).ref;
-  const productRef = (id, phase) => [...refs.products.values()].find((p) => p.pair.product_id === id && p.pair.phase === phase).ref;
-
-  it('acepta una recomendación de un par elegible que cita un claim recuperado', () => {
-    const { accepted } = validateEvidenceResponse({ recommendations: [
-      { product_ref: productRef(1, 'durante'), product_id: 1, consumption_timing: 'durante', evidence: [{ claim_ref: refOf(choRate.claim_id), role: 'supports' }] },
-    ] }, { refs, shortlist });
-    expect(accepted).toHaveLength(1);
-  });
-
-  it('rechaza productos que no son candidatos/elegibles, claims inexistentes y claims de otro producto', () => {
-    const { accepted, discarded } = validateEvidenceResponse({ recommendations: [
-      { product_id: 777, consumption_timing: 'durante', evidence: [{ claim_ref: refOf(choRate.claim_id) }] },
-      { product_ref: productRef(1, 'durante'), product_id: 1, consumption_timing: 'durante', evidence: [{ claim_ref: 'C999' }] },
-      { product_ref: productRef(4, 'despues'), product_id: 4, consumption_timing: 'despues', evidence: [{ claim_ref: refOf(choRate.claim_id) }] },
-      { product_ref: productRef(4, 'antes'), product_id: 4, consumption_timing: 'antes', evidence: [] },
-    ] }, { refs, shortlist });
-    expect(accepted).toHaveLength(0);
-    expect(discarded.map((d) => d.reason)).toEqual([
-      expect.stringMatching(/no elegible/), expect.stringMatching(/claim inexistente/),
-      expect.stringMatching(/no pertenece a este producto/), expect.stringMatching(/no cita ningún claim de apoyo/),
-    ]);
-  });
-
-  it('el respaldo determinista produce recomendaciones válidas y trazables', () => {
-    const selected = selectRecommendations(shortlist);
-    const { accepted } = validateEvidenceResponse(buildDeterministicResponse({ selected, refs }), { refs, shortlist });
-    expect(accepted.length).toBe(selected.length);
-    accepted.forEach((a) => expect(a.cited.some((c) => c.role === 'supports')).toBe(true));
+describe('Sin evidencia aplicable', () => {
+  it('cero recomendaciones cuando nada aplica (natación de 20 min, baja intensidad)', () => {
+    const r = plan([betaFuel, rego, hydroBerry, nootropics], S(20, { intensity: 'bajo', sport_type: 'natacion', type: 'resistencia' }));
+    expect(r.selected).toHaveLength(0);
   });
 });

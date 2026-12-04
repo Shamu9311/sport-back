@@ -4,6 +4,7 @@ import pool from '../../config/db.js';
 import { ingestFiles } from '../../scripts/ingestEvidence.js';
 import { loadEligibilityInputs } from '../../services/evidenceEligibilityService.js';
 import { generateEvidenceRecommendations, setEvidenceLLMForTests, getStructuralCandidates } from '../../services/evidenceRecommendationService.js';
+import { buildDeterministicResponse } from '../../services/evidencePromptService.js';
 import TrainingRecommendationService from '../../services/trainingRecommendationService.js';
 import { resetEvidenceAndIngredients, normalizeCatalog, writeTempManifest, withClient, silent } from './helpers.js';
 
@@ -151,6 +152,22 @@ describe('Evidence RAG — flujo completo (BD de test)', () => {
     expect(r.discarded.length).toBeGreaterThanOrEqual(2);
     expect(r.mode).toBe('fallback'); // nada válido → respaldo trazable
   }, 120000);
+
+  it('Gemini parcialmente válido: mismas recomendaciones, fases y cantidades; respaldo solo en la explicación faltante', async () => {
+    const plan = (r) => r.recommendations.map((x) => [x.consumption_timing, x.role, x.product_id, x.quantity, x.instructions, JSON.stringify(x.target)]);
+    setEvidenceLLMForTests(() => { throw new Error('sin LLM'); });
+    const fallback = await generateEvidenceRecommendations({ profile: PROFILE, trainingData: SESSION, candidates });
+    setEvidenceLLMForTests(({ selected, refs }) => {
+      const r = buildDeterministicResponse({ selected, refs });
+      r.explanations = r.explanations.slice(0, 1);
+      return r;
+    });
+    const partial = await generateEvidenceRecommendations({ profile: PROFILE, trainingData: SESSION, candidates });
+    expect(plan(partial)).toEqual(plan(fallback));
+    if (partial.recommendations.length > 1) expect(partial.mode).toBe('llm_partial');
+    expect(partial.recommendations.filter((x) => x.explanation_source === 'llm')).toHaveLength(1);
+    partial.recommendations.forEach((x) => expect(x.timing_minutes).toBeNull());
+  }, 180000);
 
   it('recuperación híbrida: un producto estructuralmente elegible entra aunque no esté en el top vectorial', async () => {
     const r = await generateEvidenceRecommendations({ profile: PROFILE, trainingData: SESSION, candidates: [{ product_id: 1 }] });

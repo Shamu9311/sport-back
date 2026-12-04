@@ -1,0 +1,184 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "delay_ms": 6000,
+  "generated_at": "2026-12-02T22:31:14.947Z",
+  "latency_ms": {
+    "n": 11,
+    "mean": 1880,
+    "median": 1777,
+    "p90": 2609,
+    "min": 1168,
+    "max": 2791
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "name": "Ciclismo de 30 min",
+      "category": "Sin recomendaciones (no se llama a Gemini)",
+      "called": false,
+      "latency": null,
+      "ok": false,
+      "explanations": "0/0",
+      "rejected": [],
+      "identical": true
+    },
+    {
+      "id": "S02",
+      "name": "Running de 60 min",
+      "category": "Gemini exitoso",
+      "called": true,
+      "latency": 1818,
+      "ok": true,
+      "explanations": "2/2",
+      "rejected": [],
+      "identical": true
+    },
+    {
+      "id": "S03",
+      "name": "Ciclismo de 90 min",
+      "category": "Gemini exitoso",
+      "called": true,
+      "latency": 1268,
+      "ok": true,
+      "explanations": "2/2",
+      "rejected": [],
+      "identical": true
+    },
+    {
+      "id": "S04",
+      "name": "MTB de 3 h",
+      "category": "Respaldo determinista por error del servicio (HTTP 503)",
+      "called": true,
+      "latency": 2028,
+      "ok": false,
+      "explanations": "0/3",
+      "rejected": [],
+      "identical": true
+    },
+    {
+      "id": "S05",
+      "name": "Trail running de 4 h",
+      "category": "Gemini exitoso",
+      "called": true,
+      "latency": 1777,
+      "ok": true,
+      "explanations": "3/3",
+      "rejected": [],
+      "identical": true
+    },
+    {
+      "id": "S06",
+      "name": "Resistencia de baja intensidad (2 h)",
+      "category": "Gemini exitoso",
+      "called": true,
+      "latency": 1476,
+      "ok": true,
+      "explanations": "1/1",
+      "rejected": [],
+      "identical": true
+    },
+    {
+      "id": "S07",
+      "name": "Entrenamiento de fuerza (75 min)",
+      "category": "Gemini exitoso",
+      "called": true,
+      "latency": 1168,
+      "ok": true,
+      "explanations": "1/1",
+      "rejected": [],
+      "identical": true
+    },
+    {
+      "id": "S08",
+      "name": "Calor y sudoración alta (running 90 min)",
+      "category": "Gemini exitoso",
+      "called": true,
+      "latency": 1730,
+      "ok": true,
+      "explanations": "3/3",
+      "rejected": [],
+      "identical": true
+    },
+    {
+      "id": "S09",
+      "name": "No tolera cafeína (MTB 3 h)",
+      "category": "Gemini exitoso",
+      "called": true,
+      "latency": 2186,
+      "ok": true,
+      "explanations": "2/2",
+      "rejected": [],
+      "identical": true
+    },
+    {
+      "id": "S10",
+      "name": "Tolerancia baja a la cafeína (MTB 3 h)",
+      "category": "Gemini exitoso",
+      "called": true,
+      "latency": 2791,
+      "ok": true,
+      "explanations": "2/2",
+      "rejected": [],
+      "identical": true
+    },
+    {
+      "id": "S11",
+      "name": "Restricciones dietéticas: vegano + sin lactosa (MTB 3 h)",
+      "category": "Gemini exitoso",
+      "called": true,
+      "latency": 2138,
+      "ok": true,
+      "explanations": "1/1",
+      "rejected": [],
+      "identical": true
+    },
+    {
+      "id": "S12",
+      "name": "Gemini no disponible (MTB 3 h)",
+      "category": "Sin Gemini por diseño",
+      "called": false,
+      "latency": null,
+      "ok": null,
+      "explanations": "0/3",
+      "rejected": [],
+      "identical": null
+    },
+    {
+      "id": "S13",
+      "name": "Gemini omite una recomendación (MTB 3 h)",
+      "category": "Gemini parcialmente válido",
+      "called": true,
+      "latency": 2609,
+      "ok": true,
+      "explanations": "2/3",
+      "rejected": [
+        "el modelo no explicó esta recomendación"
+      ],
+      "identical": true
+    },
+    {
+      "id": "S14",
+      "name": "Gemini devuelve referencias inválidas (MTB 3 h)",
+      "category": "Gemini parcialmente válido",
+      "called": true,
+      "latency": 1721,
+      "ok": true,
+      "explanations": "2/3",
+      "rejected": [
+        "claim inexistente (C999)"
+      ],
+      "identical": true
+    },
+    {
+      "id": "S15",
+      "name": "Ausencia de evidencia aplicable (natación 20 min, baja)",
+      "category": "Sin recomendaciones (no se llama a Gemini)",
+      "called": false,
+      "latency": null,
+      "ok": false,
+      "explanations": "0/0",
+      "rejected": [],
+      "identical": true
+    }
+  ]
+}
