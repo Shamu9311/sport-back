@@ -1,59 +1,42 @@
-// middleware/authMiddleware.js
-import jwt from 'jsonwebtoken';
-import { JWT_SECRET } from '../config/appConfig.js';
+// middleware/authMiddleware.js — Autenticación por JWT (Authorization: Bearer <token>).
+//
+// Verifica la firma con el algoritmo fijado (HS256) y que el token no haya sido revocado: su claim "tv" debe
+// coincidir con users.token_version (logout global, cambio de contraseña o cuenta eliminada lo invalidan).
+import { verifyAuthToken, getTokenVersion } from '../services/authTokenService.js';
 
-const authMiddleware = (req, res, next) => {
-    // 1. Obtener el token de la cabecera 'Authorization'
-    // El formato común es 'Bearer TOKEN_AQUI'
-    const authHeader = req.header('Authorization');
+const deny = (res, message) => res.status(401).json({ success: false, message });
 
-    if (!authHeader) {
-        return res.status(401).json({
-            success: false,
-            message: 'Acceso denegado. No se proporcionó token.',
-        });
-    }
+const authMiddleware = async (req, res, next) => {
+  const authHeader = req.header('Authorization');
+  if (!authHeader) return deny(res, 'Acceso denegado. No se proporcionó token.');
 
-    // 2. Verificar que el token tenga el formato 'Bearer <token>'
-    const parts = authHeader.split(' ');
-    if (parts.length !== 2 || parts[0] !== 'Bearer') {
-        return res.status(401).json({
-            success: false,
-            message: 'Acceso denegado. Formato de token inválido. Debe ser "Bearer <token>".',
-        });
-    }
+  const parts = authHeader.split(' ');
+  if (parts.length !== 2 || parts[0] !== 'Bearer' || !parts[1]) {
+    return deny(res, 'Acceso denegado. Formato de token inválido. Debe ser "Bearer <token>".');
+  }
 
-    const token = parts[1];
+  let decoded;
+  try {
+    decoded = verifyAuthToken(parts[1]);
+  } catch (error) {
+    if (error.name === 'TokenExpiredError') return deny(res, 'Token expirado.');
+    return deny(res, 'Token inválido.');
+  }
 
-    if (!token) { // Doble chequeo por si parts[1] fuera undefined aunque parts.length sea 2
-        return res.status(401).json({
-            success: false,
-            message: 'Acceso denegado. No se proporcionó token.',
-        });
-    }
+  const userId = Number(decoded?.id);
+  if (!Number.isInteger(userId) || userId <= 0) return deny(res, 'Token inválido.');
 
-    try {
-        // 3. Verificar el token usando tu JWT_SECRET
-        const decoded = jwt.verify(token, JWT_SECRET);
+  try {
+    const current = await getTokenVersion(userId);
+    if (current === null) return deny(res, 'La cuenta ya no existe.');
+    if (Number(decoded.tv ?? 0) !== current) return deny(res, 'Sesión cerrada. Inicia sesión de nuevo.');
+  } catch (error) {
+    console.error('authMiddleware: no se pudo comprobar la versión del token:', error.message);
+    return res.status(503).json({ success: false, message: 'Servicio no disponible. Intenta de nuevo.' });
+  }
 
-        // 4. Añadir la información decodificada del usuario (payload del token) al objeto `req`
-        req.user = decoded; // 'decoded' contendrá lo que hayas puesto en el payload al crear el token (ej. { id: userId, username: '...' })
-
-        // 5. Llamar a next() para pasar el control al siguiente middleware o al controlador de la ruta
-        next();
-    } catch (error) {
-        if (error.name === 'TokenExpiredError') {
-            return res.status(401).json({ success: false, message: 'Token expirado.' });
-        }
-        if (error.name === 'JsonWebTokenError') {
-            return res.status(401).json({ success: false, message: 'Token inválido.' });
-        }
-        console.error("Error en authMiddleware:", error);
-        return res.status(401).json({
-            success: false,
-            message: 'Token no válido o error de autenticación.',
-        });
-    }
+  req.user = { ...decoded, id: userId };
+  return next();
 };
 
 export default authMiddleware;

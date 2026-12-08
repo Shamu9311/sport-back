@@ -1,4 +1,5 @@
 import pool from '../../config/db.js';
+import { invalidateTokenVersionCache } from '../../services/authTokenService.js';
 
 const USER_DATA_TABLES = [
   'user_product_feedback',
@@ -17,6 +18,8 @@ export async function resetUserData() {
   }
   // TRUNCATE ... CASCADE reemplaza a SET FOREIGN_KEY_CHECKS = 0 de MariaDB
   await pool.query(`TRUNCATE TABLE ${USER_DATA_TABLES.join(', ')} RESTART IDENTITY CASCADE`);
+  // Los ids se reutilizan tras RESTART IDENTITY: la caché de versiones de token no debe sobrevivir al reinicio
+  invalidateTokenVersionCache();
 }
 
 export async function countRows(tableName) {

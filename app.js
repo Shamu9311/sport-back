@@ -15,6 +15,16 @@ import notificationRoutes from './routes/notificationRoutes.js';
 
 const app = express();
 
+// Detrás de un proxy inverso (Render, Railway, Nginx…) hay que confiar en él para que el rate limiting use la IP
+// real del cliente y no la del proxy. TRUST_PROXY: número de saltos (p. ej. 1), "true", o lista de IPs/subredes.
+// Sin definir = no se confía en X-Forwarded-For (seguro por defecto en desarrollo local).
+const trustProxy = process.env.TRUST_PROXY?.trim();
+if (trustProxy) {
+  if (/^d+$/.test(trustProxy)) app.set('trust proxy', Number(trustProxy));
+  else if (trustProxy === 'true') app.set('trust proxy', true);
+  else if (trustProxy !== 'false') app.set('trust proxy', trustProxy);
+}
+
 app.use(helmet());
 app.use(cors(getCorsOptions()));
 app.use(express.json({ limit: '100kb' }));

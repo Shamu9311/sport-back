@@ -3,7 +3,8 @@
  */
 export function sendError(res, status, message, err = null) {
   const body = { success: false, message: message || 'Error en la solicitud' };
-  if (process.env.NODE_ENV !== 'production' && err?.message) {
+  // El detalle técnico solo se expone en desarrollo explícito (nunca en producción ni en entornos sin NODE_ENV)
+  if (process.env.NODE_ENV === 'development' && err?.message) {
     body.details = err.message;
   }
   return res.status(status).json(body);

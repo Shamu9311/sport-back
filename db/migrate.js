@@ -20,7 +20,8 @@ export function listMigrationFiles(dir = MIGRATIONS_DIR) {
     .filter((f) => /^\d{3}_.+\.sql$/.test(f))
     .sort()
     .map((file) => {
-      const sql = fs.readFileSync(path.join(dir, file), 'utf8');
+      // Se normalizan los saltos de línea: el checksum no debe depender de core.autocrlf (CRLF en Windows).
+      const sql = fs.readFileSync(path.join(dir, file), 'utf8').replace(/\r\n/g, '\n');
       return {
         version: file.slice(0, 3),
         name: file,
