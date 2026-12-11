@@ -1,0 +1,15 @@
+- **S01** Ciclismo de 30 min: sin cambios
+- **S02** Running de 60 min: REGO Rapid Recovery: ventana {"from_minute":0,"to_minute":120,"basis":"operational_policy"} → {"from_minute":0,"to_minute":30,"basis":"manufacturer"}
+- **S03** Ciclismo de 90 min: REGO Rapid Recovery: ventana {"from_minute":0,"to_minute":120,"basis":"operational_policy"} → {"from_minute":0,"to_minute":30,"basis":"manufacturer"}
+- **S04** MTB de 3 h: BETA Fuel + Nootropics Gel: minuto universal 150 → ninguno; por estrategia [["with_optional_minimum",150],["with_optional_maximum",160]]; REGO Rapid Recovery: ventana {"from_minute":0,"to_minute":120,"basis":"operational_policy"} → {"from_minute":0,"to_minute":30,"basis":"manufacturer"}
+- **S05** Trail running de 4 h: BETA Fuel 40g Gel Orange: servings_max 8 → 9; REGO Rapid Recovery: ventana {"from_minute":0,"to_minute":120,"basis":"operational_policy"} → {"from_minute":0,"to_minute":30,"basis":"manufacturer"}
+- **S06** Resistencia de baja intensidad (2 h): sin cambios
+- **S07** Entrenamiento de fuerza (75 min): REGO Rapid Recovery: ventana {"from_minute":0,"to_minute":120,"basis":"operational_policy"} → {"from_minute":0,"to_minute":30,"basis":"manufacturer"}
+- **S08** Calor y sudoración alta (running 90 min): REGO Rapid Recovery: ventana {"from_minute":0,"to_minute":120,"basis":"operational_policy"} → {"from_minute":0,"to_minute":30,"basis":"manufacturer"}
+- **S09** No tolera cafeína (MTB 3 h): REGO Rapid Recovery: ventana {"from_minute":0,"to_minute":120,"basis":"operational_policy"} → {"from_minute":0,"to_minute":30,"basis":"manufacturer"}
+- **S10** Tolerancia baja a la cafeína (MTB 3 h): REGO Rapid Recovery: ventana {"from_minute":0,"to_minute":120,"basis":"operational_policy"} → {"from_minute":0,"to_minute":30,"basis":"manufacturer"}
+- **S11** Restricciones dietéticas: vegano + sin lactosa (MTB 3 h): sin cambios
+- **S12** Gemini no disponible (MTB 3 h): BETA Fuel + Nootropics Gel: minuto universal 150 → ninguno; por estrategia [["with_optional_minimum",150],["with_optional_maximum",160]]; REGO Rapid Recovery: ventana {"from_minute":0,"to_minute":120,"basis":"operational_policy"} → {"from_minute":0,"to_minute":30,"basis":"manufacturer"}
+- **S13** Gemini omite una recomendación (MTB 3 h): BETA Fuel + Nootropics Gel: minuto universal 150 → ninguno; por estrategia [["with_optional_minimum",150],["with_optional_maximum",160]]; REGO Rapid Recovery: ventana {"from_minute":0,"to_minute":120,"basis":"operational_policy"} → {"from_minute":0,"to_minute":30,"basis":"manufacturer"}
+- **S14** Gemini devuelve referencias inválidas (MTB 3 h): BETA Fuel + Nootropics Gel: minuto universal 150 → ninguno; por estrategia [["with_optional_minimum",150],["with_optional_maximum",160]]; REGO Rapid Recovery: ventana {"from_minute":0,"to_minute":120,"basis":"operational_policy"} → {"from_minute":0,"to_minute":30,"basis":"manufacturer"}
+- **S15** Ausencia de evidencia aplicable (natación 20 min, baja): sin cambios

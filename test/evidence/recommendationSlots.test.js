@@ -143,7 +143,9 @@ describe('Plan completo coherente', () => {
     expect(fuel.usage_plan.discrete).toMatchObject({ servings_min: 2, servings_max: 3 });
     expect(fuel.usage_plan.discrete_without_optional).toMatchObject({ servings_min: 3, servings_max: 4 });
     expect(fuel.usage_plan.discrete_without_optional.total_g_min).toBeGreaterThanOrEqual(90);
-    expect(serverInstructions(fuel)).toMatch(/si no tomas .*no se suman/);
+    // Plan por defecto (sin opcional) primero; el plan con el opcional es otra estrategia que no se suma
+    expect(serverInstructions(fuel)).toMatch(/^3–4 porción\(es\) de este producto/);
+    expect(serverInstructions(fuel)).toMatch(/opción distinta, si eliges .*no se suman/);
     const caf = of(r, 'durante', 'caffeine');
     expect(caf.usage_plan.window).toMatchObject({ from_minute: 120, to_minute: 180, minutes: 60 });
     expect(serverInstructions(caf)).toMatch(/min 120–180/);
@@ -171,7 +173,8 @@ describe('Plan completo coherente', () => {
     const fuel = of(r, 'durante', 'fueling');
     expect(fuel.usage_plan.discrete).toMatchObject({ servings_max: 8, total_g_max: 360, avg_g_per_hour_max: 90 });
     expect(fuel.usage_plan.discrete_without_optional).toMatchObject({ servings_max: 9, total_g_max: 360 });
-    expect(serverInstructions(fuel).includes('incluido(s) en el total')).toBe(true);
+    expect(serverInstructions(fuel)).toMatch(/^hasta 9 porciones de este producto/);
+    expect(serverInstructions(fuel)).toMatch(/opción distinta, si eliges .*: hasta 8 porción/);
     expect(serverInstructions(fuel)).toMatch(/no una cantidad necesaria/);
   });
 
@@ -200,8 +203,8 @@ describe('Plan completo coherente', () => {
   });
 
   it('sin una cantidad entera viable, el producto no se recomienda', () => {
-    const big = gel(80, 90, { max: 1 }); // 90 g por porción con 30–60 g/h en 60 min
-    const r = plan([big], S(60));
+    const big = gel(80, 90, { max: 1 }); // 90 g por porción con 30–60 g/h en 60 min (intensidad moderada: fuera de P6)
+    const r = plan([big], S(60, { intensity: 'medio' }));
     expect(r.selected).toHaveLength(0);
     expect(r.decisions.some((x) => /cantidad entera/.test(x.reason))).toBe(true);
     expect(fuelingDiscrete({ plan: { type: 'servings' } }, [], {})).toEqual({ viable: true });

@@ -1,0 +1,165 @@
+[
+ {
+  "product": "BETA Fuel 40g Gel Orange",
+  "phase": "durante",
+  "quantity": "hasta 9 porciones en la sesión (≈ hasta 90 g/h; máximo orientativo, sin mínimo fijado por la evidencia)",
+  "interval_minutes": null,
+  "instructions": "hasta 9 porciones de este producto en la sesión según tu tolerancia (total ≤ 360 g, ≈ hasta 90 g/h; máximo orientativo, no una cantidad necesaria: la evidencia revisada no fija un mínimo para esta sesión); opción distinta, si eliges BETA Fuel + Nootropics Gel: hasta 8 porción(es) de este producto más BETA Fuel + Nootropics Gel (40 g) (total ≤ 360 g, ≈ hasta 90 g/h); son dos opciones, no se suman; cuándo: sin pauta fija ni calendario: máximo orientativo según tu tolerancia; según la ficha oficial: 1–3 geles por hora",
+  "optional": false,
+  "timing_plan": {
+   "version": 1,
+   "phase": "durante",
+   "session_minutes": 240,
+   "format": "discrete",
+   "optional": false,
+   "reference": "session_start",
+   "mode": "max_only",
+   "servings": null,
+   "servings_max": 9,
+   "window": {
+    "from_minute": 0,
+    "to_minute": 240,
+    "basis": "undetermined"
+   },
+   "basis": "undetermined",
+   "policies": [],
+   "basis_note": "Máximo orientativo sin mínimo respaldado: no hay pauta ni calendario obligatorio; se ajusta a tu tolerancia.",
+   "first_intake_minute": null,
+   "last_intake_minute": null,
+   "interval_minutes": null,
+   "intakes": [],
+   "strategies": [
+    {
+     "id": "orientative_max",
+     "label": "Máximo orientativo (según tolerancia)",
+     "kind": "orientative_max",
+     "includes_optional": false,
+     "servings": null,
+     "servings_max": 9,
+     "total_carbohydrate_g_max": 360,
+     "caffeine_mg_max": 0,
+     "intakes": [],
+     "reminders": false,
+     "basis": "undetermined"
+    },
+    {
+     "id": "with_optional_orientative_max",
+     "label": "Si eliges BETA Fuel + Nootropics Gel",
+     "kind": "orientative_max",
+     "includes_optional": true,
+     "servings": null,
+     "servings_max": 8,
+     "total_carbohydrate_g_max": 360,
+     "caffeine_mg_max": 200,
+     "intakes": [],
+     "reminders": false,
+     "basis": "undetermined",
+     "constraints": [
+      "Sustituye porciones del combustible principal: no se suma al plan sin opcional."
+     ]
+    }
+   ],
+   "default_strategy": "orientative_max",
+   "reminders": [],
+   "reminder_note": "Máximo orientativo: no se programan recordatorios."
+  }
+ },
+ {
+  "product": "BETA Fuel + Nootropics Gel",
+  "phase": "durante",
+  "quantity": "1 porción (200 mg ≈ 2.86 mg/kg)",
+  "interval_minutes": null,
+  "instructions": "1 porción (opcional); si lo tomas, sustituye 1 porción(es) de BETA Fuel 40g Gel Orange (sus 40 g de carbohidrato cuentan en ese objetivo); cuándo: ventana de la ficha oficial: min 180–240 de la sesión; si eliges esta opción, aprox. en el min 210 (criterio del sistema P5); según la ficha oficial: máximo 1 porción al día",
+  "optional": true,
+  "timing_plan": {
+   "version": 1,
+   "phase": "durante",
+   "session_minutes": 240,
+   "format": "discrete",
+   "optional": true,
+   "reference": "session_start",
+   "mode": "window",
+   "servings": 1,
+   "window": {
+    "from_minute": 180,
+    "to_minute": 240,
+    "basis": "manufacturer"
+   },
+   "basis": "manufacturer",
+   "policies": [
+    "P4",
+    "P5"
+   ],
+   "basis_note": "La ventana (última parte de la sesión) procede de la ficha oficial; el minuto orientativo dentro de ella y el margen de 10 min antes del final son criterios del sistema (P5), no del fabricante.",
+   "operational_intake": {
+    "minute": 210,
+    "window": {
+     "from_minute": 195,
+     "to_minute": 225
+    },
+    "basis": "operational_policy"
+   },
+   "operational_intakes_by_strategy": null,
+   "first_intake_minute": 210,
+   "last_intake_minute": 210,
+   "interval_minutes": null,
+   "intakes": [
+    {
+     "minute": 210,
+     "reminder_minute": 210,
+     "window": {
+      "from_minute": 195,
+      "to_minute": 225
+     },
+     "mode": "intake",
+     "product_id": 5
+    }
+   ],
+   "strategies": [],
+   "default_strategy": null,
+   "reminders": [],
+   "reminder_note": "Apoyo opcional: no se programan recordatorios automáticos mientras no elijas esta opción."
+  }
+ },
+ {
+  "product": "REGO Rapid Recovery",
+  "phase": "despues",
+  "quantity": "1 porción (20 g)",
+  "interval_minutes": null,
+  "instructions": "1 porción (opcional); cuándo: después de terminar, dentro de ~30 min según la ficha oficial",
+  "optional": true,
+  "timing_plan": {
+   "version": 1,
+   "phase": "despues",
+   "session_minutes": 240,
+   "format": "discrete",
+   "optional": true,
+   "official_instruction": {
+    "text": "Inmediatamente después; otras páginas oficiales de SiS mencionan dentro de ~30 min.",
+    "claim_key": "current-rego-post",
+    "basis": "manufacturer"
+   },
+   "reference": "session_end",
+   "mode": "after",
+   "servings": 1,
+   "window": {
+    "from_minute": 0,
+    "to_minute": 30,
+    "basis": "manufacturer"
+   },
+   "basis": "manufacturer",
+   "policies": [
+    "P7"
+   ],
+   "basis_note": "Ventana de la ficha oficial del producto (hasta ~30 min después de terminar); no es una ventana anabólica obligatoria.",
+   "first_intake_minute": null,
+   "last_intake_minute": null,
+   "interval_minutes": null,
+   "intakes": [],
+   "strategies": [],
+   "default_strategy": null,
+   "reminders": [],
+   "reminder_note": "Apoyo opcional: no se programan recordatorios automáticos mientras no elijas esta opción."
+  }
+ }
+]

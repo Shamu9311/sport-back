@@ -1,0 +1,140 @@
+✅ Gemini client initialized for embeddings
+Gemini client initialized successfully
+🔍 Usando búsqueda vectorial (RAG)...
+(node:20528) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✅ Conexión a PostgreSQL exitosa
+🔍 Top 5 productos más similares (pgvector):
+  1. HYDRO + Caffeine Tablet Peach - Similitud: 71.53%
+  2. GO Energy + Caffeine Gel - Similitud: 71.21%
+  3. HYDRO + Caffeine Tablet Citrus - Similitud: 71.02%
+  4. GO Energy + Caffeine Gel Double Espresso - Similitud: 70.64%
+  5. GO Electrolyte Powder - Similitud: 70.50%
+✅ Vector search: 50 productos encontrados, 50 después de filtros duros
+current S01: — · idéntico=null
+🔍 Usando búsqueda vectorial (RAG)...
+🔍 Top 5 productos más similares (pgvector):
+  1. HYDRO + Caffeine Tablet Peach - Similitud: 72.15%
+  2. GO Energy + Caffeine Gel - Similitud: 72.08%
+  3. HYDRO + Caffeine Tablet Citrus - Similitud: 71.72%
+  4. BETA Fuel 40g Gel Strawberry - Similitud: 71.49%
+  5. GO Electrolyte Powder - Similitud: 71.36%
+✅ Vector search: 50 productos encontrados, 50 después de filtros duros
+current S02: despues/protein_support/#11 · idéntico=null
+🔍 Usando búsqueda vectorial (RAG)...
+🔍 Top 5 productos más similares (pgvector):
+  1. HYDRO + Caffeine Tablet Peach - Similitud: 72.63%
+  2. HYDRO + Caffeine Tablet Citrus - Similitud: 72.35%
+  3. BETA FUEL 80 Dual Source Energy Drink - Similitud: 72.14%
+  4. BETA Fuel 40g Gel Strawberry - Similitud: 72.06%
+  5. GO Energy + Caffeine Gel - Similitud: 71.91%
+✅ Vector search: 50 productos encontrados, 50 después de filtros duros
+current S03: durante/fueling/#25 despues/protein_support/#11 · idéntico=null
+🔍 Usando búsqueda vectorial (RAG)...
+🔍 Top 5 productos más similares (pgvector):
+  1. BETA Fuel 40g Gel Strawberry - Similitud: 72.96%
+  2. BETA FUEL 80 Dual Source Energy Drink - Similitud: 72.84%
+  3. HYDRO + Caffeine Tablet Peach - Similitud: 72.55%
+  4. HYDRO + Caffeine Tablet Citrus - Similitud: 72.20%
+  5. GO Energy + Caffeine Gel - Similitud: 71.83%
+✅ Vector search: 50 productos encontrados, 50 después de filtros duros
+current S04: durante/fueling/#25 durante/caffeine/#5 despues/protein_support/#11 · idéntico=null
+🔍 Usando búsqueda vectorial (RAG)...
+🔍 Top 5 productos más similares (pgvector):
+  1. BETA Fuel 40g Gel Strawberry - Similitud: 71.63%
+  2. BETA FUEL 80 Dual Source Energy Drink - Similitud: 70.59%
+  3. GO Electrolyte Powder - Similitud: 70.57%
+  4. HYDRO + Caffeine Tablet Peach - Similitud: 70.27%
+  5. HYDRO + Caffeine Tablet Citrus - Similitud: 70.09%
+✅ Vector search: 50 productos encontrados, 50 después de filtros duros
+current S05: durante/fueling/#25 durante/caffeine/#5 despues/protein_support/#11 · idéntico=null
+🔍 Usando búsqueda vectorial (RAG)...
+🔍 Top 5 productos más similares (pgvector):
+  1. BETA Fuel 40g Gel Strawberry - Similitud: 72.11%
+  2. BETA FUEL 80 Dual Source Energy Drink - Similitud: 71.90%
+  3. HYDRO + Caffeine Tablet Peach - Similitud: 71.25%
+  4. GO Electrolyte Powder - Similitud: 70.92%
+  5. HYDRO + Caffeine Tablet Citrus - Similitud: 70.74%
+✅ Vector search: 50 productos encontrados, 50 después de filtros duros
+current S06: durante/fueling/#25 · idéntico=null
+🔍 Usando búsqueda vectorial (RAG)...
+🔍 Top 5 productos más similares (pgvector):
+  1. HYDRO + Caffeine Tablet Peach - Similitud: 73.71%
+  2. HYDRO + Caffeine Tablet Citrus - Similitud: 73.41%
+  3. GO Energy + Caffeine Gel - Similitud: 72.94%
+  4. HYDRO + Caffeine Tablet - Similitud: 72.69%
+  5. GO Energy + Caffeine Gel Cola - Similitud: 72.53%
+✅ Vector search: 50 productos encontrados, 50 después de filtros duros
+current S07: despues/protein_support/#11 · idéntico=null
+🔍 Usando búsqueda vectorial (RAG)...
+🔍 Top 5 productos más similares (pgvector):
+  1. HYDRO + Caffeine Tablet Peach - Similitud: 72.65%
+  2. HYDRO + Caffeine Tablet Citrus - Similitud: 72.33%
+  3. BETA FUEL 80 Dual Source Energy Drink - Similitud: 72.01%
+  4. BETA Fuel 40g Gel Strawberry - Similitud: 72.01%
+  5. GO Energy + Caffeine Gel - Similitud: 71.72%
+✅ Vector search: 50 productos encontrados, 50 después de filtros duros
+current S08: durante/fueling/#25 durante/hydration/#36 despues/protein_support/#11 · idéntico=null
+🔍 Usando búsqueda vectorial (RAG)...
+🔍 Top 5 productos más similares (pgvector):
+  1. BETA Fuel 40g Gel Strawberry - Similitud: 71.91%
+  2. BETA FUEL 80 Dual Source Energy Drink - Similitud: 71.73%
+  3. HYDRO + Caffeine Tablet Peach - Similitud: 70.62%
+  4. GO Electrolyte Powder - Similitud: 70.59%
+  5. BETA Fuel Dual Source Energy Gel - Similitud: 70.14%
+✅ Vector search: 50 productos encontrados, 43 después de filtros duros
+current S09: durante/fueling/#25 despues/protein_support/#11 · idéntico=null
+🔍 Usando búsqueda vectorial (RAG)...
+🔍 Top 5 productos más similares (pgvector):
+  1. BETA Fuel 40g Gel Strawberry - Similitud: 72.76%
+  2. BETA FUEL 80 Dual Source Energy Drink - Similitud: 72.58%
+  3. HYDRO + Caffeine Tablet Peach - Similitud: 72.03%
+  4. HYDRO + Caffeine Tablet Citrus - Similitud: 71.54%
+  5. GO Electrolyte Powder - Similitud: 71.37%
+✅ Vector search: 50 productos encontrados, 43 después de filtros duros
+current S10: durante/fueling/#25 despues/protein_support/#11 · idéntico=null
+🔍 Usando búsqueda vectorial (RAG)...
+🔍 Top 5 productos más similares (pgvector):
+  1. BETA Fuel 40g Gel Strawberry - Similitud: 74.71%
+  2. BETA FUEL 80 Dual Source Energy Drink - Similitud: 74.12%
+  3. HYDRO + Caffeine Tablet Peach - Similitud: 73.21%
+  4. HYDRO + Caffeine Tablet Citrus - Similitud: 73.00%
+  5. BETA Fuel Dual Source Energy Gel - Similitud: 72.75%
+✅ Vector search: 50 productos encontrados, 30 después de filtros duros
+current S11: durante/fueling/#25 · idéntico=null
+🔍 Usando búsqueda vectorial (RAG)...
+🔍 Top 5 productos más similares (pgvector):
+  1. BETA Fuel 40g Gel Strawberry - Similitud: 72.98%
+  2. BETA FUEL 80 Dual Source Energy Drink - Similitud: 72.86%
+  3. HYDRO + Caffeine Tablet Peach - Similitud: 72.47%
+  4. HYDRO + Caffeine Tablet Citrus - Similitud: 72.12%
+  5. GO Energy + Caffeine Gel - Similitud: 71.76%
+✅ Vector search: 50 productos encontrados, 50 después de filtros duros
+current S12: durante/fueling/#25 durante/caffeine/#5 despues/protein_support/#11 · idéntico=null
+🔍 Usando búsqueda vectorial (RAG)...
+🔍 Top 5 productos más similares (pgvector):
+  1. BETA Fuel 40g Gel Strawberry - Similitud: 72.96%
+  2. BETA FUEL 80 Dual Source Energy Drink - Similitud: 72.84%
+  3. HYDRO + Caffeine Tablet Peach - Similitud: 72.55%
+  4. HYDRO + Caffeine Tablet Citrus - Similitud: 72.20%
+  5. GO Energy + Caffeine Gel - Similitud: 71.83%
+✅ Vector search: 50 productos encontrados, 50 después de filtros duros
+current S13: durante/fueling/#25 durante/caffeine/#5 despues/protein_support/#11 · idéntico=null
+🔍 Usando búsqueda vectorial (RAG)...
+🔍 Top 5 productos más similares (pgvector):
+  1. BETA Fuel 40g Gel Strawberry - Similitud: 72.96%
+  2. BETA FUEL 80 Dual Source Energy Drink - Similitud: 72.84%
+  3. HYDRO + Caffeine Tablet Peach - Similitud: 72.55%
+  4. HYDRO + Caffeine Tablet Citrus - Similitud: 72.20%
+  5. GO Energy + Caffeine Gel - Similitud: 71.83%
+✅ Vector search: 50 productos encontrados, 50 después de filtros duros
+current S14: durante/fueling/#25 durante/caffeine/#5 despues/protein_support/#11 · idéntico=null
+🔍 Usando búsqueda vectorial (RAG)...
+🔍 Top 5 productos más similares (pgvector):
+  1. HYDRO + Caffeine Tablet Citrus - Similitud: 70.91%
+  2. HYDRO + Caffeine Tablet Peach - Similitud: 70.90%
+  3. GO Electrolyte Powder - Similitud: 70.82%
+  4. GO Energy + Caffeine Gel Cola - Similitud: 70.79%
+  5. BETA Fuel 40g Gel Strawberry - Similitud: 70.76%
+✅ Vector search: 50 productos encontrados, 50 después de filtros duros
+current S15: — · idéntico=null

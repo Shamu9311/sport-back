@@ -7,6 +7,7 @@
 // recomendación falta o no es válida, se usa la explicación determinista SOLO para esa recomendación: el conjunto
 // de recomendaciones y sus planes es idéntico con o sin Gemini.
 import { PHASE_ORDER, NUTRIENT_LABEL } from './evidenceEligibilityService.js';
+import { timingPlanText } from './timingPlanService.js';
 
 const truncate = (s, n) => (s && s.length > n ? `${s.slice(0, n - 1)}…` : s || null);
 const FUNCTION_TEXT = {
@@ -39,17 +40,19 @@ export function serverInstructions(pair) {
   const avg = (d) => (d.avg_g_per_hour_min == null ? `≈ hasta ${d.avg_g_per_hour_max} g/h`
     : d.avg_g_per_hour_min === d.avg_g_per_hour_max ? `≈${d.avg_g_per_hour_max} g/h en promedio` : `≈${d.avg_g_per_hour_min}–${d.avg_g_per_hour_max} g/h en promedio`);
   if (p.type === 'rate' && p.discrete) {
-    const d = p.discrete;
+    // Plan por defecto: SIN productos opcionales. El plan con opcional es otra estrategia (no se suman).
+    const d = p.discrete_without_optional || p.discrete;
     const comp = (d.complements || []).map((c) => `${c.product_name} (${c.carbohydrate_g} g)`).join(' + ');
     if (d.servings_min == null) {
       // Máximo orientativo: sin mínimo ni intervalo obligatorio
       parts.push(`hasta ${d.servings_max} porciones de este producto en la sesión según tu tolerancia${comp ? `, más ${comp}, incluido(s) en el total` : ''} (total ≤ ${d.total_g_max} g, ${avg(d)}; máximo orientativo, no una cantidad necesaria: la evidencia revisada no fija un mínimo para esta sesión)`);
     } else {
-      parts.push(`${servings(d)} porción(es) de este producto en la sesión${d.interval_minutes_min ? ` (aprox. una cada ${d.interval_minutes_min}–${d.interval_minutes_max} min)` : ''}${comp ? `, más ${comp}, incluido(s) en el total` : ''} (total ${d.total_g_min === d.total_g_max ? d.total_g_max : `${d.total_g_min}–${d.total_g_max}`} g, ${avg(d)})`);
+      parts.push(`${servings(d)} porción(es) de este producto en la sesión${comp ? `, más ${comp}, incluido(s) en el total` : ''} (total ${d.total_g_min === d.total_g_max ? d.total_g_max : `${d.total_g_min}–${d.total_g_max}`} g, ${avg(d)})`);
     }
     if (p.discrete_without_optional) {
-      const d0 = p.discrete_without_optional;
-      parts.push(`si no tomas ${d0.without.join(' ni ')}: ${servings(d0)} porción(es) de este producto (total ${d0.total_g_min == null ? '≤ ' : ''}${d0.total_g_min == null || d0.total_g_min === d0.total_g_max ? d0.total_g_max : `${d0.total_g_min}–${d0.total_g_max}`} g, ${avg(d0)}); son dos opciones, no se suman`);
+      const w = p.discrete;
+      const opt = (w.complements || []).filter((c) => c.optional);
+      parts.push(`opción distinta, si eliges ${opt.map((c) => c.product_name).join(' y ')}: ${servings(w)} porción(es) de este producto más ${opt.map((c) => `${c.product_name} (${c.carbohydrate_g} g)`).join(' + ')} (total ${w.total_g_min == null ? '≤ ' : ''}${w.total_g_min == null || w.total_g_min === w.total_g_max ? w.total_g_max : `${w.total_g_min}–${w.total_g_max}`} g, ${avg(w)}); son dos opciones, no se suman`);
     }
   } else if (p.type === 'rate') {
     parts.push(p.servings_per_hour_min != null
@@ -59,7 +62,9 @@ export function serverInstructions(pair) {
     parts.push(`${p.servings} porción${p.servings > 1 ? 'es' : ''}${p.optional ? ' (opcional)' : ''}`);
   }
   if (p.replaces) parts.push(`si lo tomas, sustituye ${fmt(p.replaces.servings)} porción(es) de ${p.replaces.product_name} (sus ${p.replaces.carbohydrate_g} g de carbohidrato cuentan en ese objetivo)`);
-  if (p.window) parts.push(`ventana orientativa: la última ${p.window.minutes === 60 ? 'hora' : `parte (${p.window.minutes} min)`} de la sesión, aprox. min ${p.window.from_minute}–${p.window.to_minute} (ficha oficial)`);
+  const when = timingPlanText(p.timing_plan);
+  if (when) parts.push(`cuándo: ${when}`);
+  else if (p.window) parts.push(`ventana orientativa: la última ${p.window.minutes === 60 ? 'hora' : `parte (${p.window.minutes} min)`} de la sesión, aprox. min ${p.window.from_minute}–${p.window.to_minute} (ficha oficial)`);
   else if ((pair.instruction?.conditions?.requires || []).includes('late_phase_prolonged')) parts.push('en las fases finales de la sesión, según la ficha oficial');
   if (pair.instruction?.frequency) parts.push(`según la ficha oficial: ${pair.instruction.frequency}`);
   return parts.join('; ') || pair.plan?.quantity || null;
@@ -77,6 +82,30 @@ export function mandatoryNotes(pair, { includePolicies = true } = {}) {
     pair.usage_plan?.orientative?.note || null,
     pair.usage_plan?.contextual_target?.note || null,
   ].filter(Boolean).map((n) => (/[.!?)]$/.test(n.trim()) ? n.trim() : `${n.trim()}.`));
+}
+
+/**
+ * Subconjunto del timing_plan que recibe Gemini: momentos RELATIVOS a la sesión y su origen. Nunca fechas, horas
+ * reales ni notas libres del usuario. Sirve para que el modelo no contradiga el plan; no debe repetirlo.
+ */
+export function planTemporal(tp) {
+  if (!tp) return undefined;
+  return {
+    fase: tp.phase,
+    referencia: tp.reference,
+    modo: tp.mode,
+    formato: tp.format,
+    tomas: tp.servings ?? undefined,
+    momentos_min: tp.intakes?.length ? tp.intakes.map((x) => x.minute ?? `${x.window.from_minute}–${x.window.to_minute}`) : undefined,
+    momentos_por_estrategia: !tp.operational_intake && tp.operational_intakes_by_strategy?.length > 1
+      ? tp.operational_intakes_by_strategy.map((x) => ({ estrategia: x.strategy_id, min: x.minute })) : undefined,
+    ventana: tp.window ? { desde_min: tp.window.from_minute, hasta_min: tp.window.to_minute, origen: tp.window.basis || tp.basis } : undefined,
+    intervalo_min: tp.interval_minutes ?? undefined,
+    origen: tp.basis,
+    estrategias: tp.strategies?.length > 1 ? tp.strategies.map((x) => ({ id: x.id, opcional: x.includes_optional || undefined, recordatorios: x.reminders })) : undefined,
+    opcional: tp.optional || undefined,
+    nota: tp.basis_note || undefined,
+  };
 }
 
 /** Construye el contexto con referencias cortas y el mapa ref → ids. */
@@ -107,6 +136,7 @@ export function buildEvidenceContext({ profile, session, shortlist, chunksByClai
       opcional: pair.optional || undefined,
       objetivo: targetText(pair.target) || undefined,
       plan_fijado_por_el_servidor: serverInstructions(pair),
+      plan_temporal: planTemporal(pair.usage_plan?.timing_plan),
       cadencia: CADENCE_TEXT[pair.status],
       banda_de_evidencia: pair.tier === 'contextual' ? 'contextual (respaldo menor e incierto)' : 'principal',
       aplicabilidad: pair.applicability ? { nivel: APPLICABILITY_TEXT[pair.applicability.level], notas: pair.applicability.notes } : undefined,
@@ -176,6 +206,16 @@ REGLAS OBLIGATORIAS:
 7. La "evidencia_contexto" (p. ej. comparaciones entre formatos de consumo) NO es evidencia contra la eficacia del nutriente: si la mencionas, preséntala como contexto.
 8. Si la entrada es "opcional", preséntala como apoyo nutricional opcional, no como una necesidad.
 
+REGLAS DE TIEMPO (el servidor fija el momento de consumo en "plan_temporal"; tú no):
+9. Explica solo la finalidad nutricional, la justificación científica, la aplicabilidad de las fuentes, sus limitaciones y, si corresponde, el carácter opcional. No escribas instrucciones de consumo propias.
+10. Distingue la duración de la sesión, el intervalo entre tomas y el momento de consumo: la duración no es el minuto de ninguna toma y un intervalo no es una hora de consumo.
+11. No escribas minutos, horas, intervalos ni momentos de toma ("cada X min", "a los X min", "al minuto X", "al final", "al terminar", "dentro de X min"). Puedes citar la duración de los estudios solo para describir a qué ejercicio se aplica la evidencia.
+12. Nunca indiques consumir durante el ejercicio algo que deba tomarse después de terminar, ni al revés; no cambies la "fase" ni el "plan_temporal".
+13. Si el plan solo tiene una ventana orientativa, no la conviertas en un momento exacto. Si su "origen" es "operational_policy", no lo presentes como evidencia científica.
+14. Un máximo orientativo no es una pauta obligatoria, y una cantidad de un estudio no es una instrucción para este producto.
+15. No repitas cantidades ni tiempos: el usuario ya los ve en la tarjeta.
+16. No afirmes que existe una ventana obligatoria de recuperación (p. ej. "ventana anabólica de 30 min").
+
 Devuelve SOLO JSON con esta forma:
 {
   "explanations": [
@@ -188,24 +228,96 @@ CONTEXTO:
 ${JSON.stringify(context)}`;
 }
 
-// Números con unidad nutricional o de tiempo dentro de la explicación: deben existir en los textos del servidor
-const QUANTITY_RE = /(\d+(?:[.,]\d+)?)\s*(?:–|-|a)?\s*(?:\d+(?:[.,]\d+)?)?\s*(g\/h|g\/kg|mg\/kg|mg\/l|mg|g|porci[oó]n(?:es)?|geles?|gel|tabletas?|min(?:utos)?|h(?:oras?)?)\b/gi;
+// ------------------------------------------------------------------ Validación de explicaciones
+// Dos comprobaciones separadas. No sustituyen una comprobación semántica completa: son salvaguardas conservadoras
+// (ante la duda, la explicación se rechaza y se usa el respaldo determinista solo para esa recomendación).
+const sentencesOf = (text) => String(text || '').split(/(?<=[.!?;])\s+|\n+/).map((x) => x.trim()).filter(Boolean);
 const numbersIn = (text) => [...String(text || '').matchAll(/\d+(?:[.,]\d+)?/g)].map((m) => m[0].replace(',', '.'));
+const IMPERATIVE_RE = /\b(t[oó]ma(lo|la|r)?|toma|consume|cons[uú]me(lo|la)|consumir|ingiere|ingerir|bebe|beber|debes|necesitas|tienes que|hay que|es necesario|obligatori[oa]|deber[ií]as)\b/i;
 
-/** ¿La explicación introduce cantidades que no figuran en el plan, el objetivo ni la evidencia citada? */
-function unsupportedQuantity(explanation, pair, citedClaims, session = {}) {
-  // La duración y el peso de la sesión son datos del usuario, no cantidades del plan: se permiten
-  const dur = session.durationMin;
-  const allowed = new Set([
-    ...(dur ? [String(dur), String(Math.round((dur / 60) * 100) / 100), String(Math.floor(dur / 60)), String(Math.ceil(dur / 60))] : []),
-    ...(session.weightKg ? [String(session.weightKg)] : []),
-    ...numbersIn(serverInstructions(pair)), ...numbersIn(targetText(pair.target)), ...numbersIn(pair.plan?.quantity),
-    ...numbersIn(pair.product_name), ...numbersIn(JSON.stringify(pair.usage_plan || {})),
-    ...citedClaims.flatMap((c) => [...numbersIn(c.dose_text), ...numbersIn(c.result_summary)]),
-  ]);
-  for (const m of String(explanation).matchAll(QUANTITY_RE)) {
-    const nums = numbersIn(m[0]);
-    if (nums.some((n) => !allowed.has(n))) return m[0].trim();
+// 1) Instrucciones temporales: el momento de consumo procede SOLO del servidor
+const TIME_UNIT_RE = /(\d+(?:[.,]\d+)?)\s*(?:[–-]\s*\d+(?:[.,]\d+)?\s*)?(min(?:utos?)?|h(?:oras?)?)\b/gi;
+const TEMPORAL_CUES = [
+  [/\bcada\s+\d+/i, 'frecuencia propia ("cada …")'],
+  [/\b(a|en)\s+los?\s+\d+\s*(min|minutos?|h|horas?)\b/i, 'momento de toma ("a los …")'],
+  [/\b(en\s+el\s+|al\s+)?minuto\s+\d+/i, 'minuto de toma'],
+  [/\bdentro\s+de\s+(los\s+)?(primeros\s+)?\d+\s*(min|minutos?|h|horas?)\b/i, 'ventana temporal propia ("dentro de …")'],
+  [/\b\d+\s*(min|minutos?|h|horas?)\s+(antes|despu[eé]s|tras)\b/i, 'momento relativo propio ("X min antes/después")'],
+  [/\bventana\s+anab[oó]lica\b/i, 'ventana anabólica obligatoria'],
+];
+const PHASE_CONTRADICTION = {
+  durante: /\b(al\s+(terminar|acabar|finalizar)|tras\s+(terminar|acabar|finalizar|el\s+ejercicio|la\s+sesi[oó]n|el\s+entrenamiento)|despu[eé]s\s+de(l)?\s+(terminar|acabar|finalizar|ejercicio|entrenamiento|la\s+sesi[oó]n|entrenar)|al\s+final\s+de(l)?\s+(la\s+sesi[oó]n|entrenamiento|ejercicio)|antes\s+de\s+(empezar|entrenar|la\s+sesi[oó]n|el\s+entrenamiento))/i,
+  antes: /\b(durante\s+(el\s+)?(ejercicio|entrenamiento|la\s+sesi[oó]n)|despu[eé]s\s+de(l)?\s+(ejercicio|entrenamiento|entrenar|terminar)|al\s+terminar)/i,
+  despues: /\b(durante\s+(el\s+)?(ejercicio|entrenamiento|la\s+sesi[oó]n)|antes\s+de\s+(empezar|entrenar|la\s+sesi[oó]n|el\s+entrenamiento))/i,
+};
+
+/** Textos de evidencia de un claim citado (para permitir describir a qué ejercicio se aplica). */
+const evidenceText = (c) => [c?.dose_text, c?.result_summary, c?.conditions?.notes, c?.population, c?.exercise_context].filter(Boolean).join(' ');
+
+/**
+ * ¿La explicación introduce instrucciones temporales o contradice la fase/el plan? Devuelve el motivo o null.
+ * Una cifra de tiempo solo se admite si figura en la evidencia citada y la frase describe la evidencia (no ordena).
+ */
+export function temporalViolation(explanation, pair, citedClaims = [], session = {}) {
+  const evidence = citedClaims.map(evidenceText).join(' ');
+  // La duración de la sesión solo puede DESCRIBIR la sesión (nunca en una frase que ordena un momento de consumo)
+  const dur = session?.durationMin;
+  const evidenceNums = new Set([...numbersIn(evidence),
+    ...(dur ? [String(dur), String(Math.round((dur / 60) * 100) / 100)] : [])]);
+  for (const sentence of sentencesOf(explanation)) {
+    for (const [re, why] of TEMPORAL_CUES) if (re.test(sentence)) return `instrucción temporal no fijada por el servidor: ${why}`;
+    const phaseRe = PHASE_CONTRADICTION[pair.phase];
+    if (phaseRe && IMPERATIVE_RE.test(sentence) && phaseRe.test(sentence)) return `contradice la fase del servidor (${pair.phase})`;
+    for (const m of sentence.matchAll(TIME_UNIT_RE)) {
+      const nums = numbersIn(m[0]);
+      if (IMPERATIVE_RE.test(sentence)) return `cifra de tiempo en una instrucción ("${m[0].trim()}")`;
+      if (nums.some((n) => !evidenceNums.has(n))) return `cifra de tiempo ajena a la evidencia citada ("${m[0].trim()}")`;
+    }
+  }
+  return null;
+}
+
+// 2) Cantidades nutricionales: por UNIDAD, y las de los estudios nunca como instrucción para el producto
+const QUANTITY_RE = /(\d+(?:[.,]\d+)?)\s*(?:(?:–|-|a)\s*(\d+(?:[.,]\d+)?)\s*)?(g\/h|g\/kg|mg\/kg|mg\/l|mg|g|porci[oó]n(?:es)?|geles?|gel|tabletas?)(?=[\s.,;:)]|$)/gi;
+const unitKey = (u) => {
+  const x = u.toLowerCase();
+  if (/^porci|^gel|^tablet/.test(x)) return 'serving';
+  return x;
+};
+function quantitiesByUnit(text) {
+  const map = new Map();
+  for (const m of String(text || '').matchAll(QUANTITY_RE)) {
+    const k = unitKey(m[3]);
+    if (!map.has(k)) map.set(k, new Set());
+    [m[1], m[2]].filter(Boolean).forEach((n) => map.get(k).add(n.replace(',', '.')));
+  }
+  return map;
+}
+const has = (map, unit, n) => map.get(unit)?.has(n) ?? false;
+
+/**
+ * ¿La explicación introduce cantidades que no figuran, CON SU UNIDAD, en el plan/objetivo del servidor (o, solo para
+ * describir la evidencia, en el claim citado)? Un máximo orientativo no puede presentarse como obligación.
+ */
+export function unsupportedQuantity(explanation, pair, citedClaims = []) {
+  const server = quantitiesByUnit([serverInstructions(pair), targetText(pair.target), pair.plan?.quantity, pair.product_name].join(' '));
+  const evidence = quantitiesByUnit(citedClaims.flatMap((c) => [c?.dose_text, c?.result_summary]).join(' '));
+  const upTo = pair.target?.type === 'up_to' || pair.usage_plan?.discrete?.servings_min === null || pair.usage_plan?.timing_plan?.mode === 'max_only';
+  for (const sentence of sentencesOf(explanation)) {
+    const imperative = IMPERATIVE_RE.test(sentence);
+    if ((upTo || pair.optional) && imperative && /\b(debes|necesitas|tienes que|hay que|es necesario|obligatori)/i.test(sentence)) {
+      return pair.optional ? 'presenta un apoyo opcional como obligatorio' : 'convierte un máximo orientativo en una obligación';
+    }
+    for (const m of sentence.matchAll(QUANTITY_RE)) {
+      const unit = unitKey(m[3]);
+      const nums = [m[1], m[2]].filter(Boolean).map((n) => n.replace(',', '.'));
+      const inServer = nums.every((n) => has(server, unit, n));
+      const inEvidence = nums.every((n) => has(evidence, unit, n));
+      if (inServer) continue;
+      // Una cantidad de un estudio solo puede describir la evidencia, nunca ordenarse como dosis de este producto
+      if (inEvidence && !imperative) continue;
+      return m[0].trim();
+    }
   }
   return null;
 }
@@ -219,7 +331,11 @@ function explainingSupport(pair) {
 
 export function deterministicExplanation(pair) {
   const top = explainingSupport(pair).claim;
-  return `${top.source_title} (${top.source_year ?? 's. f.'}): ${truncate(top.result_summary, 300)}`;
+  // El respaldo tampoco puede reproducir instrucciones de un claim fuera de contexto: se omiten las frases con
+  // instrucciones temporales o cantidades que no correspondan al plan de esta recomendación.
+  const safe = sentencesOf(top.result_summary).filter((x) => !temporalViolation(x, pair, [top]) && !unsupportedQuantity(x, pair, [top]));
+  const body = safe.length ? safe.join(' ') : `evidencia revisada de apoyo para ${FUNCTION_TEXT[pair.role] || 'este uso'}.`;
+  return `${top.source_title} (${top.source_year ?? 's. f.'}): ${truncate(body, 300)}`;
 }
 
 function deterministicCitations(pair) {
@@ -283,7 +399,10 @@ export function validateExplanations(response, { refs, shortlist, session = {} }
     }
     if (invalid) { fallback(invalid); continue; }
     if (!cited.some((c) => c.role === 'supports')) { fallback('no cita ningún claim de apoyo recuperado'); continue; }
-    const bad = unsupportedQuantity(text, pair, cited.map((c) => claimById.get(c.claim_id)).filter(Boolean), session);
+    const citedClaims = cited.map((c) => claimById.get(c.claim_id)).filter(Boolean);
+    const timing = temporalViolation(text, pair, citedClaims, session);
+    if (timing) { fallback(`timing: ${timing}`); continue; }
+    const bad = unsupportedQuantity(text, pair, citedClaims);
     if (bad) { fallback(`cantidad no respaldada por el plan del servidor ("${bad}")`); continue; }
     accepted.push({ pair, cited, explanation: truncate(text, 600), source: 'llm' });
   }

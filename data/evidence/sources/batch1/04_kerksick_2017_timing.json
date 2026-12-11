@@ -65,12 +65,14 @@
       "timing_evidence_strength": "moderate",
       "conditions": {
         "min_exercise_minutes": 60,
+        "min_exclusive": true,
         "intensity": [
           "high"
         ],
         "exercise_type": [
           "endurance"
-        ]
+        ],
+        "notes": "La fuente (punto 4) se refiere a ejercicio prolongado de más de 60 min a más del 70 % del VO2max, con consumo distribuido durante el ejercicio, especialmente por encima de 70 min. La app no mide el VO2max: usa la intensidad declarada 'alto' o 'muy alto' como proxy operativo. La frecuencia de 10–15 min que cita la fuente se refiere a una solución de carbohidratos y electrolitos al 6–8 %, no a geles enteros, y no se usa para programar tomas."
       },
       "outcome": "disponibilidad de combustible y rendimiento",
       "evidence_strength": "A",

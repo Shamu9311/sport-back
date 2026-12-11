@@ -19,8 +19,9 @@ import pool from '../config/db.js';
 import { checkDiet, parseDietaryRestrictions } from './dietRules.js';
 import {
   proteinPolicy, caffeineSlotPolicy, evaluateRequirement, LOW_TOLERANCE_CAFFEINE_MAX_MG,
-  CAFFEINE_SAFETY_NOTE, OPTIONAL_SUPPORT_NOTE, PROTEIN_DIET_NOTE, POLICY_VERSION,
+  CAFFEINE_SAFETY_NOTE, OPTIONAL_SUPPORT_NOTE, PROTEIN_DIET_NOTE, POLICY_VERSION, P6_NOTE, P6_REJECT_REASON,
 } from './recommendationPolicy.js';
+import { buildTimingPlan, minimumFeasible } from './timingPlanService.js';
 
 export const TIMING_TO_PHASE = { pre: 'antes', during: 'durante', post: 'despues', daily_chronic: 'diario' };
 export const PHASE_TO_TIMING = Object.fromEntries(Object.entries(TIMING_TO_PHASE).map(([k, v]) => [v, k]));
@@ -544,6 +545,21 @@ function classifyCaveat(c, { session, supportDomains, dose, upper }) {
 }
 
 /**
+ * P6 — Claim contextual de carbohidrato "durante" SIN dosis numérica (AIS 45–75 min de alta intensidad sostenida:
+ * "pequeñas cantidades o enjuague bucal") que aplica a la sesión. Nunca fija una dosis; solo activa P6.
+ */
+export function shortHighIntensityContext(claims, session) {
+  return claims.find((c) => c.ingredient_code === 'carbohydrate' && (c.timing_context || []).includes('during')
+    && c.dose_value == null && c.dose_value_max == null && ['positive', 'mixed'].includes(c.effect_direction)
+    && Array.isArray(c.conditions?.intensity) && c.conditions.intensity.length
+    && c.conditions?.max_exercise_minutes != null && conditionsMatch(c, session).ok) || null;
+}
+
+/** ¿El claim exige explícitamente intensidad alta? (respaldo cuantitativo compatible con el contexto P6) */
+const requiresHighIntensity = (claim) => (claim.conditions?.intensity || []).length > 0
+  && claim.conditions.intensity.every((x) => ['high', 'very_high'].includes(x));
+
+/**
  * Calcula los pares (producto, fase, nutriente) elegibles. Función pura: recibe los datos ya cargados.
  * @returns {{ eligible: object[], rejected: object[], caffeineBands: object[] }}
  */
@@ -551,6 +567,7 @@ export function computeEligibility({ products, claims, roleMatrix }, session, { 
   const eligible = [];
   const rejected = [];
   const enabling = claims.filter((c) => (c.justified_timings || []).length > 0);
+  const p6Claim = shortHighIntensityContext(claims, session);
 
   for (const product of products) {
     const reject0 = (reason) => rejected.push({ product_id: product.product_id, reason });
@@ -613,9 +630,17 @@ export function computeEligibility({ products, claims, roleMatrix }, session, { 
     }
 
     for (const g of groups.values()) {
-      const doseClaims = g.viable;
+      let doseClaims = g.viable;
+      // P6: en el contexto AIS 45–75 min de alta intensidad, los rangos generales sin condición de intensidad no
+      // fijan una porción comercial; solo un claim cuantitativo que exija alta intensidad puede respaldarla (opcional).
+      const p6 = !!p6Claim && g.timing === 'during' && g.nutrient === 'carbohydrate';
+      if (p6) {
+        doseClaims.filter((v) => !requiresHighIntensity(v.claim)).forEach((v) => rejected.push({ product_id: g.product.product_id,
+          timing: g.timing, nutrient: g.nutrient, claim_id: v.claim.claim_id, reason: P6_REJECT_REASON }));
+        doseClaims = doseClaims.filter((v) => requiresHighIntensity(v.claim));
+      }
       if (!doseClaims.length) continue;
-      const policyNotes = [...(g.instructionPolicies || [])];
+      const policyNotes = [...(g.instructionPolicies || []), ...(p6 ? [P6_NOTE] : [])];
       const rate = doseClaims.filter((v) => v.dose.kind === 'rate');
       let plan;
       let used;
@@ -741,7 +766,10 @@ export function computeEligibility({ products, claims, roleMatrix }, session, { 
         supporting,
         doseRefs,
         caveats,
-        context,
+        context: p6 && !context.some((c) => c.claim.claim_id === p6Claim.claim_id)
+          ? [...context, { claim: p6Claim, why: 'orientación contextual AIS (45–75 min de alta intensidad sostenida): pequeñas cantidades o enjuague bucal; no fija una dosis de producto' }]
+          : context,
+        p6: p6 ? { claim_id: p6Claim.claim_id, claim_key: p6Claim.claim_key } : null,
         applicability: bestApplic,
         policy_notes: [...new Set([...policyNotes, ...used.flatMap((v) => v.cond?.policies || [])])],
         co_ingestion: [...new Set(used.flatMap((v) => v.cond?.coIngestion || []))],
@@ -754,7 +782,8 @@ export function computeEligibility({ products, claims, roleMatrix }, session, { 
     }
   }
   eligible.sort((a, b) => b.score - a.score || a.product_id - b.product_id);
-  return { eligible, rejected, caffeineBands: caffeineBandsFor(claims, session) };
+  return { eligible, rejected, caffeineBands: caffeineBandsFor(claims, session),
+    p6Context: p6Claim ? { claim_id: p6Claim.claim_id, claim_key: p6Claim.claim_key } : null };
 }
 
 // ------------------------------------------------------------------ Huecos: fase + función
@@ -957,8 +986,10 @@ export function fuelingDiscrete(fuel, complements, session) {
     // Promedio del PROPIO producto (porciones/h) e intervalo orientativo derivados de las porciones enteras
     servings_per_hour_min: upTo ? null : round(nMin / h, 2),
     servings_per_hour_max: round(nMax / h, 2),
-    interval_minutes_min: upTo ? null : Math.round((60 * h) / nMax),
-    interval_minutes_max: upTo ? null : Math.round((60 * h) / nMin),
+    // Intervalo medio de CADA estrategia (nunca un intervalo de repetición con una sola porción). El momento de cada
+    // toma lo fija timing_plan (P5); estos campos se conservan por compatibilidad.
+    interval_minutes_min: upTo || nMax < 2 ? null : Math.round((60 * h) / nMax),
+    interval_minutes_max: upTo || nMin < 2 ? null : Math.round((60 * h) / nMin),
     complements: complements.map((c) => ({ product_id: c.product_id, product_name: c.product_name, carbohydrate_g: round(c.carbohydrate_g, 0), optional: !!c.optional })),
   };
 }
@@ -1097,6 +1128,11 @@ export function selectSlots(eligible, { session = {}, caffeineBands = [], max = 
     if (pair.plan.type === 'rate' && (cand.fn === 'fueling')) {
       const d = fuelingDiscrete(pair, complementsOf(pair.phase, null, exclude), session);
       if (!d.viable) return { ok: false, reason: d.reason };
+      const t = minimumFeasible(pair, d, session);
+      if (!t.ok) return { ok: false, reason: t.reason };
+    } else if (pair.phase === 'durante' && pair.plan.type !== 'rate' && (pair.plan.servings ?? 1) > 1 && session.durationMin) {
+      const t = minimumFeasible(pair, { servings_min: pair.plan.servings }, session);
+      if (!t.ok) return { ok: false, reason: t.reason };
     } else if ((pair.carbohydrate_per_serving || 0) > 0 && pair.plan.type !== 'rate') {
       const fuel = fuelOf(pair.phase);
       if (fuel && fuel !== exclude) {
@@ -1153,9 +1189,9 @@ export function selectSlots(eligible, { session = {}, caffeineBands = [], max = 
         alsoPairs.push({ fn, pair: other });
       }
       const policyNotes = [...(pair.policy_notes || [])];
-      const optional = slot.fn === 'protein_support' || slot.fn === 'caffeine';
+      const optional = slot.fn === 'protein_support' || slot.fn === 'caffeine' || !!pair.p6;
       if (slot.fn === 'protein_support') policyNotes.push('P1: una sola toma proteica por sesión, preferentemente después del ejercicio.', PROTEIN_DIET_NOTE);
-      if (optional) policyNotes.push(OPTIONAL_SUPPORT_NOTE);
+      if (optional && !pair.p6) policyNotes.push(OPTIONAL_SUPPORT_NOTE);
       const rec = {
         ...pair,
         role: slot.fn,
@@ -1210,7 +1246,13 @@ export function selectSlots(eligible, { session = {}, caffeineBands = [], max = 
     if (optional.length) {
       // Si el usuario no elige el producto opcional, el objetivo se alcanza solo con el combustible principal
       const d0 = fuelingDiscrete(rec, comps.filter((c) => !c.optional), session);
-      if (d0.viable) up.discrete_without_optional = { ...d0, without: optional.map((c) => c.product_name) };
+      if (d0.viable) {
+        up.discrete_without_optional = { ...d0, without: optional.map((c) => c.product_name) };
+        // La cantidad principal es la del plan SIN el opcional (el que se sigue por defecto): las estrategias con el
+        // opcional se describen aparte y nunca se mezclan con esta cantidad.
+        up.text = discreteQuantity(d0);
+        rec.plan = { ...rec.plan, quantity: up.text };
+      }
     }
   }
   for (const rec of chosen) {
@@ -1228,6 +1270,14 @@ export function selectSlots(eligible, { session = {}, caffeineBands = [], max = 
       servings: round(cho / fuel.plan.amount_g), carbohydrate_g: round(cho, 0) };
     fuel.usage_plan.includes = [...(fuel.usage_plan.includes || []),
       { product_id: caf.product_id, product_name: caf.product_name, carbohydrate_g: round(cho, 0), replaces_servings: round(cho / fuel.plan.amount_g) }];
+  }
+
+  // Plan temporal estructurado: primero los combustibles (sus estrategias con opcional ubican a los complementos)
+  const isFuel = (r) => r.plan.type === 'rate' && (r.role === 'fueling' || r.also_covers.includes('fueling'));
+  for (const rec of [...chosen.filter(isFuel), ...chosen.filter((r) => !isFuel(r))]) {
+    rec.usage_plan.timing_plan = buildTimingPlan(rec, session, { chosen });
+    const tp = rec.usage_plan.timing_plan;
+    rec.plan = { ...rec.plan, interval_minutes: tp.interval_minutes ?? null };
   }
 
   // Alternativas: mismo hueco, en lugar de (no además), reevaluadas dentro del plan completo
@@ -1250,9 +1300,18 @@ export function selectSlots(eligible, { session = {}, caffeineBands = [], max = 
         ...(lost.length ? { coverage_loss: lost } : {}),
       };
       if (fit.pair.plan.type === 'rate' && rec.role === 'fueling') {
-        const d = fuelingDiscrete(fit.pair, complementsOf(rec.phase, null, rec), session);
-        if (d.viable && d.servings_min != null) alt.usage_plan.discrete = d;
+        const comps = complementsOf(rec.phase, null, rec);
+        const d = fuelingDiscrete(fit.pair, comps, session);
+        if (d.viable && d.servings_min != null) {
+          alt.usage_plan.discrete = d;
+          // Igual que el principal: plan sin el producto opcional, como estrategia separada (no se suman)
+          if (comps.some((c) => c.optional)) {
+            const d0 = fuelingDiscrete(fit.pair, comps.filter((c) => !c.optional), session);
+            if (d0.viable) alt.usage_plan.discrete_without_optional = { ...d0, without: comps.filter((c) => c.optional).map((c) => c.product_name) };
+          }
+        }
       }
+      alt.usage_plan.timing_plan = buildTimingPlan({ ...fit.pair, optional: rec.optional, usage_plan: alt.usage_plan }, session, { chosen, alternative: true });
       rec.alternatives.push(alt);
     }
   }
@@ -1294,7 +1353,7 @@ export async function loadEligibilityInputs(productIds, { client = pool } = {}) 
     `SELECT pf.product_id, pf.formulation_id, f.code FROM product_formulations pf JOIN formulations f USING (formulation_id)
       WHERE pf.product_id = ANY($1::int[])`, [ids]);
   const instructions = await q(
-    `SELECT c.claim_id, c.claim_key, c.source_id, c.product_id, c.timing_context, c.frequency, c.dose_value::float AS dose_value,
+    `SELECT c.claim_id, c.claim_key, c.source_id, c.product_id, c.timing_context, c.timing_details, c.frequency, c.dose_value::float AS dose_value,
             c.dose_value_max::float AS dose_value_max, c.dose_unit, c.conditions, c.result_summary, s.source_key, s.title, s.url
        FROM evidence_claims c JOIN evidence_sources s USING (source_id)
       WHERE s.source_category = 'manufacturer_specification' AND s.review_status = 'reviewed' AND c.review_status = 'reviewed'

@@ -4,7 +4,7 @@
 // documentadas, que deciden cuándo merece la pena ofrecer un apoyo nutricional que la evidencia permite pero no exige.
 // Cada recomendación guarda las políticas que la afectaron (usage_plan.policy_notes) y la UI las muestra aparte de la
 // evidencia. Los umbrales que se usan aquí se toman, cuando existe, del propio corpus revisado (y se indica de cuál).
-export const POLICY_VERSION = 'p-2026-11-24';
+export const POLICY_VERSION = 'p-2026-12-11';
 
 const PERFORMANCE_GOALS = ['mejor rendimiento', 'resistencia'];
 const PROTEIN_GOALS = ['ganar musculo', 'recuperacion'];
@@ -87,3 +87,53 @@ export function evaluateRequirement(key, session) {
   }
   return { ok: false, reason: `condición necesaria no evaluable (${key})` };
 }
+
+// ------------------------------------------------------------------ Timing (políticas P5–P7, versión p-2026-12-11)
+/**
+ * P5 — Distribución temporal de tomas "durante". La evidencia revisada fija CUÁNTO (g/h, porciones en la sesión), no
+ * el minuto de cada toma. El sistema reparte N tomas en el centro de N tramos iguales: t_k = D·(2k−1)/(2N), con
+ * redondeo a 5 min solo si el resultado sigue siendo válido (si no, al minuto; si tampoco, no hay distribución viable).
+ * Ni la fórmula, ni el redondeo, ni el margen final son conclusiones científicas ni instrucciones del fabricante.
+ */
+export const P5_ROUND_MINUTES = 5;
+/** Margen operativo antes del final de la sesión: ninguna toma "durante" se programa en los últimos 10 min. */
+export const P5_END_MARGIN_MINUTES = 10;
+/** Semiancho máximo de la ventana orientativa de cada toma discreta. */
+export const P5_MAX_HALF_WINDOW_MINUTES = 15;
+export const P5_NOTE =
+  'P5: los minutos de cada toma son una distribución práctica del sistema (tomas repartidas a lo largo de la sesión); la evidencia fija la cantidad, no el minuto.';
+
+/**
+ * P6 — Solapamiento AIS en sesiones de 45–75 min de alta intensidad sostenida. AIS indica "pequeñas cantidades o
+ * enjuague bucal" (claims ais-*-carb-45-75-small, sin dosis) y, para 1–2,5 h de resistencia, 30–60 g/h sin condición
+ * de intensidad. Si la sesión cumple el contexto 45–75 min de alta intensidad:
+ *   - los rangos generales de carbohidrato "durante" SIN condición explícita de intensidad no se usan para fijar una
+ *     porción comercial (40 g no equivalen a "pequeñas cantidades");
+ *   - solo un claim cuantitativo independiente que exija explícitamente alta intensidad y aplique a la sesión
+ *     (p. ej. Kerksick 2017, > 60 min) puede respaldar una opción comercial, que es OPCIONAL y sin recordatorios.
+ * Resolución operativa del solapamiento entre guías, no una prohibición científica de los geles en sesiones cortas.
+ */
+export const P6_NOTE =
+  'P6: en sesiones de 45–75 min de alta intensidad, AIS orienta a pequeñas cantidades de carbohidrato o enjuague bucal; una porción completa del producto es opcional, no necesaria, y no genera recordatorios.';
+export const P6_OMITTED_REASON =
+  'P6: para sesiones de 45–75 min de alta intensidad sostenida, AIS orienta a pequeñas cantidades de carbohidrato o enjuague bucal; no hay respaldo cuantitativo independiente para recomendar una porción completa de un producto';
+export const P6_REJECT_REASON =
+  'P6: rango general sin condición de intensidad; en el contexto AIS de 45–75 min de alta intensidad no fija una porción comercial';
+
+/**
+ * P7 — Referencias y recordatorios antes/después. "Antes" se refiere al inicio de la sesión y "después" a su final
+ * (inicio + duración). Ventanas y avisos por defecto del sistema, no conclusiones científicas: la evidencia revisada no
+ * fija un minuto (no existe una "ventana anabólica" obligatoria). Prevalece una instrucción oficial verificada más
+ * específica cuando exista.
+ */
+export const P7_PRE_WINDOW = { from_minute: -60, to_minute: -15 };
+export const P7_PRE_REMINDER_MINUTES = 30;
+export const P7_POST_WINDOW = { from_minute: 0, to_minute: 120 };
+export const P7_POST_REMINDER_MINUTES = 30;
+export const P7_PRE_NOTE =
+  'P7: antes del entrenamiento, orientativamente en la hora previa; el aviso 30 min antes es un criterio del sistema, no un minuto de la evidencia.';
+export const P7_POST_NOTE =
+  'P7: después de terminar, orientativamente en las 2 h siguientes; el aviso 30 min después de terminar es un criterio del sistema, no una ventana obligatoria.';
+/** Recordatorios: solo de la estrategia por defecto de recomendaciones NO opcionales (nunca alternativas ni opcionales). */
+export const OPTIONAL_NO_REMINDER_NOTE =
+  'Apoyo opcional: no se programan recordatorios automáticos mientras no elijas esta opción.';

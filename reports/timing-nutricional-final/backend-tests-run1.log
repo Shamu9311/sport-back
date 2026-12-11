@@ -1,0 +1,9 @@
+﻿
+ RUN  v4.1.11 D:/Tesis app sis/SportBack-funcionalBack
+
+
+ Test Files  23 passed (23)
+      Tests  278 passed (278)
+   Start at  15:36:55
+   Duration  520.89s (transform 1.05s, setup 369ms, import 6.96s, tests 508.52s, environment 3ms)
+

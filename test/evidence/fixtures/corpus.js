@@ -31,7 +31,13 @@ export const aisUltra = withIngredient('carbohydrate', { source_id: 10, claim_ke
   conditions: { min_exercise_minutes: 150, min_exclusive: true, exercise_type: ['endurance'] }, result_summary: 'AIS: hasta 90 g/h en ejercicio > 2.5 h.' });
 export const kerksickCho = withIngredient('carbohydrate', { source_id: 11, claim_key: 'carbohydrate-30-60-during', timing_context: ['during'], justified_timings: ['during'],
   dose_value: 30, dose_value_max: 60, dose_unit: 'g/h', outcome_domain: 'performance',
-  conditions: { min_exercise_minutes: 60, intensity: ['high'], exercise_type: ['endurance'] } });
+  conditions: { min_exercise_minutes: 60, min_exclusive: true, intensity: ['high'], exercise_type: ['endurance'] },
+  dose_text: '~30–60 g/h durante ejercicio >60 min', result_summary: 'Para ejercicio intenso y prolongado, ISSN recomienda aproximadamente 30–60 g de carbohidrato por hora durante la sesión.' });
+// AIS 45–75 min de alta intensidad sostenida: pequeñas cantidades o enjuague bucal (sin dosis numérica, activa P6)
+export const aisSmall = withIngredient('carbohydrate', { source_id: 10, claim_key: 'ais-gel-carb-45-75-small', timing_context: ['during'], justified_timings: ['during'],
+  dose_value: null, dose_value_max: null, dose_unit: null, evidence_strength: null, outcome_domain: 'performance',
+  conditions: { min_exercise_minutes: 45, max_exercise_minutes: 75, intensity: ['high'], exercise_type: ['endurance', 'intermittent'] },
+  result_summary: 'AIS: en 45–75 min de alta intensidad sostenida, pequeñas cantidades de carbohidrato o enjuague bucal.' });
 export const kerksickRapid = withIngredient('carbohydrate', { source_id: 11, claim_key: 'carbohydrate-rapid-post', timing_context: ['post'], justified_timings: ['post'],
   dose_value: 1.2, dose_unit: 'g/kg/h', conditions: { requires: ['short_recovery_window'] } });
 export const obrien = claim({ source_id: 12, claim_key: 'ratio-0_8-oxidation', formulation_id: 3, formulation_code: 'maltodextrin_fructose_1_0_8',
@@ -63,7 +69,7 @@ export const naContext = withIngredient('sodium', { source_id: 40, claim_key: 'a
 export const naDose = withIngredient('sodium', { source_id: 40, claim_key: 'ais-sodium-500-700mgl', timing_context: ['during'], timing_evidence_strength: 'limited',
   effect_direction: 'mixed', dose_value: 500, dose_value_max: 700, dose_unit: 'mg/L', outcome_domain: 'hydration' });
 
-export const CORPUS = [aisCho, aisUltra, kerksickCho, kerksickRapid, obrien, hearrisPerf, iocPre, iocLow, guestMin, jagerTiming, jagerServing, naContext, naDose];
+export const CORPUS = [aisCho, aisUltra, aisSmall, kerksickCho, kerksickRapid, obrien, hearrisPerf, iocPre, iocLow, guestMin, jagerTiming, jagerServing, naContext, naDose];
 
 // --- Productos del catálogo (cantidades reales por porción)
 const perHour = (id, max, timings = ['during'], extra = {}) => ({ claim_id: 900 + id, source_id: 99, claim_key: `use-${id}`, timing_context: timings,
@@ -79,6 +85,9 @@ export const nootropics = product(5, ['fueling'], ['carbohydrate', 'caffeine'], 
   { formulation_ids: [3], instructions: [perDay(5, ['during'], { requires: ['late_phase_prolonged'], final_window_minutes: 60 })] });
 export const rego = product(11, ['recovery'], ['protein', 'carbohydrate'], [ing('protein', 20, 'g'), ing('carbohydrate', 38, 'g')],
   { attributes: 'libre de gluten' });
+// Bebida de combustible (como BETA Fuel 80): porción preparada que se bebe de forma progresiva
+export const fuelDrink = product(17, ['fueling'], ['carbohydrate'], [ing('carbohydrate', 80, 'g', '1 sobre (82 g) en 600 ml')],
+  { formulation_ids: [3], instructions: [perHour(17, 1)] });
 export const hydroBerry = product(36, ['hydration'], ['sodium'], [ing('sodium', 345, 'mg', '500ml drink')]); // 690 mg/L
 
 export const PROFILE = { weight: 70, primary_goal: 'resistencia', caffeine_tolerance: 'medio', gender: 'hombre', sweat_level: 'medio', dietary_restrictions: 'no' };

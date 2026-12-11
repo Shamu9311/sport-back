@@ -20,7 +20,7 @@ const app = express();
 // Sin definir = no se confía en X-Forwarded-For (seguro por defecto en desarrollo local).
 const trustProxy = process.env.TRUST_PROXY?.trim();
 if (trustProxy) {
-  if (/^d+$/.test(trustProxy)) app.set('trust proxy', Number(trustProxy));
+  if (/^\d+$/.test(trustProxy)) app.set('trust proxy', Number(trustProxy));
   else if (trustProxy === 'true') app.set('trust proxy', true);
   else if (trustProxy !== 'false') app.set('trust proxy', trustProxy);
 }

@@ -15,9 +15,11 @@ const elig = (products, training, profile = PROFILE, claims = CORPUS) =>
 const fuel = (r, id = 25) => r.eligible.find((e) => e.product_id === id && e.nutrient === 'carbohydrate' && e.timing === 'during');
 
 describe('Dosis de carbohidrato: rangos explícitos, máximos orientativos y límites de duración', () => {
-  it('59 min no habilita carbohidrato durante; 60 min sí (30–60 g/h)', () => {
+  it('59 min no habilita carbohidrato durante; 60 min de intensidad moderada sí (AIS 1–2,5 h: 30–60 g/h)', () => {
     expect(fuel(elig([betaFuel], S(59)))).toBeUndefined();
-    expect(fuel(elig([betaFuel], S(60))).dose).toMatchObject({ lo: 30, hi: 60, target_type: 'range' });
+    expect(fuel(elig([betaFuel], S(60, { intensity: 'medio' }))).dose).toMatchObject({ lo: 30, hi: 60, target_type: 'range' });
+    // Con alta intensidad, 60 min cae en el contexto AIS 45–75 (P6) y Kerksick exige > 60 min: sin porción automática
+    expect(fuel(elig([betaFuel], S(60)))).toBeUndefined();
   });
 
   it('150 min: aplica la banda 1–2.5 h (máx. inclusivo) y no la de "> 2.5 h" (min_exclusive)', () => {

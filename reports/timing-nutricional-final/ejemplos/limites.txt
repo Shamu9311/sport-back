@@ -1,0 +1,50 @@
+== 44 alto ciclismo cardio
+  omit antes: Había opciones con evidencia, pero no se recomiendan: P1: sesión corta (< 60 min) o ligera sin objetivo muscular: no se ofrece proteína.
+  omit durante: Sin evidencia aplicable: rol funcional no compatible.
+  omit despues: Había opciones con evidencia, pero no se recomiendan: P1: sesión corta (< 60 min) o ligera sin objetivo muscular: no se ofrece proteína.
+  omit diario: Ningún claim revisado justifica un uso diario para los productos candidatos (no se infiere de la categoría).
+== 45 alto ciclismo cardio
+  omit antes: Había opciones con evidencia, pero no se recomiendan: P1: sesión corta (< 60 min) o ligera sin objetivo muscular: no se ofrece proteína.
+  omit durante: P6: para sesiones de 45–75 min de alta intensidad sostenida, AIS orienta a pequeñas cantidades de carbohidrato o enjuague bucal; no hay respaldo cuantitativo independiente para recomendar una porción completa de un producto.
+  omit despues: Había opciones con evidencia, pero no se recomiendan: P1: sesión corta (< 60 min) o ligera sin objetivo muscular: no se ofrece proteína.
+  omit diario: Ningún claim revisado justifica un uso diario para los productos candidatos (no se infiere de la categoría).
+== 59 alto ciclismo cardio
+  omit antes: Había opciones con evidencia, pero no se recomiendan: P1: sesión corta (< 60 min) o ligera sin objetivo muscular: no se ofrece proteína.
+  omit durante: P6: para sesiones de 45–75 min de alta intensidad sostenida, AIS orienta a pequeñas cantidades de carbohidrato o enjuague bucal; no hay respaldo cuantitativo independiente para recomendar una porción completa de un producto.
+  omit despues: Había opciones con evidencia, pero no se recomiendan: P1: sesión corta (< 60 min) o ligera sin objetivo muscular: no se ofrece proteína.
+  omit diario: Ningún claim revisado justifica un uso diario para los productos candidatos (no se infiere de la categoría).
+== 60 alto ciclismo cardio
+ despues | REGO Rapid Recovery (opcional) | 1 porción (20 g) | int=null | mode=after basis=operational_policy intakes=[] strategies=[] reminders=[]
+  omit antes: Había opciones con evidencia, pero no se recomiendan: P1: proteína no ofrecida en la fase "antes" para esta sesión.
+  omit durante: P6: para sesiones de 45–75 min de alta intensidad sostenida, AIS orienta a pequeñas cantidades de carbohidrato o enjuague bucal; no hay respaldo cuantitativo independiente para recomendar una porción completa de un producto.
+  omit diario: Ningún claim revisado justifica un uso diario para los productos candidatos (no se infiere de la categoría).
+== 61 alto ciclismo cardio
+ durante | BETA Fuel 40g Gel Orange (opcional) | 1 porción(es) en la sesión (≈39 g/h en promedio) | int=null | mode=single basis=operational_policy intakes=[30] strategies=[["minimum",1,["25@30"],0,false]] reminders=[]
+ despues | REGO Rapid Recovery (opcional) | 1 porción (20 g) | int=null | mode=after basis=operational_policy intakes=[] strategies=[] reminders=[]
+  omit antes: Había opciones con evidencia, pero no se recomiendan: P1: proteína no ofrecida en la fase "antes" para esta sesión.
+  omit diario: Ningún claim revisado justifica un uso diario para los productos candidatos (no se infiere de la categoría).
+== 61 muy alto ciclismo cardio
+ durante | BETA Fuel 40g Gel Orange (opcional) | 1 porción(es) en la sesión (≈39 g/h en promedio) | int=null | mode=single basis=operational_policy intakes=[30] strategies=[["minimum",1,["25@30"],0,false]] reminders=[]
+ despues | REGO Rapid Recovery (opcional) | 1 porción (20 g) | int=null | mode=after basis=operational_policy intakes=[] strategies=[] reminders=[]
+  omit antes: Había opciones con evidencia, pero no se recomiendan: P1: proteína no ofrecida en la fase "antes" para esta sesión.
+  omit diario: Ningún claim revisado justifica un uso diario para los productos candidatos (no se infiere de la categoría).
+== 75 alto ciclismo cardio
+ durante | BETA Fuel 40g Gel Orange (opcional) | 1 porción(es) en la sesión (≈32 g/h en promedio) | int=null | mode=single basis=operational_policy intakes=[40] strategies=[["minimum",1,["25@40"],0,false]] reminders=[]
+ despues | REGO Rapid Recovery (opcional) | 1 porción (20 g) | int=null | mode=after basis=operational_policy intakes=[] strategies=[] reminders=[]
+  omit antes: Había opciones con evidencia, pero no se recomiendan: P1: proteína no ofrecida en la fase "antes" para esta sesión.
+  omit diario: Ningún claim revisado justifica un uso diario para los productos candidatos (no se infiere de la categoría).
+== 76 alto ciclismo cardio
+ durante | BETA Fuel 40g Gel Orange | 1 porción(es) en la sesión (≈32 g/h en promedio) | int=null | mode=single basis=operational_policy intakes=[40] strategies=[["minimum",1,["25@40"],0,true]] reminders=["session_start+40"]
+ despues | REGO Rapid Recovery (opcional) | 1 porción (20 g) | int=null | mode=after basis=operational_policy intakes=[] strategies=[] reminders=[]
+  omit antes: Había opciones con evidencia, pero no se recomiendan: P1: proteína no ofrecida en la fase "antes" para esta sesión.
+  omit diario: Ningún claim revisado justifica un uso diario para los productos candidatos (no se infiere de la categoría).
+== 60 alto fuerza fuerza
+ despues | REGO Rapid Recovery (opcional) | 1 porción (20 g) | int=null | mode=after basis=operational_policy intakes=[] strategies=[] reminders=[]
+  omit antes: Había opciones con evidencia, pero no se recomiendan: P1: como máximo una toma proteica por sesión (se prefiere después del ejercicio).
+  omit durante: Sin evidencia aplicable: rol funcional no compatible.
+  omit diario: Ningún claim revisado justifica un uso diario para los productos candidatos (no se infiere de la categoría).
+== 120 bajo ciclismo cardio
+ durante | BETA Fuel 40g Gel Orange | 2–3 porción(es) en la sesión (≈40–60 g/h en promedio) | int=60 | mode=distributed basis=operational_policy intakes=[30,90] strategies=[["minimum",2,["25@30","25@90"],0,true],["maximum",3,["25@20","25@60","25@100"],0,false]] reminders=["session_start+30","session_start+90"]
+  omit antes: Había opciones con evidencia, pero no se recomiendan: P1: sesión corta (< 60 min) o ligera sin objetivo muscular: no se ofrece proteína.
+  omit despues: Había opciones con evidencia, pero no se recomiendan: P1: sesión corta (< 60 min) o ligera sin objetivo muscular: no se ofrece proteína.
+  omit diario: Ningún claim revisado justifica un uso diario para los productos candidatos (no se infiere de la categoría).

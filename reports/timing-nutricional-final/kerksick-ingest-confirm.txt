@@ -1,0 +1,5 @@
+✅ Gemini client initialized for embeddings
+🎯 Destino: DATABASE_URL → <BD principal, host y usuario redactados>
+✅ 04_kerksick_2017_timing.json → {"source_key":"kerksick-2017-issn-nutrient-timing","source":"unchanged","chunks":{"inserted":0,"updated":0,"unchanged":3,"deleted":0},"claims":{"inserted":0,"updated":1,"unchanged":2,"deleted":0},"claim_chunks":{"linked":0,"unlinked":0},"product_ingredients":{"inserted":0,"updated":0,"unchanged":0,"deleted":0},"relations":{"inserted":0,"updated":0,"unchanged":0,"deleted":0},"warnings":[]}
+
+Ingesta: 1 correctos, 0 con errores.

@@ -14,6 +14,7 @@ import {
   buildEvidenceContext, buildEvidencePrompt, validateExplanations, buildDeterministicResponse, serverInstructions, mandatoryNotes,
 } from './evidencePromptService.js';
 import { callLLMJson, isLLMAvailable } from './llmService.js';
+import { P6_OMITTED_REASON } from './recommendationPolicy.js';
 import { passesHardFilters } from './retrievalService.js';
 import Feedback from '../models/feedbackModel.js';
 
@@ -72,8 +73,10 @@ export function buildSessionQueryText(profile, session) {
   ].filter(Boolean).join('; ');
 }
 
-function summarizeOmittedPhases(finalPhases, eligible, rejected, decisions = []) {
+function summarizeOmittedPhases(finalPhases, eligible, rejected, decisions = [], p6Context = null) {
   return PHASE_ORDER.filter((p) => !finalPhases.has(p)).map((phase) => {
+    // P6: la orientación contextual AIS (pequeñas cantidades o enjuague) explica la ausencia de un producto "durante"
+    if (phase === 'durante' && p6Context) return { timing: phase, reason: `${P6_OMITTED_REASON}.`, policy: 'P6', claim_key: p6Context.claim_key };
     if (phase === 'diario') {
       return { timing: phase, reason: 'Ningún claim revisado justifica un uso diario para los productos candidatos (no se infiere de la categoría).' };
     }
@@ -172,11 +175,11 @@ export async function generateEvidenceRecommendations({ profile = {}, trainingDa
   const inputs = await loadEligibilityInputs(candidates.map((p) => p.product_id), { client });
   // Solo validación previa a una ingesta: aplica en memoria cambios de manifiesto aún no ingeridos (no escribe nada)
   if (typeof transformInputs === 'function') transformInputs(inputs);
-  let { eligible, rejected, caffeineBands } = computeEligibility(inputs, session, { positiveProductIds });
+  let { eligible, rejected, caffeineBands, p6Context } = computeEligibility(inputs, session, { positiveProductIds });
 
   if (!eligible.length) {
     return {
-      recommendations: [], omittedPhases: summarizeOmittedPhases(new Set(), eligible, rejected),
+      recommendations: [], omittedPhases: summarizeOmittedPhases(new Set(), eligible, rejected, [], p6Context),
       llmReasoning: 'No hay evidencia revisada suficiente para recomendar productos en esta sesión.',
       promptUsed: null, context: null, mode: 'none', discarded: [], candidateStats,
     };
@@ -200,7 +203,7 @@ export async function generateEvidenceRecommendations({ profile = {}, trainingDa
     const sims = (claim.chunk_ids || []).map((id) => chunkHits.get(id)?.similarity).filter((x) => x != null);
     if (sims.length) similarity.set(claim.claim_id, Math.max(...sims));
   }
-  ({ eligible, rejected, caffeineBands } = computeEligibility(inputs, session, { similarity, positiveProductIds }));
+  ({ eligible, rejected, caffeineBands, p6Context } = computeEligibility(inputs, session, { similarity, positiveProductIds }));
 
   // El servidor decide TODO el plan (principales, alternativas, cantidades, fases) antes del LLM.
   const slotResult = selectSlots(eligible, { session, caffeineBands });
@@ -208,7 +211,7 @@ export async function generateEvidenceRecommendations({ profile = {}, trainingDa
   const shortlist = selected;
   if (!selected.length) {
     return {
-      recommendations: [], omittedPhases: summarizeOmittedPhases(new Set(), eligible, rejected, slotResult.decisions),
+      recommendations: [], omittedPhases: summarizeOmittedPhases(new Set(), eligible, rejected, slotResult.decisions, p6Context),
       llmReasoning: 'Hay evidencia aplicable, pero las políticas del recomendador no justifican ningún producto en esta sesión.',
       promptUsed: null, context: null, mode: 'none', discarded: [], candidateStats, caffeine: null,
       slotDecisions: slotResult.decisions, policyVersion: slotResult.policy_version,
@@ -234,7 +237,7 @@ export async function generateEvidenceRecommendations({ profile = {}, trainingDa
     chunksByClaim.set(id, own.slice(0, 2));
   }
 
-  const omittedBefore = summarizeOmittedPhases(new Set(shortlist.map((p) => p.phase)), [], rejected, slotResult.decisions);
+  const omittedBefore = summarizeOmittedPhases(new Set(shortlist.map((p) => p.phase)), [], rejected, slotResult.decisions, p6Context);
   const { context, refs } = buildEvidenceContext({ profile, session, shortlist, chunksByClaim, omittedPhases: omittedBefore });
   const prompt = buildEvidencePrompt(context);
 
@@ -275,8 +278,9 @@ export async function generateEvidenceRecommendations({ profile = {}, trainingDa
     product_id: a.pair.product_id,
     product_name: a.pair.product_name,
     consumption_timing: a.pair.phase,
-    timing_minutes: null, // el servidor no fija un minuto que la evidencia o la ficha no estructuran
-    interval_minutes: a.pair.plan.type === 'rate' ? a.pair.plan.interval_minutes : null,
+    timing_minutes: null, // el servidor no fija un minuto que la evidencia o la ficha no estructuran (ver usage_plan.timing_plan)
+    // Intervalo de la estrategia por defecto, solo con 2 o más tomas y recordatorios (compatibilidad con clientes antiguos)
+    interval_minutes: a.pair.usage_plan?.timing_plan?.reminders?.length > 1 ? (a.pair.usage_plan.timing_plan.interval_minutes ?? null) : null,
     quantity: a.pair.plan.quantity,
     instructions: a.pair.instructions_text,
     reasoning: a.explanation,
@@ -294,7 +298,7 @@ export async function generateEvidenceRecommendations({ profile = {}, trainingDa
     evidence: buildEvidenceRows(a),
   }));
   const finalPhases = new Set(recommendations.map((r) => r.consumption_timing));
-  const omittedPhases = summarizeOmittedPhases(finalPhases, eligible, rejected, slotResult.decisions);
+  const omittedPhases = summarizeOmittedPhases(finalPhases, eligible, rejected, slotResult.decisions, p6Context);
 
   return {
     recommendations,

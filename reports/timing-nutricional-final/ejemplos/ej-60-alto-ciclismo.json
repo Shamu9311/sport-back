@@ -1,0 +1,43 @@
+[
+ {
+  "product": "REGO Rapid Recovery",
+  "phase": "despues",
+  "quantity": "1 porción (20 g)",
+  "interval_minutes": null,
+  "instructions": "1 porción (opcional); cuándo: después de terminar, dentro de ~30 min según la ficha oficial",
+  "optional": true,
+  "timing_plan": {
+   "version": 1,
+   "phase": "despues",
+   "session_minutes": 60,
+   "format": "discrete",
+   "optional": true,
+   "official_instruction": {
+    "text": "Inmediatamente después; otras páginas oficiales de SiS mencionan dentro de ~30 min.",
+    "claim_key": "current-rego-post",
+    "basis": "manufacturer"
+   },
+   "reference": "session_end",
+   "mode": "after",
+   "servings": 1,
+   "window": {
+    "from_minute": 0,
+    "to_minute": 30,
+    "basis": "manufacturer"
+   },
+   "basis": "manufacturer",
+   "policies": [
+    "P7"
+   ],
+   "basis_note": "Ventana de la ficha oficial del producto (hasta ~30 min después de terminar); no es una ventana anabólica obligatoria.",
+   "first_intake_minute": null,
+   "last_intake_minute": null,
+   "interval_minutes": null,
+   "intakes": [],
+   "strategies": [],
+   "default_strategy": null,
+   "reminders": [],
+   "reminder_note": "Apoyo opcional: no se programan recordatorios automáticos mientras no elijas esta opción."
+  }
+ }
+]
