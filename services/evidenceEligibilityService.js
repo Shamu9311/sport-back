@@ -17,11 +17,13 @@
 // at_least (solo mínimo), derived (dosis tomada de otro claim de la MISMA fuente que también aplica a la sesión).
 import pool from '../config/db.js';
 import { checkDiet, parseDietaryRestrictions } from './dietRules.js';
+import { ENGINE_VALUES, canonicalOrThrow, normalizeField, positiveNumber } from './inputNormalization.js';
 import {
   proteinPolicy, caffeineSlotPolicy, evaluateRequirement, LOW_TOLERANCE_CAFFEINE_MAX_MG,
   CAFFEINE_SAFETY_NOTE, OPTIONAL_SUPPORT_NOTE, PROTEIN_DIET_NOTE, POLICY_VERSION, P6_NOTE, P6_REJECT_REASON,
+  P8_NOTE, HYDRATION_NEEDS_NOTE, preparationNote, isContextualHydration,
 } from './recommendationPolicy.js';
-import { buildTimingPlan, minimumFeasible } from './timingPlanService.js';
+import { buildTimingPlan, drinkVolumeOf, minimumFeasible } from './timingPlanService.js';
 
 export const TIMING_TO_PHASE = { pre: 'antes', during: 'durante', post: 'despues', daily_chronic: 'diario' };
 export const PHASE_TO_TIMING = Object.fromEntries(Object.entries(TIMING_TO_PHASE).map(([k, v]) => [v, k]));
@@ -57,11 +59,7 @@ const floor1 = (x) => Math.floor(x * 10 + 1e-9) / 10;
 const EPS = 1e-9;
 
 // ------------------------------------------------------------------ Normalización de sesión y perfil
-const INTENSITY = { bajo: 'low', medio: 'moderate', alto: 'high', 'muy alto': 'very_high' };
-const WEATHER = { calido: 'heat', caliente: 'heat', humedo: 'humid', frio: 'cold', fresco: 'temperate', moderado: 'temperate' };
-const SWEAT = { bajo: 'low', medio: 'moderate', alto: 'high' };
-const TRAINING_TYPE = { fuerza: 'strength', hiit: 'intermittent', cardio: 'endurance', resistencia: 'endurance' };
-const SEX = { hombre: 'male', mujer: 'female' };
+// Las equivalencias (app → BD → motor) viven solo en inputNormalization.js.
 
 /** Familia deportiva a partir del deporte de la sesión (opciones del frontend) o del campo sport de un claim. */
 export function sportFamily(value) {
@@ -78,28 +76,34 @@ const FAMILY_TYPE = { cycling: 'endurance', running: 'endurance', triathlon: 'en
 const FAMILY_LABEL = { cycling: 'ciclismo', running: 'carrera a pie', triathlon: 'triatlón', swimming: 'natación', strength: 'entrenamiento de fuerza' };
 const TYPE_LABEL = { endurance: 'resistencia aeróbica', strength: 'fuerza', intermittent: 'intermitente/HIIT' };
 
+/**
+ * Contexto interno de la sesión. Acepta el vocabulario de la app o el de la BD (idempotente). Un valor desconocido de
+ * intensidad, clima o tipo lanza InvalidInputError; un dato no informado queda en null ("desconocido"), nunca "bajo".
+ */
 export function normalizeSession(trainingData = {}, profile = {}) {
-  const duration = Number(trainingData.durationMin ?? trainingData.duration_min ?? trainingData.duration);
-  const weight = Number(profile.weight);
-  const family = sportFamily(trainingData.sport_type);
-  const typeKey = String(trainingData.type || '').toLowerCase();
-  const activity = String(profile.activity_level || '').toLowerCase();
+  const engine = (field, value) => ENGINE_VALUES[field][canonicalOrThrow(field, value)] ?? null;
+  // El perfil ya está validado al guardarse: un valor no reconocido se trata como no informado
+  const profileValue = (field) => normalizeField(field, profile[field]).value;
+  const sport = normalizeField('sport_type', trainingData.sport_type).value ?? (trainingData.sport_type || null);
+  const family = sportFamily(sport);
+  const activity = profileValue('activity_level');
   return {
-    durationMin: Number.isFinite(duration) && duration > 0 ? duration : null,
-    intensity: INTENSITY[String(trainingData.intensity || '').toLowerCase()] || null,
-    environment: WEATHER[String(trainingData.weather || '').toLowerCase()] || null,
-    type: trainingData.type || null,
-    sport: trainingData.sport_type || null,
+    durationMin: positiveNumber(trainingData.durationMin ?? trainingData.duration_min ?? trainingData.duration),
+    intensity: engine('intensity', trainingData.intensity),
+    environment: engine('weather', trainingData.weather),
+    type: canonicalOrThrow('type', trainingData.type),
+    sport,
     sportFamily: family,
     // El tipo de sesión manda; si es genérico (mixto/otro), se deduce de la modalidad
-    exerciseType: TRAINING_TYPE[typeKey] || (family ? FAMILY_TYPE[family] : null),
-    weightKg: Number.isFinite(weight) && weight > 0 ? weight : null,
-    caffeineTolerance: profile.caffeine_tolerance ? String(profile.caffeine_tolerance).toLowerCase() : null,
+    exerciseType: engine('type', trainingData.type) || (family ? FAMILY_TYPE[family] : null),
+    weightKg: positiveNumber(profile.weight),
+    caffeineTolerance: profileValue('caffeine_tolerance'),
     // Pérdidas de sudor declaradas en el perfil (sweat_level). No existe un dato de "salty sweat" en el perfil.
-    sweatLoss: SWEAT[String(profile.sweat_level || '').toLowerCase()] || null,
-    goal: profile.primary_goal ? String(profile.primary_goal).toLowerCase() : null,
-    sex: SEX[String(profile.gender || '').toLowerCase()] || null,
-    trainingStatus: activity === 'sedentario' ? 'untrained' : (activity === 'muy activo' || profile.training_frequency === '5+') ? 'trained' : null,
+    sweatLoss: ENGINE_VALUES.sweat_level[profileValue('sweat_level')] ?? null,
+    goal: profileValue('primary_goal'),
+    sex: ENGINE_VALUES.gender[profileValue('gender')] ?? null,
+    trainingStatus: activity === 'sedentario' ? 'untrained'
+      : (activity === 'muy activo' || profileValue('training_frequency') === '5+') ? 'trained' : null,
     diet: parseDietaryRestrictions(profile.dietary_restrictions),
   };
 }
@@ -901,7 +905,14 @@ export function usagePlanOf(pair, session, caffeine) {
       : null,
     applicability: pair.applicability || null,
     text: p.quantity,
+    policy_version: POLICY_VERSION,
   };
+}
+
+/** Hidratación: volumen de PREPARACIÓN de la porción, separado de las necesidades totales de hidratación (P8). */
+function preparationOf(fn, pair) {
+  const ml = fn === 'hydration' ? drinkVolumeOf(pair.amount?.serving) : null;
+  return ml ? { preparation: { volume_ml: ml, note: preparationNote(ml), needs_note: HYDRATION_NEEDS_NOTE, basis: 'operational_policy' } } : {};
 }
 
 // Orden de desempate del principal de un hueco (de más a menos importante). La similitud vectorial solo entra al
@@ -1002,6 +1013,47 @@ function discreteQuantity(d) {
   const n = d.servings_min === d.servings_max ? `${d.servings_min}` : `${d.servings_min}–${d.servings_max}`;
   const g = d.avg_g_per_hour_min === d.avg_g_per_hour_max ? `${d.avg_g_per_hour_max}` : `${d.avg_g_per_hour_min}–${d.avg_g_per_hour_max}`;
   return `${n} porción(es) en la sesión (≈${g} g/h en promedio)`;
+}
+
+/**
+ * Guarda en el plan de uso la cantidad discreta y, si hay productos opcionales, la estrategia sin ellos (que es la que
+ * se muestra por defecto). Lo usan igual el principal y las alternativas, tengan rango o solo un máximo orientativo.
+ */
+function applyDiscrete(pair, up, comps, session) {
+  const d = fuelingDiscrete(pair, comps, session);
+  if (!d.viable || d.servings_max == null) return false;
+  up.discrete = d;
+  const optional = comps.filter((c) => c.optional);
+  const d0 = optional.length ? fuelingDiscrete(pair, comps.filter((c) => !c.optional), session) : null;
+  if (d0?.viable) up.discrete_without_optional = { ...d0, without: optional.map((c) => c.product_name) };
+  syncQuantity(up);
+  return true;
+}
+
+/** Cantidad visible (texto, porciones/h e intervalo) = plan por defecto, SIN productos opcionales. */
+function syncQuantity(up) {
+  const shown = up.discrete_without_optional || up.discrete;
+  up.servings_per_hour_min = shown.servings_per_hour_min;
+  up.servings_per_hour_max = shown.servings_per_hour_max;
+  up.interval_minutes_min = shown.interval_minutes_min;
+  up.interval_minutes_max = shown.interval_minutes_max;
+  up.text = discreteQuantity(shown);
+}
+
+/** La cantidad no puede anunciar más porciones de las que tienen una distribución temporal viable (P5). */
+function capToFeasible(pair, up, session) {
+  const strategies = (up.timing_plan?.strategies || []).filter((s) => s.servings != null);
+  const h = session.durationMin / 60;
+  for (const [key, withOptional] of [['discrete', !!up.discrete_without_optional], ['discrete_without_optional', false]]) {
+    const d = up[key];
+    const feasible = strategies.filter((s) => !!s.includes_optional === withOptional).map((s) => s.servings);
+    if (!d || d.servings_min == null || !feasible.length || Math.max(...feasible) >= d.servings_max) continue;
+    const n = Math.max(...feasible);
+    const total = d.total_g_max - (d.servings_max - n) * pair.plan.amount_g;
+    up[key] = { ...d, servings_max: n, total_g_max: round(total, 0), avg_g_per_hour_max: round(total / h, 0),
+      servings_per_hour_max: round(n / h, 2), interval_minutes_min: n < 2 ? null : Math.round((60 * h) / n) };
+  }
+  if (up.discrete) syncQuantity(up);
 }
 
 /**
@@ -1189,9 +1241,11 @@ export function selectSlots(eligible, { session = {}, caffeineBands = [], max = 
         alsoPairs.push({ fn, pair: other });
       }
       const policyNotes = [...(pair.policy_notes || [])];
-      const optional = slot.fn === 'protein_support' || slot.fn === 'caffeine' || !!pair.p6;
+      const contextualHydration = isContextualHydration(slot.fn, pair);
+      const optional = slot.fn === 'protein_support' || slot.fn === 'caffeine' || !!pair.p6 || contextualHydration;
       if (slot.fn === 'protein_support') policyNotes.push('P1: una sola toma proteica por sesión, preferentemente después del ejercicio.', PROTEIN_DIET_NOTE);
-      if (optional && !pair.p6) policyNotes.push(OPTIONAL_SUPPORT_NOTE);
+      if (contextualHydration) policyNotes.push(P8_NOTE);
+      else if (optional && !pair.p6) policyNotes.push(OPTIONAL_SUPPORT_NOTE);
       const rec = {
         ...pair,
         role: slot.fn,
@@ -1204,6 +1258,7 @@ export function selectSlots(eligible, { session = {}, caffeineBands = [], max = 
         warnings: [...(pair.warnings || []), ...fit.warnings],
         policy_notes: [...new Set(policyNotes)],
         optional,
+        contextual_hydration: contextualHydration,
         caffeine: fit.caffeine,
         slotCandidate: cand,
         target: targetOf(pair),
@@ -1224,36 +1279,13 @@ export function selectSlots(eligible, { session = {}, caffeineBands = [], max = 
 
   // Plan de uso final: tasas, plan discreto con sustituciones reales y notas obligatorias
   for (const rec of chosen) {
-    rec.usage_plan = usagePlanOf(rec, session, rec.caffeine);
+    rec.usage_plan = { ...usagePlanOf(rec, session, rec.caffeine), ...preparationOf(rec.role, rec) };
     rec.usage_plan.policy_notes = rec.policy_notes;
     rec.usage_plan.optional = rec.optional;
     if (rec.caffeine?.max > 0) rec.usage_plan.policy_notes = [...rec.usage_plan.policy_notes, CAFFEINE_SAFETY_NOTE];
   }
   for (const rec of chosen.filter((r) => r.plan.type === 'rate' && (r.role === 'fueling' || r.also_covers.includes('fueling')))) {
-    const comps = complementsOf(rec.phase, null, rec);
-    const d = fuelingDiscrete(rec, comps, session);
-    if (!d.viable || d.servings_max == null) continue;
-    const up = rec.usage_plan;
-    up.discrete = d;
-    // Lo que se muestra (porciones/h, intervalo, cantidad) sale del consumo real de la sesión, no solo del objetivo
-    up.servings_per_hour_min = d.servings_per_hour_min;
-    up.servings_per_hour_max = d.servings_per_hour_max;
-    up.interval_minutes_min = d.interval_minutes_min;
-    up.interval_minutes_max = d.interval_minutes_max;
-    up.text = discreteQuantity(d);
-    rec.plan = { ...rec.plan, quantity: up.text, interval_minutes: d.interval_minutes_max };
-    const optional = comps.filter((c) => c.optional);
-    if (optional.length) {
-      // Si el usuario no elige el producto opcional, el objetivo se alcanza solo con el combustible principal
-      const d0 = fuelingDiscrete(rec, comps.filter((c) => !c.optional), session);
-      if (d0.viable) {
-        up.discrete_without_optional = { ...d0, without: optional.map((c) => c.product_name) };
-        // La cantidad principal es la del plan SIN el opcional (el que se sigue por defecto): las estrategias con el
-        // opcional se describen aparte y nunca se mezclan con esta cantidad.
-        up.text = discreteQuantity(d0);
-        rec.plan = { ...rec.plan, quantity: up.text };
-      }
-    }
+    applyDiscrete(rec, rec.usage_plan, complementsOf(rec.phase, null, rec), session);
   }
   for (const rec of chosen) {
     if (rec.final_window_minutes && session.durationMin) {
@@ -1277,7 +1309,8 @@ export function selectSlots(eligible, { session = {}, caffeineBands = [], max = 
   for (const rec of [...chosen.filter(isFuel), ...chosen.filter((r) => !isFuel(r))]) {
     rec.usage_plan.timing_plan = buildTimingPlan(rec, session, { chosen });
     const tp = rec.usage_plan.timing_plan;
-    rec.plan = { ...rec.plan, interval_minutes: tp.interval_minutes ?? null };
+    if (isFuel(rec)) capToFeasible(rec, rec.usage_plan, session);
+    rec.plan = { ...rec.plan, quantity: rec.usage_plan.text, interval_minutes: tp.interval_minutes ?? null };
   }
 
   // Alternativas: mismo hueco, en lugar de (no además), reevaluadas dentro del plan completo
@@ -1295,23 +1328,16 @@ export function selectSlots(eligible, { session = {}, caffeineBands = [], max = 
         product_id: cand.pair.product_id,
         product_name: cand.pair.product_name,
         cadence_status: cand.pair.status,
-        usage_plan: usagePlanOf(fit.pair, session, fit.caffeine),
+        usage_plan: { ...usagePlanOf(fit.pair, session, fit.caffeine), ...preparationOf(rec.role, fit.pair) },
         reason: lossReason(rec.slotCandidate, cand),
         ...(lost.length ? { coverage_loss: lost } : {}),
       };
       if (fit.pair.plan.type === 'rate' && rec.role === 'fueling') {
-        const comps = complementsOf(rec.phase, null, rec);
-        const d = fuelingDiscrete(fit.pair, comps, session);
-        if (d.viable && d.servings_min != null) {
-          alt.usage_plan.discrete = d;
-          // Igual que el principal: plan sin el producto opcional, como estrategia separada (no se suman)
-          if (comps.some((c) => c.optional)) {
-            const d0 = fuelingDiscrete(fit.pair, comps.filter((c) => !c.optional), session);
-            if (d0.viable) alt.usage_plan.discrete_without_optional = { ...d0, without: comps.filter((c) => c.optional).map((c) => c.product_name) };
-          }
-        }
+        applyDiscrete(fit.pair, alt.usage_plan, complementsOf(rec.phase, null, rec), session);
       }
-      alt.usage_plan.timing_plan = buildTimingPlan({ ...fit.pair, optional: rec.optional, usage_plan: alt.usage_plan }, session, { chosen, alternative: true });
+      alt.usage_plan.timing_plan = buildTimingPlan({ ...fit.pair, optional: rec.optional, contextual_hydration: isContextualHydration(rec.role, fit.pair),
+        usage_plan: alt.usage_plan }, session, { chosen, alternative: true });
+      if (alt.usage_plan.discrete) capToFeasible(fit.pair, alt.usage_plan, session);
       rec.alternatives.push(alt);
     }
   }

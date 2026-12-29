@@ -169,7 +169,7 @@ export default class TrainingRecommendationService {
     const inputs = result.recommendations.map((rec) => toRecommendationInput(rec, { userId, sessionId }));
     const saved = await Recommendation.createRecommendationsBatch(inputs);
     const note = saved.length
-      ? null
+      ? (result.sessionNotes || []).map((n) => n.text).join(' ') || null
       : result.omittedPhases.map((o) => `${o.timing}: ${o.reason}`).join(' | ') || result.llmReasoning;
     await setSessionStatus(sessionId, saved.length ? 'ready' : 'none', note);
     console.log(`Evidence RAG (${result.mode}): ${saved.length} recomendación(es) para la sesión ${sessionId}`);

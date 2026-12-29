@@ -1,42 +1,10 @@
 import { BaseModel } from './BaseModel.js';
 import { withTransaction } from '../config/db.js';
+import { canonicalOrThrow } from '../services/inputNormalization.js';
 
 class TrainingSession extends BaseModel {
   static tableName = 'training_sessions';
   static primaryKey = 'session_id';
-
-  // Mapeo de valores de intensidad
-  static intensityMap = {
-    'baja': 'bajo',
-    'media': 'medio',
-    'alta': 'alto',
-    'muy alta': 'muy alto'
-  };
-
-  // Mapeo de valores de clima
-  static weatherMap = {
-    'soleado': 'calido',
-    'nublado': 'moderado',
-    'lluvia': 'humedo',
-    'fresco': 'fresco',
-    'caluroso': 'caliente',
-    'húmedo': 'humedo'
-  };
-  // Tipos de entrenamiento válidos (CHECK en PostgreSQL). MariaDB en modo no estricto
-  // guardaba '' ante un valor desconocido; PostgreSQL lo rechaza, así que se mapea a 'otro'.
-  static validTypes = ['cardio', 'fuerza', 'hiit', 'resistencia', 'mixed', 'otro'];
-
-  static sportTypeMap = {
-    '10k': '10K',
-    '15k': '15K',
-    'media marathon': 'media marathon',
-    'marathon': 'marathon',
-    'trail': 'trail',
-    'triathlon': 'Triathlon',
-    'ciclismo de ruta': 'ciclismo de ruta',
-    'ciclismo de montaña': 'ciclismo de montaña',
-    'natacion': 'natacion',
-  };
 
   // Función auxiliar para formatear la fecha al formato YYYY-MM-DD
   static formatDate(dateString) {
@@ -50,35 +18,22 @@ class TrainingSession extends BaseModel {
     return date.toISOString().split('T')[0];
   }
 
-  // Valores tal como se guardan en la BD (CHECK). Al editar, la app puede reenviar estos valores ya
-  // normalizados (p. ej. 'calido'); antes no estaban en el mapa y se convertían en el valor por defecto.
-  static dbIntensities = ['bajo', 'medio', 'alto', 'muy alto'];
-  static dbWeathers = ['frio', 'fresco', 'moderado', 'calido', 'caliente', 'humedo'];
-
-  // Función para validar y mapear los valores de intensidad
+  // Valores canónicos (los que guarda la BD). Las equivalencias viven solo en services/inputNormalization.js.
+  // Un valor desconocido lanza InvalidInputError (400): antes se guardaba en silencio como 'medio', 'otro' o '10K'.
   static mapIntensity(intensity) {
-    if (!intensity) return 'medio';
-    const value = String(intensity).toLowerCase().trim();
-    if (this.dbIntensities.includes(value)) return value;
-    return this.intensityMap[value] || 'medio';
+    return canonicalOrThrow('intensity', intensity, 'medio');
   }
 
-  // Función para validar y mapear los valores de clima
   static mapWeather(weather) {
-    if (!weather) return 'moderado';
-    const value = String(weather).toLowerCase().trim();
-    if (this.dbWeathers.includes(value)) return value;
-    return this.weatherMap[value] || 'moderado';
+    return canonicalOrThrow('weather', weather, 'moderado');
   }
+
   static mapType(type) {
-    if (type === undefined || type === null || type === '') return null;
-    const normalized = String(type).toLowerCase().trim();
-    return this.validTypes.includes(normalized) ? normalized : 'otro';
+    return canonicalOrThrow('type', type);
   }
 
   static mapSportType(sport_type) {
-    if (!sport_type) return '10K';
-    return this.sportTypeMap[sport_type.toLowerCase()] || '10K';
+    return canonicalOrThrow('sport_type', sport_type, '10K');
   }
 
   /**

@@ -229,7 +229,7 @@ Contrato v1.3: `comparator` (`placebo_or_none`, `other_form`, `other_dose`, `oth
 
 Huecos = fase + función neutra (`fueling`, `protein_support`, `hydration`, `caffeine`, `supplementation`): 1 principal por hueco, hasta 2 alternativas (no cuentan), máximo 5 principales; un producto que cubre varias funciones con el **mismo plan** ocupa todos esos huecos como una recomendación (`also_covers`). Un producto no aparece dos veces en la misma fase.
 
-**Políticas operativas** (`services/recommendationPolicy.js`, versión `p-2026-11-24`). Son decisiones del sistema, no conclusiones de las fuentes; se guardan en `usage_plan.policy_notes` y la UI las muestra aparte ("Criterios del sistema"):
+**Políticas operativas** (`services/recommendationPolicy.js`, versión `p-2026-12-29`, guardada en `usage_plan.policy_version`; las recomendaciones sin ese campo son anteriores). Son decisiones del sistema, no conclusiones de las fuentes; se guardan en `usage_plan.policy_notes` y la UI las muestra aparte ("Criterios del sistema"):
 
 | Política | Regla | Justificación del umbral |
 |---|---|---|
@@ -237,6 +237,11 @@ Huecos = fase + función neutra (`fueling`, `protein_support`, `hydration`, `caf
 | **P2 tolerancia baja a cafeína** | Máx. 50 mg por porción **y** por sesión; nunca se recomienda un producto por su cafeína | Política conservadora del sistema, no umbral científico |
 | **P3 hueco de cafeína** | Solo con objetivo de rendimiento/resistencia, intensidad media o alta y evidencia aplicable; es opcional y nunca se llena solo porque haya un producto elegible | El claim IOC de dosis bajas antes/durante conserva su contexto (resistencia, junto con carbohidrato: `co_ingestion`) |
 | **P4 "fases finales de ejercicio prolongado"** | Las fichas que lo exigen (`requires: late_phase_prolonged`) solo se habilitan con > 150 min | El fabricante no fija una duración; se adopta el límite del corpus para ejercicio prolongado (AIS "> 2.5 h") |
+| **P8 hidratación contextual** | Un producto de hidratación con respaldo contextual y cadencia no verificada es **opcional**: máx. 1 porción, consumo flexible durante el ejercicio (P5 no lo reparte), sin plazo ni recordatorios | Decisión operativa conservadora, no un claim. No cambia elegibilidad, sodio ni concentración. `usage_plan.preparation` separa el volumen de preparación de las necesidades totales. No se aplica a bebidas de carbohidrato con cadencia verificada |
+
+P5–P7 (tiempos) están documentadas en el propio archivo de políticas.
+
+**Normalización de entradas** (`services/inputNormalization.js`): única fuente de equivalencias app → BD → motor para la sesión y el perfil. Un valor desconocido devuelve 400; un dato no informado queda como desconocido en el motor, nunca como "bajo".
 
 **Cafeína acumulada**: porciones enteras de todos los principales y fases, frente al máximo de los claims aplicables a esos momentos (sin frontera fija). Si las porciones necesarias para el objetivo la superan, el producto se descarta (y no se ofrece como alternativa); si solo la supera el extremo alto, se limita el número de porciones. Nota obligatoria: las dosis ergogénicas no son límites universales de seguridad.
 

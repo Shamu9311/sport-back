@@ -41,9 +41,9 @@ export function validTrainingPayload(userId, overrides = {}) {
     start_time: '08:00:00',
     duration_min: 60,
     intensity: 'media',
-    type: 'entrenamiento',
-    sport_type: 'running',
-    weather: 'templado',
+    type: 'cardio',
+    sport_type: '10K',
+    weather: 'nublado',
     notes: 'Sesión de prueba automatizada',
     ...overrides,
   };

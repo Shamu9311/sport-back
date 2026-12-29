@@ -132,7 +132,7 @@ function scenarioMarkdown(res) {
     lines.push(`  - Avisos: ${x.evidence_note || '—'}`);
     lines.push(`  - Explicación (${x.explanation_source}): ${x.reasoning}`);
   }
-  if (r.caffeine) lines.push('', `Cafeína total de la sesión: ${r.caffeine.mg_min}–${r.caffeine.mg_max} mg (${r.caffeine.mg_per_kg_min}–${r.caffeine.mg_per_kg_max} mg/kg).`);
+  if (r.caffeine) lines.push('', `Cafeína total de la sesión: ${r.caffeine.base.mg_min}–${r.caffeine.base.mg_max} mg en el plan principal${r.caffeine.with_optional ? `; ${r.caffeine.with_optional.mg_min}–${r.caffeine.with_optional.mg_max} mg con el producto opcional` : ""}.`);
   if (r.slotDecisions?.length) lines.push('', `Decisiones de huecos: ${r.slotDecisions.map((d) => `${d.slot}${d.product_id ? ` #${d.product_id}` : ''}: ${d.reason}`).join(' | ')}`);
   lines.push('', `Fases sin recomendación: ${r.omittedPhases.map((o) => `${o.timing}: ${o.reason}`).join(' | ') || '—'}`);
   if (res.llm?.discarded?.length) lines.push('', `Explicaciones de Gemini rechazadas: ${res.llm.discarded.map((d) => d.reason).join(' | ')}`);

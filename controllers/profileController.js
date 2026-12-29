@@ -1,5 +1,6 @@
 import User from '../models/userModel.js';
 import { sendError } from '../utils/apiResponse.js';
+import { normalizeProfileInput } from '../services/inputNormalization.js';
 
 export const saveProfile = async (req, res) => {
     try {
@@ -23,6 +24,9 @@ export const saveProfile = async (req, res) => {
             return sendError(res, 400, 'La edad debe estar entre 12 y 120 años');
         }
 
+        // Valores categóricos: uno desconocido se rechaza (400) en lugar de guardarse como NULL, 'otro' o 'no'
+        normalizeProfileInput(profileData);
+
         // Guardar el perfil
         await User.createUserProfile(userId, profileData);
 
@@ -36,6 +40,7 @@ export const saveProfile = async (req, res) => {
         });
 
     } catch (error) {
+        if (error.statusCode === 400) return sendError(res, 400, error.message);
         console.error('[ProfileController] Error al guardar perfil:', error);
         
         // 23503 = foreign_key_violation (PostgreSQL); antes ER_NO_REFERENCED_ROW_2 en MariaDB

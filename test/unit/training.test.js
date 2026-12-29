@@ -49,9 +49,9 @@ describe('Sesiones de entrenamiento - unitarias', () => {
         start_time: '08:00:00',
         duration_min: 45,
         intensity: 'media',
-        type: 'entrenamiento',
-        weather: 'templado',
-        sport_type: 'running',
+        type: 'cardio',
+        weather: 'nublado',
+        sport_type: '10K',
       },
     };
     const res = mockRes();
@@ -67,9 +67,9 @@ describe('Sesiones de entrenamiento - unitarias', () => {
       startTime: '08:00:00',
       durationMin: 0,
       intensity: 'media',
-      type: 'entrenamiento',
-      weather: 'templado',
-      sport_type: 'running',
+      type: 'cardio',
+      weather: 'nublado',
+      sport_type: '10K',
     });
     expect(TrainingSession.createSession).toHaveBeenCalled();
   });

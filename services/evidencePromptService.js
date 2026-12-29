@@ -62,6 +62,7 @@ export function serverInstructions(pair) {
     parts.push(`${p.servings} porción${p.servings > 1 ? 'es' : ''}${p.optional ? ' (opcional)' : ''}`);
   }
   if (p.replaces) parts.push(`si lo tomas, sustituye ${fmt(p.replaces.servings)} porción(es) de ${p.replaces.product_name} (sus ${p.replaces.carbohydrate_g} g de carbohidrato cuentan en ese objetivo)`);
+  if (p.preparation) parts.push(`se prepara en ${p.preparation.volume_ml} ml (volumen de preparación de una porción, no tus necesidades totales de hidratación)`);
   const when = timingPlanText(p.timing_plan);
   if (when) parts.push(`cuándo: ${when}`);
   else if (p.window) parts.push(`ventana orientativa: la última ${p.window.minutes === 60 ? 'hora' : `parte (${p.window.minutes} min)`} de la sesión, aprox. min ${p.window.from_minute}–${p.window.to_minute} (ficha oficial)`);
@@ -134,6 +135,7 @@ export function buildEvidenceContext({ profile, session, shortlist, chunksByClai
       funcion: pair.role ? FUNCTION_TEXT[pair.role] : undefined,
       tambien_cubre: pair.also_covers?.length ? pair.also_covers.map((fn) => FUNCTION_TEXT[fn]) : undefined,
       opcional: pair.optional || undefined,
+      clasificacion: pair.optional ? 'complemento opcional' : 'estrategia principal del recomendador (no demuestra una necesidad nutricional individual)',
       objetivo: targetText(pair.target) || undefined,
       plan_fijado_por_el_servidor: serverInstructions(pair),
       plan_temporal: planTemporal(pair.usage_plan?.timing_plan),
@@ -216,6 +218,11 @@ REGLAS DE TIEMPO (el servidor fija el momento de consumo en "plan_temporal"; tú
 15. No repitas cantidades ni tiempos: el usuario ya los ve en la tarjeta.
 16. No afirmes que existe una ventana obligatoria de recuperación (p. ej. "ventana anabólica de 30 min").
 
+REGLAS DE COHERENCIA CON EL SERVIDOR:
+17. Respeta la "clasificacion" y el campo "opcional": no presentes como opcional una estrategia principal ni como principal un complemento opcional. Que un producto forme parte de la estrategia principal no significa que sea obligatorio o imprescindible para el usuario.
+18. El volumen de preparación de una bebida no es la necesidad total de hidratación. No afirmes que una porción de electrolitos cubre la hidratación de toda la sesión.
+19. No generes instrucciones de consumo nuevas.
+
 Devuelve SOLO JSON con esta forma:
 {
   "explanations": [
@@ -277,6 +284,9 @@ export function temporalViolation(explanation, pair, citedClaims = [], session =
   return null;
 }
 
+// Obligación negada ("no es obligatorio", "sin constituir una necesidad ni una pauta obligatoria"): es un matiz correcto
+const NEGATED_RE = /\b(no|sin|ni|tampoco)\b(?:(?!\b(?:pero|sino)\b)[^.;:,]){0,40}?\b(debes|necesitas|tienes que|hay que|necesari[oa]|obligatori[oa]s?|imprescindibles?|indispensables?)(?![\p{L}])/giu;
+
 // 2) Cantidades nutricionales: por UNIDAD, y las de los estudios nunca como instrucción para el producto
 const QUANTITY_RE = /(\d+(?:[.,]\d+)?)\s*(?:(?:–|-|a)\s*(\d+(?:[.,]\d+)?)\s*)?(g\/h|g\/kg|mg\/kg|mg\/l|mg|g|porci[oó]n(?:es)?|geles?|gel|tabletas?)(?=[\s.,;:)]|$)/gi;
 const unitKey = (u) => {
@@ -305,7 +315,7 @@ export function unsupportedQuantity(explanation, pair, citedClaims = []) {
   const upTo = pair.target?.type === 'up_to' || pair.usage_plan?.discrete?.servings_min === null || pair.usage_plan?.timing_plan?.mode === 'max_only';
   for (const sentence of sentencesOf(explanation)) {
     const imperative = IMPERATIVE_RE.test(sentence);
-    if ((upTo || pair.optional) && imperative && /\b(debes|necesitas|tienes que|hay que|es necesario|obligatori)/i.test(sentence)) {
+    if ((upTo || pair.optional) && imperative && /\b(debes|necesitas|tienes que|hay que|es necesario|obligatori)/i.test(sentence.replace(NEGATED_RE, ' '))) {
       return pair.optional ? 'presenta un apoyo opcional como obligatorio' : 'convierte un máximo orientativo en una obligación';
     }
     for (const m of sentence.matchAll(QUANTITY_RE)) {
@@ -322,6 +332,38 @@ export function unsupportedQuantity(explanation, pair, citedClaims = []) {
   return null;
 }
 
+// 3) Coherencia con la clasificación del servidor (opcional / estrategia principal) y con el volumen de preparación
+const OBLIGATION_RE = /\b(debes|necesitas|tienes que|hay que|es necesari[oa]|obligatori[oa]s?|imprescindibles?|indispensables?)(?![\p{L}])/iu;
+const FULL_HYDRATION_RE = /\b(cubr|satisfac|garanti[zc]|asegur|complet)\p{L}*[^.;]{0,60}\b(hidrataci[oó]n|l[ií]quidos?|h[ií]drica?s?)|\bhidrataci[oó]n\s+(completa|total|suficiente)/iu;
+const FULL_HYDRATION_NEGATED_RE = /\b(no|sin|ni|tampoco)\b[^.;]{0,50}\b(cubr|satisfac|garanti[zc]|asegur|complet|hidrataci[oó]n|representa|equivale)/iu;
+const VOLUME_RE = /(\d+(?:[.,]\d+)?)\s*(ml|mililitros|l|litros?)(\s*\/\s*h|\s+por\s+hora)?(?![\p{L}/])/giu;
+
+/** ¿La explicación contradice la opcionalidad del servidor, crea una obligación o confunde preparación e hidratación? */
+export function coherenceViolation(explanation, pair, citedClaims = []) {
+  const optionalNames = (pair.usage_plan?.discrete?.complements || []).filter((c) => c.optional).map((c) => c.product_name.toLowerCase());
+  const volume = pair.usage_plan?.preparation?.volume_ml;
+  const evidence = citedClaims.map(evidenceText).join(' ');
+  for (const sentence of sentencesOf(explanation)) {
+    if (OBLIGATION_RE.test(sentence.replace(NEGATED_RE, ' '))) {
+      return pair.optional ? 'presenta un apoyo opcional como obligatorio' : 'convierte la estrategia principal en una obligación nutricional';
+    }
+    if (pair.optional) {
+      if (/\b(estrategia|recomendaci[oó]n|producto)\s+principal\b/i.test(sentence) && !/\bno\b/i.test(sentence)) return 'presenta un complemento opcional como estrategia principal';
+    } else if (/\bopcional(es|mente)?\b/i.test(sentence) && !/\bno\s+(es|son)\s+opcional/i.test(sentence)
+        && !optionalNames.some((n) => sentence.toLowerCase().includes(n))) {
+      return 'presenta la estrategia principal como opcional';
+    }
+    if (pair.role === 'hydration') {
+      if (FULL_HYDRATION_RE.test(sentence) && !FULL_HYDRATION_NEGATED_RE.test(sentence)) return 'presenta una porción como hidratación completa';
+      for (const m of sentence.matchAll(VOLUME_RE)) {
+        const isPreparation = !m[3] && /^m/i.test(m[2]) && Number(m[1].replace(',', '.')) === volume;
+        if (!isPreparation && !evidence.includes(m[0].trim())) return `volumen de líquido ajeno al plan ("${m[0].trim()}")`;
+      }
+    }
+  }
+  return null;
+}
+
 /** Explicación determinista (respaldo por recomendación): resume el claim de apoyo principal. */
 /** Claim de apoyo que mejor explica el plan: el que fija la dosis (misma unidad) antes que uno de formulación. */
 function explainingSupport(pair) {
@@ -333,9 +375,10 @@ export function deterministicExplanation(pair) {
   const top = explainingSupport(pair).claim;
   // El respaldo tampoco puede reproducir instrucciones de un claim fuera de contexto: se omiten las frases con
   // instrucciones temporales o cantidades que no correspondan al plan de esta recomendación.
-  const safe = sentencesOf(top.result_summary).filter((x) => !temporalViolation(x, pair, [top]) && !unsupportedQuantity(x, pair, [top]));
+  const safe = sentencesOf(top.result_summary).filter((x) => !temporalViolation(x, pair, [top]) && !unsupportedQuantity(x, pair, [top])
+    && !coherenceViolation(x, pair, [top]));
   const body = safe.length ? safe.join(' ') : `evidencia revisada de apoyo para ${FUNCTION_TEXT[pair.role] || 'este uso'}.`;
-  return `${top.source_title} (${top.source_year ?? 's. f.'}): ${truncate(body, 300)}`;
+  return `${top.source_title} (${top.source_year ?? 's. f.'}): ${truncate(body, 300)}${pair.optional ? ' Es un apoyo opcional.' : ''}`;
 }
 
 function deterministicCitations(pair) {
@@ -404,6 +447,8 @@ export function validateExplanations(response, { refs, shortlist, session = {} }
     if (timing) { fallback(`timing: ${timing}`); continue; }
     const bad = unsupportedQuantity(text, pair, citedClaims);
     if (bad) { fallback(`cantidad no respaldada por el plan del servidor ("${bad}")`); continue; }
+    const incoherent = coherenceViolation(text, pair, citedClaims);
+    if (incoherent) { fallback(`coherencia: ${incoherent}`); continue; }
     accepted.push({ pair, cited, explanation: truncate(text, 600), source: 'llm' });
   }
   accepted.sort((a, b) => PHASE_ORDER.indexOf(a.pair.phase) - PHASE_ORDER.indexOf(b.pair.phase));

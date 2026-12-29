@@ -66,7 +66,7 @@ export const jagerServing = withIngredient('protein', { source_id: 30, claim_key
 export const naContext = withIngredient('sodium', { source_id: 40, claim_key: 'ais-sodium-contextual-timing', claim_type: 'timing_guideline',
   timing_context: ['pre', 'during', 'post'], justified_timings: ['pre', 'during', 'post'], outcome_domain: 'hydration',
   conditions: { any_of: [{ environment: ['heat'] }, { sweat_loss: ['high'] }] } });
-export const naDose = withIngredient('sodium', { source_id: 40, claim_key: 'ais-sodium-500-700mgl', timing_context: ['during'], timing_evidence_strength: 'limited',
+export const naDose = withIngredient('sodium', { source_id: 40, claim_key: 'ais-sodium-500-700mgl', timing_context: ['during'], timing_evidence_strength: 'limited', evidence_strength: 'C',
   effect_direction: 'mixed', dose_value: 500, dose_value_max: 700, dose_unit: 'mg/L', outcome_domain: 'hydration' });
 
 export const CORPUS = [aisCho, aisUltra, aisSmall, kerksickCho, kerksickRapid, obrien, hearrisPerf, iocPre, iocLow, guestMin, jagerTiming, jagerServing, naContext, naDose];

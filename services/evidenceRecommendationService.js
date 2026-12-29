@@ -14,7 +14,8 @@ import {
   buildEvidenceContext, buildEvidencePrompt, validateExplanations, buildDeterministicResponse, serverInstructions, mandatoryNotes,
 } from './evidencePromptService.js';
 import { callLLMJson, isLLMAvailable } from './llmService.js';
-import { P6_OMITTED_REASON } from './recommendationPolicy.js';
+import { caffeineTotal } from './caffeineSummary.js';
+import { P6_OMITTED_REASON, P6_SESSION_NOTE } from './recommendationPolicy.js';
 import { passesHardFilters } from './retrievalService.js';
 import Feedback from '../models/feedbackModel.js';
 
@@ -92,16 +93,10 @@ function summarizeOmittedPhases(finalPhases, eligible, rejected, decisions = [],
   });
 }
 
-/** Filas de recommendation_evidence para una recomendación aceptada. */
-/** Cafeína total de la sesión: suma de todas las porciones de todas las recomendaciones finales. */
-export function sessionCaffeine(recommendations, session, band = null) {
-  const parts = recommendations.map((r) => r.usage_plan?.caffeine).filter(Boolean);
-  if (!parts.length) return null;
-  const sum = (k) => parts.reduce((t, p) => t + (p[k] || 0), 0);
-  const w = session?.weightKg;
-  return { mg_min: sum('mg_min'), mg_max: sum('mg_max'),
-    mg_per_kg_min: w ? Math.round((sum('mg_min') / w) * 100) / 100 : null,
-    mg_per_kg_max: w ? Math.round((sum('mg_max') / w) * 100) / 100 : null, band };
+/** Notas para el usuario sobre funciones ausentes aunque haya otras recomendaciones (hoy: P6 sin combustible). */
+function sessionNotes(recommendations, p6Context) {
+  const hasFuel = recommendations.some((r) => r.consumption_timing === 'durante' && (r.role === 'fueling' || r.also_covers?.includes('fueling')));
+  return p6Context && !hasFuel ? [{ policy: 'P6', function: 'fueling', timing: 'durante', text: P6_SESSION_NOTE }] : [];
 }
 
 /** Recomendación Evidence RAG → entrada de Recommendation.createRecommendationsBatch (mismo formato en todos los flujos). */
@@ -128,6 +123,7 @@ export function toRecommendationInput(rec, { userId, sessionId = null }) {
   };
 }
 
+/** Filas de recommendation_evidence para una recomendación aceptada. */
 export function buildEvidenceRows(accepted) {
   const rows = [];
   let rank = 0;
@@ -310,7 +306,9 @@ export async function generateEvidenceRecommendations({ profile = {}, trainingDa
     mode,
     discarded,
     candidateStats,
-    caffeine: slotResult.caffeine,
+    // Plan principal y plan con opcionales por separado: son estrategias excluyentes y no se suman
+    caffeine: caffeineTotal(recommendations),
+    sessionNotes: sessionNotes(recommendations, p6Context),
     slotDecisions: slotResult.decisions,
     policyVersion: slotResult.policy_version,
     llmError,

@@ -1,0 +1,5158 @@
+[
+ {
+  "sesion": 44,
+  "formulario": {
+   "type": "resistencia",
+   "intensity": "media",
+   "durationMin": 360,
+   "weather": "húmedo",
+   "sport_type": "marathon",
+   "notes": null
+  },
+  "normalizado": {
+   "type": "resistencia",
+   "intensity": "medio",
+   "durationMin": 360,
+   "weather": "humedo",
+   "sport_type": "marathon",
+   "notes": null
+  },
+  "politicas": "p-2026-12-29",
+  "modo_gemini": "llm",
+  "error_proveedor": null,
+  "latencia_ms": 2654,
+  "plan_identico_con_y_sin_gemini": true,
+  "notas_sesion": [],
+  "cafeina": {
+   "base": {
+    "mg_min": 0,
+    "mg_max": 0,
+    "mg_per_kg_min": 0,
+    "mg_per_kg_max": 0
+   },
+   "with_optional": {
+    "mg_min": 200,
+    "mg_max": 200,
+    "mg_per_kg_min": 2.56,
+    "mg_per_kg_max": 2.56
+   },
+   "optional_products": [
+    "BETA Fuel + Nootropics Gel"
+   ]
+  },
+  "decisiones": [
+   {
+    "slot": "antes|protein_support",
+    "reason": "P1: proteína no ofrecida en la fase \"antes\" para esta sesión"
+   }
+  ],
+  "fases_omitidas": [
+   {
+    "timing": "antes",
+    "reason": "Había opciones con evidencia, pero no se recomiendan: P1: proteína no ofrecida en la fase \"antes\" para esta sesión."
+   },
+   {
+    "timing": "diario",
+    "reason": "Ningún claim revisado justifica un uso diario para los productos candidatos (no se infiere de la categoría)."
+   }
+  ],
+  "rechazadas": [],
+  "plan": [
+   {
+    "producto": 25,
+    "nombre": "BETA Fuel 40g Gel Orange",
+    "fase": "durante",
+    "funcion": "fueling",
+    "opcional": false,
+    "cantidad": "hasta 13 porciones en la sesión (≈ hasta 87 g/h; máximo orientativo, sin mínimo fijado por la evidencia)",
+    "instrucciones": "hasta 13 porciones de este producto en la sesión según tu tolerancia (total ≤ 520 g, ≈ hasta 87 g/h; máximo orientativo, no una cantidad necesaria: la evidencia revisada no fija un mínimo para esta sesión); opción distinta, si eliges BETA Fuel + Nootropics Gel: hasta 12 porción(es) de este producto más BETA Fuel + Nootropics Gel (40 g) (total ≤ 520 g, ≈ hasta 87 g/h); son dos opciones, no se suman; cuándo: sin pauta fija ni calendario: máximo orientativo según tu tolerancia; según la ficha oficial: 1–3 geles por hora",
+    "objetivo": {
+     "nutrient": "carbohydrate",
+     "type": "up_to",
+     "min": null,
+     "max": 90,
+     "unit": "g/h",
+     "tier": "principal",
+     "upper_orientative": null,
+     "contextual_min": null,
+     "contextual_max": null
+    },
+    "usage_plan": {
+     "type": "rate",
+     "servings_per_hour_min": null,
+     "servings_per_hour_max": 2.17,
+     "interval_minutes_min": null,
+     "interval_minutes_max": null,
+     "achievable": {
+      "min": null,
+      "max": 88,
+      "unit": "g/h"
+     },
+     "repeat_same_product": true,
+     "hours": 6,
+     "per_serving": {
+      "nutrient": "carbohydrate",
+      "amount": 40,
+      "unit": "g"
+     },
+     "caffeine": null,
+     "orientative": null,
+     "contextual_target": null,
+     "applicability": {
+      "level": "direct",
+      "notes": []
+     },
+     "text": "hasta 13 porciones en la sesión (≈ hasta 87 g/h; máximo orientativo, sin mínimo fijado por la evidencia)",
+     "policy_version": "p-2026-12-29",
+     "policy_notes": [],
+     "optional": false,
+     "discrete": {
+      "viable": true,
+      "target_type": "up_to",
+      "servings_min": null,
+      "servings_max": 12,
+      "total_g_min": null,
+      "total_g_max": 520,
+      "avg_g_per_hour_min": null,
+      "avg_g_per_hour_max": 87,
+      "servings_per_hour_min": null,
+      "servings_per_hour_max": 2,
+      "interval_minutes_min": null,
+      "interval_minutes_max": null,
+      "complements": [
+       {
+        "product_id": 5,
+        "product_name": "BETA Fuel + Nootropics Gel",
+        "carbohydrate_g": 40,
+        "optional": true
+       }
+      ]
+     },
+     "discrete_without_optional": {
+      "viable": true,
+      "target_type": "up_to",
+      "servings_min": null,
+      "servings_max": 13,
+      "total_g_min": null,
+      "total_g_max": 520,
+      "avg_g_per_hour_min": null,
+      "avg_g_per_hour_max": 87,
+      "servings_per_hour_min": null,
+      "servings_per_hour_max": 2.17,
+      "interval_minutes_min": null,
+      "interval_minutes_max": null,
+      "complements": [],
+      "without": [
+       "BETA Fuel + Nootropics Gel"
+      ]
+     },
+     "includes": [
+      {
+       "product_id": 5,
+       "product_name": "BETA Fuel + Nootropics Gel",
+       "carbohydrate_g": 40,
+       "replaces_servings": 1
+      }
+     ],
+     "timing_plan": {
+      "version": 1,
+      "phase": "durante",
+      "session_minutes": 360,
+      "format": "discrete",
+      "optional": false,
+      "reference": "session_start",
+      "mode": "max_only",
+      "servings": null,
+      "servings_max": 13,
+      "window": {
+       "from_minute": 0,
+       "to_minute": 360,
+       "basis": "undetermined"
+      },
+      "basis": "undetermined",
+      "policies": [],
+      "basis_note": "Máximo orientativo sin mínimo respaldado: no hay pauta ni calendario obligatorio; se ajusta a tu tolerancia.",
+      "first_intake_minute": null,
+      "last_intake_minute": null,
+      "interval_minutes": null,
+      "intakes": [],
+      "strategies": [
+       {
+        "id": "orientative_max",
+        "label": "Máximo orientativo (según tolerancia)",
+        "kind": "orientative_max",
+        "includes_optional": false,
+        "servings": null,
+        "servings_max": 13,
+        "total_carbohydrate_g_max": 520,
+        "caffeine_mg_max": 0,
+        "intakes": [],
+        "reminders": false,
+        "basis": "undetermined"
+       },
+       {
+        "id": "with_optional_orientative_max",
+        "label": "Si eliges BETA Fuel + Nootropics Gel",
+        "kind": "orientative_max",
+        "includes_optional": true,
+        "servings": null,
+        "servings_max": 12,
+        "total_carbohydrate_g_max": 520,
+        "caffeine_mg_max": 200,
+        "intakes": [],
+        "reminders": false,
+        "basis": "undetermined",
+        "constraints": [
+         "Sustituye porciones del combustible principal: no se suma al plan sin opcional."
+        ]
+       }
+      ],
+      "default_strategy": "orientative_max",
+      "reminders": [],
+      "reminder_note": "Máximo orientativo: no se programan recordatorios."
+     }
+    },
+    "alternativas": [
+     {
+      "producto": 17,
+      "nombre": "BETA FUEL 80 Dual Source Energy Drink",
+      "usage_plan": {
+       "type": "rate",
+       "servings_per_hour_min": null,
+       "servings_per_hour_max": 1,
+       "interval_minutes_min": null,
+       "interval_minutes_max": null,
+       "achievable": {
+        "min": null,
+        "max": 80,
+        "unit": "g/h"
+       },
+       "repeat_same_product": true,
+       "hours": 6,
+       "per_serving": {
+        "nutrient": "carbohydrate",
+        "amount": 80,
+        "unit": "g"
+       },
+       "caffeine": null,
+       "orientative": null,
+       "contextual_target": null,
+       "applicability": {
+        "level": "direct",
+        "notes": []
+       },
+       "text": "hasta 6 porciones en la sesión (≈ hasta 80 g/h; máximo orientativo, sin mínimo fijado por la evidencia)",
+       "policy_version": "p-2026-12-29",
+       "discrete": {
+        "viable": true,
+        "target_type": "up_to",
+        "servings_min": null,
+        "servings_max": 6,
+        "total_g_min": null,
+        "total_g_max": 520,
+        "avg_g_per_hour_min": null,
+        "avg_g_per_hour_max": 87,
+        "servings_per_hour_min": null,
+        "servings_per_hour_max": 1,
+        "interval_minutes_min": null,
+        "interval_minutes_max": null,
+        "complements": [
+         {
+          "product_id": 5,
+          "product_name": "BETA Fuel + Nootropics Gel",
+          "carbohydrate_g": 40,
+          "optional": true
+         }
+        ]
+       },
+       "discrete_without_optional": {
+        "viable": true,
+        "target_type": "up_to",
+        "servings_min": null,
+        "servings_max": 6,
+        "total_g_min": null,
+        "total_g_max": 480,
+        "avg_g_per_hour_min": null,
+        "avg_g_per_hour_max": 80,
+        "servings_per_hour_min": null,
+        "servings_per_hour_max": 1,
+        "interval_minutes_min": null,
+        "interval_minutes_max": null,
+        "complements": [],
+        "without": [
+         "BETA Fuel + Nootropics Gel"
+        ]
+       },
+       "timing_plan": {
+        "version": 1,
+        "phase": "durante",
+        "session_minutes": 360,
+        "format": "progressive_drink",
+        "optional": false,
+        "reference": "session_start",
+        "mode": "max_only",
+        "servings": null,
+        "servings_max": 6,
+        "window": {
+         "from_minute": 0,
+         "to_minute": 360,
+         "basis": "undetermined"
+        },
+        "basis": "undetermined",
+        "policies": [],
+        "basis_note": "Máximo orientativo sin mínimo respaldado: no hay pauta ni calendario obligatorio; se ajusta a tu tolerancia.",
+        "first_intake_minute": null,
+        "last_intake_minute": null,
+        "interval_minutes": null,
+        "intakes": [],
+        "strategies": [
+         {
+          "id": "orientative_max",
+          "label": "Máximo orientativo (según tolerancia)",
+          "kind": "orientative_max",
+          "includes_optional": false,
+          "servings": null,
+          "servings_max": 6,
+          "total_carbohydrate_g_max": 480,
+          "caffeine_mg_max": 0,
+          "intakes": [],
+          "reminders": false,
+          "basis": "undetermined"
+         },
+         {
+          "id": "with_optional_orientative_max",
+          "label": "Si eliges BETA Fuel + Nootropics Gel",
+          "kind": "orientative_max",
+          "includes_optional": true,
+          "servings": null,
+          "servings_max": 6,
+          "total_carbohydrate_g_max": 520,
+          "caffeine_mg_max": 200,
+          "intakes": [],
+          "reminders": false,
+          "basis": "undetermined",
+          "constraints": [
+           "Sustituye porciones del combustible principal: no se suma al plan sin opcional."
+          ]
+         }
+        ],
+        "default_strategy": "orientative_max",
+        "reminders": [],
+        "reminder_note": "Máximo orientativo: no se programan recordatorios."
+       }
+      }
+     }
+    ]
+   },
+   {
+    "producto": 36,
+    "nombre": "HYDRO Tablet Berry",
+    "fase": "durante",
+    "funcion": "hydration",
+    "opcional": true,
+    "cantidad": "1 porción (500 ml, ≈690 mg/L de sodio; rango respaldado 500–700 mg/L)",
+    "instrucciones": "1 porción (opcional); se prepara en 500 ml (volumen de preparación de una porción, no tus necesidades totales de hidratación); cuándo: durante el ejercicio, de forma flexible según tu tolerancia; sin horario ni plazo para terminar la porción (criterio del sistema P8)",
+    "objetivo": {
+     "nutrient": "sodium",
+     "type": "derived",
+     "min": 500,
+     "max": 700,
+     "unit": "mg/L",
+     "tier": "contextual",
+     "upper_orientative": null,
+     "contextual_min": null,
+     "contextual_max": null
+    },
+    "usage_plan": {
+     "type": "servings",
+     "servings": 1,
+     "concentration_mg_per_l": 690,
+     "hours": 6,
+     "per_serving": {
+      "nutrient": "sodium",
+      "amount": 345,
+      "unit": "mg"
+     },
+     "caffeine": null,
+     "orientative": null,
+     "contextual_target": null,
+     "applicability": {
+      "level": "direct",
+      "notes": []
+     },
+     "text": "1 porción (500 ml, ≈690 mg/L de sodio; rango respaldado 500–700 mg/L)",
+     "policy_version": "p-2026-12-29",
+     "preparation": {
+      "volume_ml": 500,
+      "note": "Los 500 ml corresponden al volumen de preparación de una porción de este producto y no representan tus necesidades totales de hidratación durante el entrenamiento.",
+      "needs_note": "El volumen que necesitas depende de tus pérdidas individuales de sudor, el ambiente, la duración y tu tolerancia.",
+      "basis": "operational_policy"
+     },
+     "policy_notes": [
+      "P8: apoyo de hidratación opcional; la evidencia lo respalda según el ambiente o la sudoración, no como una necesidad demostrada para ti. La app no mide tus pérdidas de sudor."
+     ],
+     "optional": true,
+     "timing_plan": {
+      "version": 1,
+      "phase": "durante",
+      "session_minutes": 360,
+      "format": "progressive_drink",
+      "optional": true,
+      "reference": "session_start",
+      "mode": "flexible",
+      "servings": 1,
+      "window": null,
+      "basis": "operational_policy",
+      "policies": [
+       "P8"
+      ],
+      "basis_note": "P8: consumo flexible durante el ejercicio, sin horario ni plazo para terminar la porción. Ni la evidencia ni la ficha oficial revisadas fijan una pauta.",
+      "first_intake_minute": null,
+      "last_intake_minute": null,
+      "interval_minutes": null,
+      "intakes": [],
+      "strategies": [],
+      "default_strategy": null,
+      "reminders": [],
+      "reminder_note": "Apoyo opcional: no se programan recordatorios automáticos mientras no elijas esta opción."
+     }
+    },
+    "alternativas": []
+   },
+   {
+    "producto": 5,
+    "nombre": "BETA Fuel + Nootropics Gel",
+    "fase": "durante",
+    "funcion": "caffeine",
+    "opcional": true,
+    "cantidad": "1 porción (200 mg ≈ 2.56 mg/kg)",
+    "instrucciones": "1 porción (opcional); si lo tomas, sustituye 1 porción(es) de BETA Fuel 40g Gel Orange (sus 40 g de carbohidrato cuentan en ese objetivo); cuándo: ventana de la ficha oficial: min 300–360 de la sesión; si eliges esta opción, aprox. en el min 330 (criterio del sistema P5); según la ficha oficial: máximo 1 porción al día",
+    "objetivo": {
+     "nutrient": "caffeine",
+     "type": "derived",
+     "min": 2,
+     "max": 3,
+     "unit": "mg/kg",
+     "tier": "contextual",
+     "upper_orientative": null,
+     "contextual_min": null,
+     "contextual_max": null
+    },
+    "usage_plan": {
+     "type": "servings",
+     "servings": 1,
+     "dose_mg_per_kg": 2.56,
+     "hours": 6,
+     "per_serving": {
+      "nutrient": "caffeine",
+      "amount": 200,
+      "unit": "mg"
+     },
+     "caffeine": {
+      "mg_min": 200,
+      "mg_max": 200,
+      "mg_per_kg_min": 2.56,
+      "mg_per_kg_max": 2.56
+     },
+     "orientative": null,
+     "contextual_target": null,
+     "applicability": {
+      "level": "direct",
+      "notes": []
+     },
+     "text": "1 porción (200 mg ≈ 2.56 mg/kg)",
+     "policy_version": "p-2026-12-29",
+     "policy_notes": [
+      "P4: \"ejercicio prolongado\" se interpreta como > 150 min (límite AIS de ejercicio prolongado); el fabricante no fija una duración",
+      "Apoyo nutricional opcional: no conocemos tu alimentación diaria, así que no es una necesidad demostrada para ti.",
+      "Las dosis de cafeína de la evidencia son dosis ergogénicas estudiadas, no límites universales de seguridad: la respuesta es individual. Pruébala antes en entrenamiento."
+     ],
+     "optional": true,
+     "window": {
+      "from_minute": 300,
+      "to_minute": 360,
+      "minutes": 60,
+      "basis": "ventana orientativa al final de la sesión declarada por la ficha oficial"
+     },
+     "replaces": {
+      "product_id": 25,
+      "product_name": "BETA Fuel 40g Gel Orange",
+      "servings": 1,
+      "carbohydrate_g": 40
+     },
+     "timing_plan": {
+      "version": 1,
+      "phase": "durante",
+      "session_minutes": 360,
+      "format": "discrete",
+      "optional": true,
+      "reference": "session_start",
+      "mode": "window",
+      "servings": 1,
+      "window": {
+       "from_minute": 300,
+       "to_minute": 360,
+       "basis": "manufacturer"
+      },
+      "basis": "manufacturer",
+      "policies": [
+       "P4",
+       "P5"
+      ],
+      "basis_note": "La ventana (última parte de la sesión) procede de la ficha oficial; el minuto orientativo dentro de ella y el margen de 10 min antes del final son criterios del sistema (P5), no del fabricante.",
+      "operational_intake": {
+       "minute": 330,
+       "window": {
+        "from_minute": 315,
+        "to_minute": 345
+       },
+       "basis": "operational_policy"
+      },
+      "operational_intakes_by_strategy": null,
+      "first_intake_minute": 330,
+      "last_intake_minute": 330,
+      "interval_minutes": null,
+      "intakes": [
+       {
+        "minute": 330,
+        "reminder_minute": 330,
+        "window": {
+         "from_minute": 315,
+         "to_minute": 345
+        },
+        "mode": "intake",
+        "product_id": 5
+       }
+      ],
+      "strategies": [],
+      "default_strategy": null,
+      "reminders": [],
+      "reminder_note": "Apoyo opcional: no se programan recordatorios automáticos mientras no elijas esta opción."
+     }
+    },
+    "alternativas": []
+   },
+   {
+    "producto": 11,
+    "nombre": "REGO Rapid Recovery",
+    "fase": "despues",
+    "funcion": "protein_support",
+    "opcional": true,
+    "cantidad": "1 porción (20 g)",
+    "instrucciones": "1 porción (opcional); cuándo: después de terminar, dentro de ~30 min según la ficha oficial",
+    "objetivo": {
+     "nutrient": "protein",
+     "type": "derived",
+     "min": 20,
+     "max": 40,
+     "unit": "g",
+     "tier": "principal",
+     "upper_orientative": null,
+     "contextual_min": null,
+     "contextual_max": null
+    },
+    "usage_plan": {
+     "type": "servings",
+     "servings": 1,
+     "hours": 6,
+     "per_serving": {
+      "nutrient": "protein",
+      "amount": 20,
+      "unit": "g"
+     },
+     "caffeine": null,
+     "orientative": null,
+     "contextual_target": null,
+     "applicability": {
+      "level": "direct",
+      "notes": []
+     },
+     "text": "1 porción (20 g)",
+     "policy_version": "p-2026-12-29",
+     "policy_notes": [
+      "P1: una sola toma proteica por sesión, preferentemente después del ejercicio.",
+      "La evidencia prioriza la ingesta proteica diaria total; esta toma puede cubrirse también con alimentos.",
+      "Apoyo nutricional opcional: no conocemos tu alimentación diaria, así que no es una necesidad demostrada para ti."
+     ],
+     "optional": true,
+     "timing_plan": {
+      "version": 1,
+      "phase": "despues",
+      "session_minutes": 360,
+      "format": "discrete",
+      "optional": true,
+      "official_instruction": {
+       "text": "Inmediatamente después; otras páginas oficiales de SiS mencionan dentro de ~30 min.",
+       "claim_key": "current-rego-post",
+       "basis": "manufacturer"
+      },
+      "reference": "session_end",
+      "mode": "after",
+      "servings": 1,
+      "window": {
+       "from_minute": 0,
+       "to_minute": 30,
+       "basis": "manufacturer"
+      },
+      "basis": "manufacturer",
+      "policies": [
+       "P7"
+      ],
+      "basis_note": "Ventana de la ficha oficial del producto (hasta ~30 min después de terminar); no es una ventana anabólica obligatoria.",
+      "first_intake_minute": null,
+      "last_intake_minute": null,
+      "interval_minutes": null,
+      "intakes": [],
+      "strategies": [],
+      "default_strategy": null,
+      "reminders": [],
+      "reminder_note": "Apoyo opcional: no se programan recordatorios automáticos mientras no elijas esta opción."
+     }
+    },
+    "alternativas": [
+     {
+      "producto": 12,
+      "nombre": "REGO Rapid Recovery+",
+      "usage_plan": {
+       "type": "servings",
+       "servings": 1,
+       "hours": 6,
+       "per_serving": {
+        "nutrient": "protein",
+        "amount": 24,
+        "unit": "g"
+       },
+       "caffeine": null,
+       "orientative": null,
+       "contextual_target": null,
+       "applicability": {
+        "level": "direct",
+        "notes": []
+       },
+       "text": "1 porción (24 g)",
+       "policy_version": "p-2026-12-29",
+       "timing_plan": {
+        "version": 1,
+        "phase": "despues",
+        "session_minutes": 360,
+        "format": "discrete",
+        "optional": true,
+        "official_instruction": {
+         "text": "Dentro de aproximadamente 30 min de finalizar, según la página oficial de gama.",
+         "claim_key": "current-regoplus-post",
+         "basis": "manufacturer"
+        },
+        "reference": "session_end",
+        "mode": "after",
+        "servings": 1,
+        "window": {
+         "from_minute": 0,
+         "to_minute": 30,
+         "basis": "manufacturer"
+        },
+        "basis": "manufacturer",
+        "policies": [
+         "P7"
+        ],
+        "basis_note": "Ventana de la ficha oficial del producto (hasta ~30 min después de terminar); no es una ventana anabólica obligatoria.",
+        "first_intake_minute": null,
+        "last_intake_minute": null,
+        "interval_minutes": null,
+        "intakes": [],
+        "strategies": [],
+        "default_strategy": null,
+        "reminders": [],
+        "reminder_note": "Alternativa: se toma en lugar del principal; no se programan recordatorios."
+       }
+      }
+     },
+     {
+      "producto": 13,
+      "nombre": "SiS Protein Bars",
+      "usage_plan": {
+       "type": "servings",
+       "servings": 1,
+       "hours": 6,
+       "per_serving": {
+        "nutrient": "protein",
+        "amount": 20,
+        "unit": "g"
+       },
+       "caffeine": null,
+       "orientative": null,
+       "contextual_target": null,
+       "applicability": {
+        "level": "direct",
+        "notes": []
+       },
+       "text": "1 porción (20 g)",
+       "policy_version": "p-2026-12-29",
+       "timing_plan": {
+        "version": 1,
+        "phase": "despues",
+        "session_minutes": 360,
+        "format": "discrete",
+        "optional": true,
+        "official_instruction": null,
+        "reference": "session_end",
+        "mode": "after",
+        "servings": 1,
+        "window": {
+         "from_minute": 0,
+         "to_minute": 120,
+         "basis": "operational_policy"
+        },
+        "basis": "operational_policy",
+        "policies": [
+         "P7"
+        ],
+        "basis_note": "P7: después de terminar, orientativamente en las 2 h siguientes; el aviso 30 min después de terminar es un criterio del sistema, no una ventana obligatoria.",
+        "first_intake_minute": null,
+        "last_intake_minute": null,
+        "interval_minutes": null,
+        "intakes": [],
+        "strategies": [],
+        "default_strategy": null,
+        "reminders": [],
+        "reminder_note": "Alternativa: se toma en lugar del principal; no se programan recordatorios."
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "explicaciones": [
+   {
+    "producto": 25,
+    "origen": "llm",
+    "texto": "Aporte de carbohidratos basado en la evidencia del ingrediente (la literatura respalda el uso de carbohidratos en eventos de resistencia prolongados para favorecer el rendimiento, utilizando múltiples transportadores como glucosa y fructosa para optimizar la oxidación y la tolerancia gastrointestinal en esfuerzos de larga duración). Evidencia del ingrediente o la formulación, no del producto específico. Asimismo, se dispone de contexto sobre la equivalencia de formatos de consumo con formulaciones similares."
+   },
+   {
+    "producto": 36,
+    "origen": "llm",
+    "texto": "Apoyo nutricional opcional para la hidratación y reposición de electrolitos. La evidencia del ingrediente respalda el aporte de sodio en situaciones de sudoración elevada o ejercicio prolongado. Constituye un respaldo contextual menor e incierto, ya que la evidencia es del ingrediente y no demuestra una necesidad individualizada al no medirse las pérdidas personales."
+   },
+   {
+    "producto": 5,
+    "origen": "llm",
+    "texto": "Apoyo nutricional opcional que aporta cafeína. La evidencia del ingrediente respalda el uso de dosis menores de cafeína combinadas con carbohidratos durante el ejercicio de resistencia. Se trata de evidencia del ingrediente y no del producto específico, con un respaldo contextual menor e incierto, siendo un apoyo opcional y sujeto a la tolerancia individual."
+   },
+   {
+    "producto": 11,
+    "origen": "llm",
+    "texto": "Apoyo nutricional opcional para el aporte de proteína orientado a la recuperación. La evidencia respalda que la ingesta proteica post-ejercicio contribuye a la respuesta anabólica, apoyándose en guías de ingesta por toma. Es evidencia del ingrediente y no una necesidad demostrada si la dieta diaria ya cubre los requerimientos."
+   }
+  ],
+  "respaldo": [
+   {
+    "producto": 25,
+    "texto": "AIS Sports Supplement Framework: Sports Drinks (Group A) (s. f.): Para eventos de ultra-resistencia de duración >2.5–3 h, AIS indica objetivos de carbohidratos de hasta 90 g/h; las ingestas altas se favorecen con múltiples carbohidratos transportables."
+   },
+   {
+    "producto": 36,
+    "texto": "AIS Sports Supplement Framework: Electrolyte Replacement Supplements (Group A) (s. f.): AIS respalda la reposición de electrolitos en situaciones específicas: preejercicio en calor/hiperhidratación, durante pérdidas altas o prolongadas de sudor y postejercicio para rehidratación tras déficits moderados-grandes. Es un apoyo opcional."
+   },
+   {
+    "producto": 5,
+    "texto": "IOC consensus statement: dietary supplements and the high-performance athlete (2018): El consenso también describe dosis menores de cafeína (<3 mg/kg, alrededor de 200 mg) administradas antes y durante ejercicio de resistencia, habitualmente junto con carbohidratos. Es un apoyo opcional."
+   },
+   {
+    "producto": 11,
+    "texto": "International Society of Sports Nutrition Position Stand: protein and exercise (2017): La proteína ingerida antes o después del ejercicio puede contribuir a la respuesta anabólica; el timing óptimo es flexible y depende de tolerancia y de la ingesta total diaria. Es un apoyo opcional."
+   }
+  ]
+ },
+ {
+  "sesion": 46,
+  "formulario": {
+   "type": "cardio",
+   "intensity": "baja",
+   "durationMin": 30,
+   "weather": "soleado",
+   "sport_type": "ciclismo de montaña",
+   "notes": null
+  },
+  "normalizado": {
+   "type": "cardio",
+   "intensity": "bajo",
+   "durationMin": 30,
+   "weather": "calido",
+   "sport_type": "ciclismo de montaña",
+   "notes": null
+  },
+  "politicas": "p-2026-12-29",
+  "modo_gemini": "llm",
+  "error_proveedor": null,
+  "latencia_ms": 3035,
+  "plan_identico_con_y_sin_gemini": true,
+  "notas_sesion": [],
+  "cafeina": null,
+  "decisiones": [
+   {
+    "slot": "antes|protein_support",
+    "reason": "P1: sesión corta (< 60 min), sin objetivo muscular o de recuperación: no se ofrece proteína"
+   },
+   {
+    "slot": "despues|protein_support",
+    "reason": "P1: sesión corta (< 60 min), sin objetivo muscular o de recuperación: no se ofrece proteína"
+   }
+  ],
+  "fases_omitidas": [
+   {
+    "timing": "antes",
+    "reason": "Había opciones con evidencia, pero no se recomiendan: P1: sesión corta (< 60 min), sin objetivo muscular o de recuperación: no se ofrece proteína."
+   },
+   {
+    "timing": "despues",
+    "reason": "Había opciones con evidencia, pero no se recomiendan: P1: sesión corta (< 60 min), sin objetivo muscular o de recuperación: no se ofrece proteína."
+   },
+   {
+    "timing": "diario",
+    "reason": "Ningún claim revisado justifica un uso diario para los productos candidatos (no se infiere de la categoría)."
+   }
+  ],
+  "rechazadas": [],
+  "plan": [
+   {
+    "producto": 36,
+    "nombre": "HYDRO Tablet Berry",
+    "fase": "durante",
+    "funcion": "hydration",
+    "opcional": true,
+    "cantidad": "1 porción (500 ml, ≈690 mg/L de sodio; rango respaldado 500–700 mg/L)",
+    "instrucciones": "1 porción (opcional); se prepara en 500 ml (volumen de preparación de una porción, no tus necesidades totales de hidratación); cuándo: durante el ejercicio, de forma flexible según tu tolerancia; sin horario ni plazo para terminar la porción (criterio del sistema P8)",
+    "objetivo": {
+     "nutrient": "sodium",
+     "type": "derived",
+     "min": 500,
+     "max": 700,
+     "unit": "mg/L",
+     "tier": "contextual",
+     "upper_orientative": null,
+     "contextual_min": null,
+     "contextual_max": null
+    },
+    "usage_plan": {
+     "type": "servings",
+     "servings": 1,
+     "concentration_mg_per_l": 690,
+     "hours": 0.5,
+     "per_serving": {
+      "nutrient": "sodium",
+      "amount": 345,
+      "unit": "mg"
+     },
+     "caffeine": null,
+     "orientative": null,
+     "contextual_target": null,
+     "applicability": {
+      "level": "direct",
+      "notes": []
+     },
+     "text": "1 porción (500 ml, ≈690 mg/L de sodio; rango respaldado 500–700 mg/L)",
+     "policy_version": "p-2026-12-29",
+     "preparation": {
+      "volume_ml": 500,
+      "note": "Los 500 ml corresponden al volumen de preparación de una porción de este producto y no representan tus necesidades totales de hidratación durante el entrenamiento.",
+      "needs_note": "El volumen que necesitas depende de tus pérdidas individuales de sudor, el ambiente, la duración y tu tolerancia.",
+      "basis": "operational_policy"
+     },
+     "policy_notes": [
+      "P8: apoyo de hidratación opcional; la evidencia lo respalda según el ambiente o la sudoración, no como una necesidad demostrada para ti. La app no mide tus pérdidas de sudor."
+     ],
+     "optional": true,
+     "timing_plan": {
+      "version": 1,
+      "phase": "durante",
+      "session_minutes": 30,
+      "format": "progressive_drink",
+      "optional": true,
+      "reference": "session_start",
+      "mode": "flexible",
+      "servings": 1,
+      "window": null,
+      "basis": "operational_policy",
+      "policies": [
+       "P8"
+      ],
+      "basis_note": "P8: consumo flexible durante el ejercicio, sin horario ni plazo para terminar la porción. Ni la evidencia ni la ficha oficial revisadas fijan una pauta.",
+      "first_intake_minute": null,
+      "last_intake_minute": null,
+      "interval_minutes": null,
+      "intakes": [],
+      "strategies": [],
+      "default_strategy": null,
+      "reminders": [],
+      "reminder_note": "Apoyo opcional: no se programan recordatorios automáticos mientras no elijas esta opción."
+     }
+    },
+    "alternativas": []
+   }
+  ],
+  "explicaciones": [
+   {
+    "producto": 36,
+    "origen": "llm",
+    "texto": "Este producto actúa como apoyo nutricional opcional para la hidratación. La evidencia proviene del AIS, que respalda el uso de electrolitos durante situaciones específicas como pérdidas altas o prolongadas de sudor, especialmente relevantes en condiciones de calor. Cabe destacar que esta evidencia corresponde al ingrediente contenido en el producto y no constituye una prueba directa del producto específico en sí, y se presenta con un respaldo contextual menor e incierto. Además, la aplicación de esta guía se fundamenta en las condiciones declaradas en tu perfil (sudoración alta y ambiente cál…"
+   }
+  ],
+  "respaldo": [
+   {
+    "producto": 36,
+    "texto": "AIS Sports Supplement Framework: Electrolyte Replacement Supplements (Group A) (s. f.): AIS respalda la reposición de electrolitos en situaciones específicas: preejercicio en calor/hiperhidratación, durante pérdidas altas o prolongadas de sudor y postejercicio para rehidratación tras déficits moderados-grandes. Es un apoyo opcional."
+   }
+  ]
+ },
+ {
+  "sesion": 47,
+  "formulario": {
+   "type": "cardio",
+   "intensity": "alta",
+   "durationMin": 60,
+   "weather": "soleado",
+   "sport_type": "ciclismo de montaña",
+   "notes": null
+  },
+  "normalizado": {
+   "type": "cardio",
+   "intensity": "alto",
+   "durationMin": 60,
+   "weather": "calido",
+   "sport_type": "ciclismo de montaña",
+   "notes": null
+  },
+  "politicas": "p-2026-12-29",
+  "modo_gemini": "llm",
+  "error_proveedor": null,
+  "latencia_ms": 1798,
+  "plan_identico_con_y_sin_gemini": true,
+  "notas_sesion": [
+   {
+    "policy": "P6",
+    "function": "fueling",
+    "timing": "durante",
+    "text": "No te recomendamos un gel ni otra porción de carbohidrato para esta sesión: en esfuerzos de 45–75 min de alta intensidad, AIS orienta a pequeñas cantidades de carbohidrato o a enjuagarte la boca con él, y no hay respaldo cuantitativo para una porción completa."
+   }
+  ],
+  "cafeina": null,
+  "decisiones": [
+   {
+    "slot": "antes|protein_support",
+    "reason": "P1: proteína no ofrecida en la fase \"antes\" para esta sesión"
+   }
+  ],
+  "fases_omitidas": [
+   {
+    "timing": "antes",
+    "reason": "Había opciones con evidencia, pero no se recomiendan: P1: proteína no ofrecida en la fase \"antes\" para esta sesión."
+   },
+   {
+    "timing": "diario",
+    "reason": "Ningún claim revisado justifica un uso diario para los productos candidatos (no se infiere de la categoría)."
+   }
+  ],
+  "rechazadas": [],
+  "plan": [
+   {
+    "producto": 36,
+    "nombre": "HYDRO Tablet Berry",
+    "fase": "durante",
+    "funcion": "hydration",
+    "opcional": true,
+    "cantidad": "1 porción (500 ml, ≈690 mg/L de sodio; rango respaldado 500–700 mg/L)",
+    "instrucciones": "1 porción (opcional); se prepara en 500 ml (volumen de preparación de una porción, no tus necesidades totales de hidratación); cuándo: durante el ejercicio, de forma flexible según tu tolerancia; sin horario ni plazo para terminar la porción (criterio del sistema P8)",
+    "objetivo": {
+     "nutrient": "sodium",
+     "type": "derived",
+     "min": 500,
+     "max": 700,
+     "unit": "mg/L",
+     "tier": "contextual",
+     "upper_orientative": null,
+     "contextual_min": null,
+     "contextual_max": null
+    },
+    "usage_plan": {
+     "type": "servings",
+     "servings": 1,
+     "concentration_mg_per_l": 690,
+     "hours": 1,
+     "per_serving": {
+      "nutrient": "sodium",
+      "amount": 345,
+      "unit": "mg"
+     },
+     "caffeine": null,
+     "orientative": null,
+     "contextual_target": null,
+     "applicability": {
+      "level": "direct",
+      "notes": []
+     },
+     "text": "1 porción (500 ml, ≈690 mg/L de sodio; rango respaldado 500–700 mg/L)",
+     "policy_version": "p-2026-12-29",
+     "preparation": {
+      "volume_ml": 500,
+      "note": "Los 500 ml corresponden al volumen de preparación de una porción de este producto y no representan tus necesidades totales de hidratación durante el entrenamiento.",
+      "needs_note": "El volumen que necesitas depende de tus pérdidas individuales de sudor, el ambiente, la duración y tu tolerancia.",
+      "basis": "operational_policy"
+     },
+     "policy_notes": [
+      "P8: apoyo de hidratación opcional; la evidencia lo respalda según el ambiente o la sudoración, no como una necesidad demostrada para ti. La app no mide tus pérdidas de sudor."
+     ],
+     "optional": true,
+     "timing_plan": {
+      "version": 1,
+      "phase": "durante",
+      "session_minutes": 60,
+      "format": "progressive_drink",
+      "optional": true,
+      "reference": "session_start",
+      "mode": "flexible",
+      "servings": 1,
+      "window": null,
+      "basis": "operational_policy",
+      "policies": [
+       "P8"
+      ],
+      "basis_note": "P8: consumo flexible durante el ejercicio, sin horario ni plazo para terminar la porción. Ni la evidencia ni la ficha oficial revisadas fijan una pauta.",
+      "first_intake_minute": null,
+      "last_intake_minute": null,
+      "interval_minutes": null,
+      "intakes": [],
+      "strategies": [],
+      "default_strategy": null,
+      "reminders": [],
+      "reminder_note": "Apoyo opcional: no se programan recordatorios automáticos mientras no elijas esta opción."
+     }
+    },
+    "alternativas": []
+   },
+   {
+    "producto": 11,
+    "nombre": "REGO Rapid Recovery",
+    "fase": "despues",
+    "funcion": "protein_support",
+    "opcional": true,
+    "cantidad": "1 porción (20 g)",
+    "instrucciones": "1 porción (opcional); cuándo: después de terminar, dentro de ~30 min según la ficha oficial",
+    "objetivo": {
+     "nutrient": "protein",
+     "type": "derived",
+     "min": 20,
+     "max": 40,
+     "unit": "g",
+     "tier": "principal",
+     "upper_orientative": null,
+     "contextual_min": null,
+     "contextual_max": null
+    },
+    "usage_plan": {
+     "type": "servings",
+     "servings": 1,
+     "hours": 1,
+     "per_serving": {
+      "nutrient": "protein",
+      "amount": 20,
+      "unit": "g"
+     },
+     "caffeine": null,
+     "orientative": null,
+     "contextual_target": null,
+     "applicability": {
+      "level": "direct",
+      "notes": []
+     },
+     "text": "1 porción (20 g)",
+     "policy_version": "p-2026-12-29",
+     "policy_notes": [
+      "P1: una sola toma proteica por sesión, preferentemente después del ejercicio.",
+      "La evidencia prioriza la ingesta proteica diaria total; esta toma puede cubrirse también con alimentos.",
+      "Apoyo nutricional opcional: no conocemos tu alimentación diaria, así que no es una necesidad demostrada para ti."
+     ],
+     "optional": true,
+     "timing_plan": {
+      "version": 1,
+      "phase": "despues",
+      "session_minutes": 60,
+      "format": "discrete",
+      "optional": true,
+      "official_instruction": {
+       "text": "Inmediatamente después; otras páginas oficiales de SiS mencionan dentro de ~30 min.",
+       "claim_key": "current-rego-post",
+       "basis": "manufacturer"
+      },
+      "reference": "session_end",
+      "mode": "after",
+      "servings": 1,
+      "window": {
+       "from_minute": 0,
+       "to_minute": 30,
+       "basis": "manufacturer"
+      },
+      "basis": "manufacturer",
+      "policies": [
+       "P7"
+      ],
+      "basis_note": "Ventana de la ficha oficial del producto (hasta ~30 min después de terminar); no es una ventana anabólica obligatoria.",
+      "first_intake_minute": null,
+      "last_intake_minute": null,
+      "interval_minutes": null,
+      "intakes": [],
+      "strategies": [],
+      "default_strategy": null,
+      "reminders": [],
+      "reminder_note": "Apoyo opcional: no se programan recordatorios automáticos mientras no elijas esta opción."
+     }
+    },
+    "alternativas": [
+     {
+      "producto": 12,
+      "nombre": "REGO Rapid Recovery+",
+      "usage_plan": {
+       "type": "servings",
+       "servings": 1,
+       "hours": 1,
+       "per_serving": {
+        "nutrient": "protein",
+        "amount": 24,
+        "unit": "g"
+       },
+       "caffeine": null,
+       "orientative": null,
+       "contextual_target": null,
+       "applicability": {
+        "level": "direct",
+        "notes": []
+       },
+       "text": "1 porción (24 g)",
+       "policy_version": "p-2026-12-29",
+       "timing_plan": {
+        "version": 1,
+        "phase": "despues",
+        "session_minutes": 60,
+        "format": "discrete",
+        "optional": true,
+        "official_instruction": {
+         "text": "Dentro de aproximadamente 30 min de finalizar, según la página oficial de gama.",
+         "claim_key": "current-regoplus-post",
+         "basis": "manufacturer"
+        },
+        "reference": "session_end",
+        "mode": "after",
+        "servings": 1,
+        "window": {
+         "from_minute": 0,
+         "to_minute": 30,
+         "basis": "manufacturer"
+        },
+        "basis": "manufacturer",
+        "policies": [
+         "P7"
+        ],
+        "basis_note": "Ventana de la ficha oficial del producto (hasta ~30 min después de terminar); no es una ventana anabólica obligatoria.",
+        "first_intake_minute": null,
+        "last_intake_minute": null,
+        "interval_minutes": null,
+        "intakes": [],
+        "strategies": [],
+        "default_strategy": null,
+        "reminders": [],
+        "reminder_note": "Alternativa: se toma en lugar del principal; no se programan recordatorios."
+       }
+      }
+     },
+     {
+      "producto": 13,
+      "nombre": "SiS Protein Bars",
+      "usage_plan": {
+       "type": "servings",
+       "servings": 1,
+       "hours": 1,
+       "per_serving": {
+        "nutrient": "protein",
+        "amount": 20,
+        "unit": "g"
+       },
+       "caffeine": null,
+       "orientative": null,
+       "contextual_target": null,
+       "applicability": {
+        "level": "direct",
+        "notes": []
+       },
+       "text": "1 porción (20 g)",
+       "policy_version": "p-2026-12-29",
+       "timing_plan": {
+        "version": 1,
+        "phase": "despues",
+        "session_minutes": 60,
+        "format": "discrete",
+        "optional": true,
+        "official_instruction": null,
+        "reference": "session_end",
+        "mode": "after",
+        "servings": 1,
+        "window": {
+         "from_minute": 0,
+         "to_minute": 120,
+         "basis": "operational_policy"
+        },
+        "basis": "operational_policy",
+        "policies": [
+         "P7"
+        ],
+        "basis_note": "P7: después de terminar, orientativamente en las 2 h siguientes; el aviso 30 min después de terminar es un criterio del sistema, no una ventana obligatoria.",
+        "first_intake_minute": null,
+        "last_intake_minute": null,
+        "interval_minutes": null,
+        "intakes": [],
+        "strategies": [],
+        "default_strategy": null,
+        "reminders": [],
+        "reminder_note": "Alternativa: se toma en lugar del principal; no se programan recordatorios."
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "explicaciones": [
+   {
+    "producto": 36,
+    "origen": "llm",
+    "texto": "Este producto actúa como un apoyo nutricional opcional para la hidratación y el aporte de sodio. La evidencia respalda la reposición de electrolitos en situaciones específicas como el ejercicio en ambientes calurosos o con pérdidas elevadas de sudor, tal como se contempla para este contexto. Se trata de evidencia del ingrediente o de la formulación, no una validación directa del producto específico, y cuenta con un respaldo contextual menor e incierto. El volumen de preparación de una porción no cubre por sí solo la totalidad de las necesidades de hidratación de la sesión."
+   },
+   {
+    "producto": 11,
+    "origen": "llm",
+    "texto": "Este producto funciona como un aporte proteico opcional para favorecer la recuperación. La evidencia indica que la ingesta de proteína puede contribuir a la respuesta anabólica, con un margen de flexibilidad en el momento de consumo y una relevancia principal centrada en la ingesta diaria total. La información procede de la evidencia del ingrediente o de la formulación, no directamente del producto, y se presenta como un apoyo opcional al desconocerse el balance de la alimentación diaria."
+   }
+  ],
+  "respaldo": [
+   {
+    "producto": 36,
+    "texto": "AIS Sports Supplement Framework: Electrolyte Replacement Supplements (Group A) (s. f.): AIS respalda la reposición de electrolitos en situaciones específicas: preejercicio en calor/hiperhidratación, durante pérdidas altas o prolongadas de sudor y postejercicio para rehidratación tras déficits moderados-grandes. Es un apoyo opcional."
+   },
+   {
+    "producto": 11,
+    "texto": "International Society of Sports Nutrition Position Stand: protein and exercise (2017): La proteína ingerida antes o después del ejercicio puede contribuir a la respuesta anabólica; el timing óptimo es flexible y depende de tolerancia y de la ingesta total diaria. Es un apoyo opcional."
+   }
+  ]
+ },
+ {
+  "sesion": 48,
+  "formulario": {
+   "type": "cardio",
+   "intensity": "alta",
+   "durationMin": 65,
+   "weather": "soleado",
+   "sport_type": "ciclismo de montaña",
+   "notes": null
+  },
+  "normalizado": {
+   "type": "cardio",
+   "intensity": "alto",
+   "durationMin": 65,
+   "weather": "calido",
+   "sport_type": "ciclismo de montaña",
+   "notes": null
+  },
+  "politicas": "p-2026-12-29",
+  "modo_gemini": "llm",
+  "error_proveedor": null,
+  "latencia_ms": 4336,
+  "plan_identico_con_y_sin_gemini": true,
+  "notas_sesion": [],
+  "cafeina": null,
+  "decisiones": [
+   {
+    "slot": "antes|protein_support",
+    "reason": "P1: proteína no ofrecida en la fase \"antes\" para esta sesión"
+   }
+  ],
+  "fases_omitidas": [
+   {
+    "timing": "antes",
+    "reason": "Había opciones con evidencia, pero no se recomiendan: P1: proteína no ofrecida en la fase \"antes\" para esta sesión."
+   },
+   {
+    "timing": "diario",
+    "reason": "Ningún claim revisado justifica un uso diario para los productos candidatos (no se infiere de la categoría)."
+   }
+  ],
+  "rechazadas": [],
+  "plan": [
+   {
+    "producto": 25,
+    "nombre": "BETA Fuel 40g Gel Orange",
+    "fase": "durante",
+    "funcion": "fueling",
+    "opcional": true,
+    "cantidad": "1 porción(es) en la sesión (≈37 g/h en promedio)",
+    "instrucciones": "1 porción(es) de este producto en la sesión (total 40 g, ≈37 g/h en promedio); cuándo: una sola toma, orientativamente entre el min 20 y el 50 (momentos orientativos, criterio del sistema P5); según la ficha oficial: 1–3 geles por hora",
+    "objetivo": {
+     "nutrient": "carbohydrate",
+     "type": "range",
+     "min": 30,
+     "max": 60,
+     "unit": "g/h",
+     "tier": "principal",
+     "upper_orientative": null,
+     "contextual_min": null,
+     "contextual_max": null
+    },
+    "usage_plan": {
+     "type": "rate",
+     "servings_per_hour_min": 0.92,
+     "servings_per_hour_max": 0.92,
+     "interval_minutes_min": null,
+     "interval_minutes_max": null,
+     "achievable": {
+      "min": 32,
+      "max": 60,
+      "unit": "g/h"
+     },
+     "repeat_same_product": true,
+     "hours": 1.08,
+     "per_serving": {
+      "nutrient": "carbohydrate",
+      "amount": 40,
+      "unit": "g"
+     },
+     "caffeine": null,
+     "orientative": null,
+     "contextual_target": null,
+     "applicability": {
+      "level": "direct",
+      "notes": []
+     },
+     "text": "1 porción(es) en la sesión (≈37 g/h en promedio)",
+     "policy_version": "p-2026-12-29",
+     "policy_notes": [
+      "P6: en sesiones de 45–75 min de alta intensidad, AIS orienta a pequeñas cantidades de carbohidrato o enjuague bucal; una porción completa del producto es opcional, no necesaria, y no genera recordatorios."
+     ],
+     "optional": true,
+     "discrete": {
+      "viable": true,
+      "target_type": "range",
+      "servings_min": 1,
+      "servings_max": 1,
+      "total_g_min": 40,
+      "total_g_max": 40,
+      "avg_g_per_hour_min": 37,
+      "avg_g_per_hour_max": 37,
+      "servings_per_hour_min": 0.92,
+      "servings_per_hour_max": 0.92,
+      "interval_minutes_min": null,
+      "interval_minutes_max": null,
+      "complements": []
+     },
+     "timing_plan": {
+      "version": 1,
+      "phase": "durante",
+      "session_minutes": 65,
+      "format": "discrete",
+      "optional": true,
+      "reference": "session_start",
+      "mode": "single",
+      "servings": 1,
+      "first_intake_minute": 35,
+      "last_intake_minute": 35,
+      "interval_minutes": null,
+      "interval_approx_minutes": null,
+      "intakes": [
+       {
+        "minute": 35,
+        "reminder_minute": 35,
+        "window": {
+         "from_minute": 20,
+         "to_minute": 50
+        },
+        "mode": "intake",
+        "product_id": 25
+       }
+      ],
+      "window": {
+       "from_minute": 20,
+       "to_minute": 50,
+       "basis": "operational_policy"
+      },
+      "basis": "operational_policy",
+      "policies": [
+       "P5",
+       "P6"
+      ],
+      "basis_note": "P5: los minutos de cada toma son una distribución práctica del sistema (tomas repartidas a lo largo de la sesión); la evidencia fija la cantidad, no el minuto. P6: en sesiones de 45–75 min de alta intensidad, AIS orienta a pequeñas cantidades de carbohidrato o enjuague bucal; una porción completa del producto es opcional, no necesaria, y no genera recordatorios.",
+      "strategies": [
+       {
+        "id": "minimum",
+        "label": "Plan mínimo para el objetivo",
+        "kind": "minimum",
+        "includes_optional": false,
+        "servings": 1,
+        "products": [
+         {
+          "product_id": 25,
+          "product_name": "BETA Fuel 40g Gel Orange",
+          "servings": 1,
+          "carbohydrate_g": 40,
+          "caffeine_mg": 0
+         }
+        ],
+        "total_carbohydrate_g": 40,
+        "caffeine_mg": 0,
+        "caffeine_mg_per_kg": 0,
+        "intakes": [
+         {
+          "minute": 35,
+          "reminder_minute": 35,
+          "window": {
+           "from_minute": 20,
+           "to_minute": 50
+          },
+          "mode": "intake",
+          "product_id": 25
+         }
+        ],
+        "first_intake_minute": 35,
+        "last_intake_minute": 35,
+        "interval_minutes": null,
+        "interval_approx_minutes": null,
+        "window": {
+         "from_minute": 20,
+         "to_minute": 50
+        },
+        "basis": "operational_policy",
+        "rounding": "5min",
+        "constraints": [],
+        "reminders": false
+       }
+      ],
+      "default_strategy": "minimum",
+      "reminders": [],
+      "reminder_note": "P6: en sesiones de 45–75 min de alta intensidad, AIS orienta a pequeñas cantidades de carbohidrato o enjuague bucal; una porción completa del producto es opcional, no necesaria, y no genera recordatorios."
+     }
+    },
+    "alternativas": []
+   },
+   {
+    "producto": 36,
+    "nombre": "HYDRO Tablet Berry",
+    "fase": "durante",
+    "funcion": "hydration",
+    "opcional": true,
+    "cantidad": "1 porción (500 ml, ≈690 mg/L de sodio; rango respaldado 500–700 mg/L)",
+    "instrucciones": "1 porción (opcional); se prepara en 500 ml (volumen de preparación de una porción, no tus necesidades totales de hidratación); cuándo: durante el ejercicio, de forma flexible según tu tolerancia; sin horario ni plazo para terminar la porción (criterio del sistema P8)",
+    "objetivo": {
+     "nutrient": "sodium",
+     "type": "derived",
+     "min": 500,
+     "max": 700,
+     "unit": "mg/L",
+     "tier": "contextual",
+     "upper_orientative": null,
+     "contextual_min": null,
+     "contextual_max": null
+    },
+    "usage_plan": {
+     "type": "servings",
+     "servings": 1,
+     "concentration_mg_per_l": 690,
+     "hours": 1.08,
+     "per_serving": {
+      "nutrient": "sodium",
+      "amount": 345,
+      "unit": "mg"
+     },
+     "caffeine": null,
+     "orientative": null,
+     "contextual_target": null,
+     "applicability": {
+      "level": "direct",
+      "notes": []
+     },
+     "text": "1 porción (500 ml, ≈690 mg/L de sodio; rango respaldado 500–700 mg/L)",
+     "policy_version": "p-2026-12-29",
+     "preparation": {
+      "volume_ml": 500,
+      "note": "Los 500 ml corresponden al volumen de preparación de una porción de este producto y no representan tus necesidades totales de hidratación durante el entrenamiento.",
+      "needs_note": "El volumen que necesitas depende de tus pérdidas individuales de sudor, el ambiente, la duración y tu tolerancia.",
+      "basis": "operational_policy"
+     },
+     "policy_notes": [
+      "P8: apoyo de hidratación opcional; la evidencia lo respalda según el ambiente o la sudoración, no como una necesidad demostrada para ti. La app no mide tus pérdidas de sudor."
+     ],
+     "optional": true,
+     "timing_plan": {
+      "version": 1,
+      "phase": "durante",
+      "session_minutes": 65,
+      "format": "progressive_drink",
+      "optional": true,
+      "reference": "session_start",
+      "mode": "flexible",
+      "servings": 1,
+      "window": null,
+      "basis": "operational_policy",
+      "policies": [
+       "P8"
+      ],
+      "basis_note": "P8: consumo flexible durante el ejercicio, sin horario ni plazo para terminar la porción. Ni la evidencia ni la ficha oficial revisadas fijan una pauta.",
+      "first_intake_minute": null,
+      "last_intake_minute": null,
+      "interval_minutes": null,
+      "intakes": [],
+      "strategies": [],
+      "default_strategy": null,
+      "reminders": [],
+      "reminder_note": "Apoyo opcional: no se programan recordatorios automáticos mientras no elijas esta opción."
+     }
+    },
+    "alternativas": []
+   },
+   {
+    "producto": 11,
+    "nombre": "REGO Rapid Recovery",
+    "fase": "despues",
+    "funcion": "protein_support",
+    "opcional": true,
+    "cantidad": "1 porción (20 g)",
+    "instrucciones": "1 porción (opcional); cuándo: después de terminar, dentro de ~30 min según la ficha oficial",
+    "objetivo": {
+     "nutrient": "protein",
+     "type": "derived",
+     "min": 20,
+     "max": 40,
+     "unit": "g",
+     "tier": "principal",
+     "upper_orientative": null,
+     "contextual_min": null,
+     "contextual_max": null
+    },
+    "usage_plan": {
+     "type": "servings",
+     "servings": 1,
+     "hours": 1.08,
+     "per_serving": {
+      "nutrient": "protein",
+      "amount": 20,
+      "unit": "g"
+     },
+     "caffeine": null,
+     "orientative": null,
+     "contextual_target": null,
+     "applicability": {
+      "level": "direct",
+      "notes": []
+     },
+     "text": "1 porción (20 g)",
+     "policy_version": "p-2026-12-29",
+     "policy_notes": [
+      "P1: una sola toma proteica por sesión, preferentemente después del ejercicio.",
+      "La evidencia prioriza la ingesta proteica diaria total; esta toma puede cubrirse también con alimentos.",
+      "Apoyo nutricional opcional: no conocemos tu alimentación diaria, así que no es una necesidad demostrada para ti."
+     ],
+     "optional": true,
+     "timing_plan": {
+      "version": 1,
+      "phase": "despues",
+      "session_minutes": 65,
+      "format": "discrete",
+      "optional": true,
+      "official_instruction": {
+       "text": "Inmediatamente después; otras páginas oficiales de SiS mencionan dentro de ~30 min.",
+       "claim_key": "current-rego-post",
+       "basis": "manufacturer"
+      },
+      "reference": "session_end",
+      "mode": "after",
+      "servings": 1,
+      "window": {
+       "from_minute": 0,
+       "to_minute": 30,
+       "basis": "manufacturer"
+      },
+      "basis": "manufacturer",
+      "policies": [
+       "P7"
+      ],
+      "basis_note": "Ventana de la ficha oficial del producto (hasta ~30 min después de terminar); no es una ventana anabólica obligatoria.",
+      "first_intake_minute": null,
+      "last_intake_minute": null,
+      "interval_minutes": null,
+      "intakes": [],
+      "strategies": [],
+      "default_strategy": null,
+      "reminders": [],
+      "reminder_note": "Apoyo opcional: no se programan recordatorios automáticos mientras no elijas esta opción."
+     }
+    },
+    "alternativas": [
+     {
+      "producto": 12,
+      "nombre": "REGO Rapid Recovery+",
+      "usage_plan": {
+       "type": "servings",
+       "servings": 1,
+       "hours": 1.08,
+       "per_serving": {
+        "nutrient": "protein",
+        "amount": 24,
+        "unit": "g"
+       },
+       "caffeine": null,
+       "orientative": null,
+       "contextual_target": null,
+       "applicability": {
+        "level": "direct",
+        "notes": []
+       },
+       "text": "1 porción (24 g)",
+       "policy_version": "p-2026-12-29",
+       "timing_plan": {
+        "version": 1,
+        "phase": "despues",
+        "session_minutes": 65,
+        "format": "discrete",
+        "optional": true,
+        "official_instruction": {
+         "text": "Dentro de aproximadamente 30 min de finalizar, según la página oficial de gama.",
+         "claim_key": "current-regoplus-post",
+         "basis": "manufacturer"
+        },
+        "reference": "session_end",
+        "mode": "after",
+        "servings": 1,
+        "window": {
+         "from_minute": 0,
+         "to_minute": 30,
+         "basis": "manufacturer"
+        },
+        "basis": "manufacturer",
+        "policies": [
+         "P7"
+        ],
+        "basis_note": "Ventana de la ficha oficial del producto (hasta ~30 min después de terminar); no es una ventana anabólica obligatoria.",
+        "first_intake_minute": null,
+        "last_intake_minute": null,
+        "interval_minutes": null,
+        "intakes": [],
+        "strategies": [],
+        "default_strategy": null,
+        "reminders": [],
+        "reminder_note": "Alternativa: se toma en lugar del principal; no se programan recordatorios."
+       }
+      }
+     },
+     {
+      "producto": 13,
+      "nombre": "SiS Protein Bars",
+      "usage_plan": {
+       "type": "servings",
+       "servings": 1,
+       "hours": 1.08,
+       "per_serving": {
+        "nutrient": "protein",
+        "amount": 20,
+        "unit": "g"
+       },
+       "caffeine": null,
+       "orientative": null,
+       "contextual_target": null,
+       "applicability": {
+        "level": "direct",
+        "notes": []
+       },
+       "text": "1 porción (20 g)",
+       "policy_version": "p-2026-12-29",
+       "timing_plan": {
+        "version": 1,
+        "phase": "despues",
+        "session_minutes": 65,
+        "format": "discrete",
+        "optional": true,
+        "official_instruction": null,
+        "reference": "session_end",
+        "mode": "after",
+        "servings": 1,
+        "window": {
+         "from_minute": 0,
+         "to_minute": 120,
+         "basis": "operational_policy"
+        },
+        "basis": "operational_policy",
+        "policies": [
+         "P7"
+        ],
+        "basis_note": "P7: después de terminar, orientativamente en las 2 h siguientes; el aviso 30 min después de terminar es un criterio del sistema, no una ventana obligatoria.",
+        "first_intake_minute": null,
+        "last_intake_minute": null,
+        "interval_minutes": null,
+        "intakes": [],
+        "strategies": [],
+        "default_strategy": null,
+        "reminders": [],
+        "reminder_note": "Alternativa: se toma en lugar del principal; no se programan recordatorios."
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "explicaciones": [
+   {
+    "producto": 25,
+    "origen": "llm",
+    "texto": "Este producto aporta carbohidratos, nutriente respaldado para el rendimiento en ejercicio de resistencia de alta intensidad superior a 60 min. La evidencia citada corresponde al ingrediente y a su formulación, no siendo una validación directa del producto comercial. Como contexto sobre los formatos de consumo, estudios comparativos muestran que las tasas de oxidación exógena son comparables entre diferentes formatos (como geles y bebidas) al consumir ingestas elevadas. Además, organismos oficiales señalan que en sesiones de duración moderada y alta intensidad se pueden emplear pequeñas cantid…"
+   },
+   {
+    "producto": 36,
+    "origen": "llm",
+    "texto": "Aporta sodio y líquidos para la hidratación. La evidencia disponible respalda la reposición de electrolitos en situaciones específicas como el ejercicio en condiciones de calor o ante pérdidas elevadas de sudor (empleando el nivel de sudoración declarado como indicador práctico). Esta información aplica al nutriente y al tipo de formulación, no constituyendo una prueba directa del producto específico, y su respaldo se considera contextual, menor e incierto. Se ofrece como un apoyo nutricional opcional."
+   },
+   {
+    "producto": 11,
+    "origen": "llm",
+    "texto": "Aporta proteína para la recuperación. La literatura científica indica que la ingesta proteica asociada al esfuerzo físico contribuye a la respuesta anabólica, con una flexibilidad en el momento de consumo que depende de la tolerancia individual y de la ingesta total diaria. Esta evidencia proviene de estudios sobre el nutriente y su formulación, no del producto en sí. Se plantea como un apoyo nutricional opcional, cuya inclusión puede cubrirse también mediante la alimentación habitual."
+   }
+  ],
+  "respaldo": [
+   {
+    "producto": 25,
+    "texto": "International society of sports nutrition position stand: nutrient timing (2017): Para ejercicio intenso y prolongado, ISSN recomienda aproximadamente 30–60 g de carbohidrato por hora durante la sesión. Es un apoyo opcional."
+   },
+   {
+    "producto": 36,
+    "texto": "AIS Sports Supplement Framework: Electrolyte Replacement Supplements (Group A) (s. f.): AIS respalda la reposición de electrolitos en situaciones específicas: preejercicio en calor/hiperhidratación, durante pérdidas altas o prolongadas de sudor y postejercicio para rehidratación tras déficits moderados-grandes. Es un apoyo opcional."
+   },
+   {
+    "producto": 11,
+    "texto": "International Society of Sports Nutrition Position Stand: protein and exercise (2017): La proteína ingerida antes o después del ejercicio puede contribuir a la respuesta anabólica; el timing óptimo es flexible y depende de tolerancia y de la ingesta total diaria. Es un apoyo opcional."
+   }
+  ]
+ },
+ {
+  "sesion": 49,
+  "formulario": {
+   "type": "cardio",
+   "intensity": "alta",
+   "durationMin": 90,
+   "weather": "soleado",
+   "sport_type": "ciclismo de montaña",
+   "notes": null
+  },
+  "normalizado": {
+   "type": "cardio",
+   "intensity": "alto",
+   "durationMin": 90,
+   "weather": "calido",
+   "sport_type": "ciclismo de montaña",
+   "notes": null
+  },
+  "politicas": "p-2026-12-29",
+  "modo_gemini": "llm",
+  "error_proveedor": null,
+  "latencia_ms": 2812,
+  "plan_identico_con_y_sin_gemini": true,
+  "notas_sesion": [],
+  "cafeina": null,
+  "decisiones": [
+   {
+    "slot": "antes|protein_support",
+    "reason": "P1: proteína no ofrecida en la fase \"antes\" para esta sesión"
+   }
+  ],
+  "fases_omitidas": [
+   {
+    "timing": "antes",
+    "reason": "Había opciones con evidencia, pero no se recomiendan: P1: proteína no ofrecida en la fase \"antes\" para esta sesión."
+   },
+   {
+    "timing": "diario",
+    "reason": "Ningún claim revisado justifica un uso diario para los productos candidatos (no se infiere de la categoría)."
+   }
+  ],
+  "rechazadas": [],
+  "plan": [
+   {
+    "producto": 25,
+    "nombre": "BETA Fuel 40g Gel Orange",
+    "fase": "durante",
+    "funcion": "fueling",
+    "opcional": false,
+    "cantidad": "2 porción(es) en la sesión (≈53 g/h en promedio)",
+    "instrucciones": "2 porción(es) de este producto en la sesión (total 80 g, ≈53 g/h en promedio); cuándo: 2 tomas, aprox. en los min 25 y 70; una cada 45 min (momentos orientativos, criterio del sistema P5); según la ficha oficial: 1–3 geles por hora",
+    "objetivo": {
+     "nutrient": "carbohydrate",
+     "type": "range",
+     "min": 30,
+     "max": 60,
+     "unit": "g/h",
+     "tier": "principal",
+     "upper_orientative": null,
+     "contextual_min": null,
+     "contextual_max": null
+    },
+    "usage_plan": {
+     "type": "rate",
+     "servings_per_hour_min": 1.33,
+     "servings_per_hour_max": 1.33,
+     "interval_minutes_min": 45,
+     "interval_minutes_max": 45,
+     "achievable": {
+      "min": 32,
+      "max": 60,
+      "unit": "g/h"
+     },
+     "repeat_same_product": true,
+     "hours": 1.5,
+     "per_serving": {
+      "nutrient": "carbohydrate",
+      "amount": 40,
+      "unit": "g"
+     },
+     "caffeine": null,
+     "orientative": null,
+     "contextual_target": null,
+     "applicability": {
+      "level": "direct",
+      "notes": []
+     },
+     "text": "2 porción(es) en la sesión (≈53 g/h en promedio)",
+     "policy_version": "p-2026-12-29",
+     "policy_notes": [],
+     "optional": false,
+     "discrete": {
+      "viable": true,
+      "target_type": "range",
+      "servings_min": 2,
+      "servings_max": 2,
+      "total_g_min": 80,
+      "total_g_max": 80,
+      "avg_g_per_hour_min": 53,
+      "avg_g_per_hour_max": 53,
+      "servings_per_hour_min": 1.33,
+      "servings_per_hour_max": 1.33,
+      "interval_minutes_min": 45,
+      "interval_minutes_max": 45,
+      "complements": []
+     },
+     "timing_plan": {
+      "version": 1,
+      "phase": "durante",
+      "session_minutes": 90,
+      "format": "discrete",
+      "optional": false,
+      "reference": "session_start",
+      "mode": "distributed",
+      "servings": 2,
+      "first_intake_minute": 25,
+      "last_intake_minute": 70,
+      "interval_minutes": 45,
+      "interval_approx_minutes": null,
+      "intakes": [
+       {
+        "minute": 25,
+        "reminder_minute": 25,
+        "window": {
+         "from_minute": 10,
+         "to_minute": 40
+        },
+        "mode": "intake",
+        "product_id": 25
+       },
+       {
+        "minute": 70,
+        "reminder_minute": 70,
+        "window": {
+         "from_minute": 55,
+         "to_minute": 80
+        },
+        "mode": "intake",
+        "product_id": 25
+       }
+      ],
+      "window": {
+       "from_minute": 10,
+       "to_minute": 80,
+       "basis": "operational_policy"
+      },
+      "basis": "operational_policy",
+      "policies": [
+       "P5"
+      ],
+      "basis_note": "P5: los minutos de cada toma son una distribución práctica del sistema (tomas repartidas a lo largo de la sesión); la evidencia fija la cantidad, no el minuto.",
+      "strategies": [
+       {
+        "id": "minimum",
+        "label": "Plan mínimo para el objetivo",
+        "kind": "minimum",
+        "includes_optional": false,
+        "servings": 2,
+        "products": [
+         {
+          "product_id": 25,
+          "product_name": "BETA Fuel 40g Gel Orange",
+          "servings": 2,
+          "carbohydrate_g": 80,
+          "caffeine_mg": 0
+         }
+        ],
+        "total_carbohydrate_g": 80,
+        "caffeine_mg": 0,
+        "caffeine_mg_per_kg": 0,
+        "intakes": [
+         {
+          "minute": 25,
+          "reminder_minute": 25,
+          "window": {
+           "from_minute": 10,
+           "to_minute": 40
+          },
+          "mode": "intake",
+          "product_id": 25
+         },
+         {
+          "minute": 70,
+          "reminder_minute": 70,
+          "window": {
+           "from_minute": 55,
+           "to_minute": 80
+          },
+          "mode": "intake",
+          "product_id": 25
+         }
+        ],
+        "first_intake_minute": 25,
+        "last_intake_minute": 70,
+        "interval_minutes": 45,
+        "interval_approx_minutes": null,
+        "window": {
+         "from_minute": 10,
+         "to_minute": 80
+        },
+        "basis": "operational_policy",
+        "rounding": "5min",
+        "constraints": [],
+        "reminders": true
+       }
+      ],
+      "default_strategy": "minimum",
+      "reminders": [
+       {
+        "reference": "session_start",
+        "minute": 25,
+        "kind": "intake",
+        "label": "Toma 1 de 2"
+       },
+       {
+        "reference": "session_start",
+        "minute": 70,
+        "kind": "intake",
+        "label": "Toma 2 de 2"
+       }
+      ],
+      "reminder_note": null
+     }
+    },
+    "alternativas": [
+     {
+      "producto": 17,
+      "nombre": "BETA FUEL 80 Dual Source Energy Drink",
+      "usage_plan": {
+       "type": "rate",
+       "servings_per_hour_min": 0.67,
+       "servings_per_hour_max": 0.67,
+       "interval_minutes_min": null,
+       "interval_minutes_max": null,
+       "achievable": {
+        "min": 32,
+        "max": 56,
+        "unit": "g/h"
+       },
+       "repeat_same_product": true,
+       "hours": 1.5,
+       "per_serving": {
+        "nutrient": "carbohydrate",
+        "amount": 80,
+        "unit": "g"
+       },
+       "caffeine": null,
+       "orientative": null,
+       "contextual_target": null,
+       "applicability": {
+        "level": "direct",
+        "notes": []
+       },
+       "text": "1 porción(es) en la sesión (≈53 g/h en promedio)",
+       "policy_version": "p-2026-12-29",
+       "discrete": {
+        "viable": true,
+        "target_type": "range",
+        "servings_min": 1,
+        "servings_max": 1,
+        "total_g_min": 80,
+        "total_g_max": 80,
+        "avg_g_per_hour_min": 53,
+        "avg_g_per_hour_max": 53,
+        "servings_per_hour_min": 0.67,
+        "servings_per_hour_max": 0.67,
+        "interval_minutes_min": null,
+        "interval_minutes_max": null,
+        "complements": []
+       },
+       "timing_plan": {
+        "version": 1,
+        "phase": "durante",
+        "session_minutes": 90,
+        "format": "progressive_drink",
+        "optional": false,
+        "reference": "session_start",
+        "mode": "progressive",
+        "servings": 1,
+        "first_intake_minute": null,
+        "last_intake_minute": null,
+        "interval_minutes": null,
+        "interval_approx_minutes": null,
+        "intakes": [
+         {
+          "minute": null,
+          "reminder_minute": 5,
+          "window": {
+           "from_minute": 5,
+           "to_minute": 80
+          },
+          "mode": "progressive",
+          "product_id": 17
+         }
+        ],
+        "window": {
+         "from_minute": 5,
+         "to_minute": 80,
+         "basis": "operational_policy"
+        },
+        "basis": "operational_policy",
+        "policies": [
+         "P5"
+        ],
+        "basis_note": "P5: los minutos de cada toma son una distribución práctica del sistema (tomas repartidas a lo largo de la sesión); la evidencia fija la cantidad, no el minuto.",
+        "strategies": [
+         {
+          "id": "minimum",
+          "label": "Plan mínimo para el objetivo",
+          "kind": "minimum",
+          "includes_optional": false,
+          "servings": 1,
+          "products": [
+           {
+            "product_id": 17,
+            "product_name": "BETA FUEL 80 Dual Source Energy Drink",
+            "servings": 1,
+            "carbohydrate_g": 80,
+            "caffeine_mg": 0
+           }
+          ],
+          "total_carbohydrate_g": 80,
+          "caffeine_mg": 0,
+          "caffeine_mg_per_kg": 0,
+          "intakes": [
+           {
+            "minute": null,
+            "reminder_minute": 5,
+            "window": {
+             "from_minute": 5,
+             "to_minute": 80
+            },
+            "mode": "progressive",
+            "product_id": 17
+           }
+          ],
+          "first_intake_minute": null,
+          "last_intake_minute": null,
+          "interval_minutes": null,
+          "interval_approx_minutes": null,
+          "window": {
+           "from_minute": 5,
+           "to_minute": 80
+          },
+          "basis": "operational_policy",
+          "rounding": "minute",
+          "constraints": [],
+          "reminders": false
+         }
+        ],
+        "default_strategy": "minimum",
+        "reminders": [],
+        "reminder_note": "Alternativa: se toma en lugar del principal; no se programan recordatorios."
+       }
+      }
+     }
+    ]
+   },
+   {
+    "producto": 36,
+    "nombre": "HYDRO Tablet Berry",
+    "fase": "durante",
+    "funcion": "hydration",
+    "opcional": true,
+    "cantidad": "1 porción (500 ml, ≈690 mg/L de sodio; rango respaldado 500–700 mg/L)",
+    "instrucciones": "1 porción (opcional); se prepara en 500 ml (volumen de preparación de una porción, no tus necesidades totales de hidratación); cuándo: durante el ejercicio, de forma flexible según tu tolerancia; sin horario ni plazo para terminar la porción (criterio del sistema P8)",
+    "objetivo": {
+     "nutrient": "sodium",
+     "type": "derived",
+     "min": 500,
+     "max": 700,
+     "unit": "mg/L",
+     "tier": "contextual",
+     "upper_orientative": null,
+     "contextual_min": null,
+     "contextual_max": null
+    },
+    "usage_plan": {
+     "type": "servings",
+     "servings": 1,
+     "concentration_mg_per_l": 690,
+     "hours": 1.5,
+     "per_serving": {
+      "nutrient": "sodium",
+      "amount": 345,
+      "unit": "mg"
+     },
+     "caffeine": null,
+     "orientative": null,
+     "contextual_target": null,
+     "applicability": {
+      "level": "direct",
+      "notes": []
+     },
+     "text": "1 porción (500 ml, ≈690 mg/L de sodio; rango respaldado 500–700 mg/L)",
+     "policy_version": "p-2026-12-29",
+     "preparation": {
+      "volume_ml": 500,
+      "note": "Los 500 ml corresponden al volumen de preparación de una porción de este producto y no representan tus necesidades totales de hidratación durante el entrenamiento.",
+      "needs_note": "El volumen que necesitas depende de tus pérdidas individuales de sudor, el ambiente, la duración y tu tolerancia.",
+      "basis": "operational_policy"
+     },
+     "policy_notes": [
+      "P8: apoyo de hidratación opcional; la evidencia lo respalda según el ambiente o la sudoración, no como una necesidad demostrada para ti. La app no mide tus pérdidas de sudor."
+     ],
+     "optional": true,
+     "timing_plan": {
+      "version": 1,
+      "phase": "durante",
+      "session_minutes": 90,
+      "format": "progressive_drink",
+      "optional": true,
+      "reference": "session_start",
+      "mode": "flexible",
+      "servings": 1,
+      "window": null,
+      "basis": "operational_policy",
+      "policies": [
+       "P8"
+      ],
+      "basis_note": "P8: consumo flexible durante el ejercicio, sin horario ni plazo para terminar la porción. Ni la evidencia ni la ficha oficial revisadas fijan una pauta.",
+      "first_intake_minute": null,
+      "last_intake_minute": null,
+      "interval_minutes": null,
+      "intakes": [],
+      "strategies": [],
+      "default_strategy": null,
+      "reminders": [],
+      "reminder_note": "Apoyo opcional: no se programan recordatorios automáticos mientras no elijas esta opción."
+     }
+    },
+    "alternativas": []
+   },
+   {
+    "producto": 11,
+    "nombre": "REGO Rapid Recovery",
+    "fase": "despues",
+    "funcion": "protein_support",
+    "opcional": true,
+    "cantidad": "1 porción (20 g)",
+    "instrucciones": "1 porción (opcional); cuándo: después de terminar, dentro de ~30 min según la ficha oficial",
+    "objetivo": {
+     "nutrient": "protein",
+     "type": "derived",
+     "min": 20,
+     "max": 40,
+     "unit": "g",
+     "tier": "principal",
+     "upper_orientative": null,
+     "contextual_min": null,
+     "contextual_max": null
+    },
+    "usage_plan": {
+     "type": "servings",
+     "servings": 1,
+     "hours": 1.5,
+     "per_serving": {
+      "nutrient": "protein",
+      "amount": 20,
+      "unit": "g"
+     },
+     "caffeine": null,
+     "orientative": null,
+     "contextual_target": null,
+     "applicability": {
+      "level": "direct",
+      "notes": []
+     },
+     "text": "1 porción (20 g)",
+     "policy_version": "p-2026-12-29",
+     "policy_notes": [
+      "P1: una sola toma proteica por sesión, preferentemente después del ejercicio.",
+      "La evidencia prioriza la ingesta proteica diaria total; esta toma puede cubrirse también con alimentos.",
+      "Apoyo nutricional opcional: no conocemos tu alimentación diaria, así que no es una necesidad demostrada para ti."
+     ],
+     "optional": true,
+     "timing_plan": {
+      "version": 1,
+      "phase": "despues",
+      "session_minutes": 90,
+      "format": "discrete",
+      "optional": true,
+      "official_instruction": {
+       "text": "Inmediatamente después; otras páginas oficiales de SiS mencionan dentro de ~30 min.",
+       "claim_key": "current-rego-post",
+       "basis": "manufacturer"
+      },
+      "reference": "session_end",
+      "mode": "after",
+      "servings": 1,
+      "window": {
+       "from_minute": 0,
+       "to_minute": 30,
+       "basis": "manufacturer"
+      },
+      "basis": "manufacturer",
+      "policies": [
+       "P7"
+      ],
+      "basis_note": "Ventana de la ficha oficial del producto (hasta ~30 min después de terminar); no es una ventana anabólica obligatoria.",
+      "first_intake_minute": null,
+      "last_intake_minute": null,
+      "interval_minutes": null,
+      "intakes": [],
+      "strategies": [],
+      "default_strategy": null,
+      "reminders": [],
+      "reminder_note": "Apoyo opcional: no se programan recordatorios automáticos mientras no elijas esta opción."
+     }
+    },
+    "alternativas": [
+     {
+      "producto": 12,
+      "nombre": "REGO Rapid Recovery+",
+      "usage_plan": {
+       "type": "servings",
+       "servings": 1,
+       "hours": 1.5,
+       "per_serving": {
+        "nutrient": "protein",
+        "amount": 24,
+        "unit": "g"
+       },
+       "caffeine": null,
+       "orientative": null,
+       "contextual_target": null,
+       "applicability": {
+        "level": "direct",
+        "notes": []
+       },
+       "text": "1 porción (24 g)",
+       "policy_version": "p-2026-12-29",
+       "timing_plan": {
+        "version": 1,
+        "phase": "despues",
+        "session_minutes": 90,
+        "format": "discrete",
+        "optional": true,
+        "official_instruction": {
+         "text": "Dentro de aproximadamente 30 min de finalizar, según la página oficial de gama.",
+         "claim_key": "current-regoplus-post",
+         "basis": "manufacturer"
+        },
+        "reference": "session_end",
+        "mode": "after",
+        "servings": 1,
+        "window": {
+         "from_minute": 0,
+         "to_minute": 30,
+         "basis": "manufacturer"
+        },
+        "basis": "manufacturer",
+        "policies": [
+         "P7"
+        ],
+        "basis_note": "Ventana de la ficha oficial del producto (hasta ~30 min después de terminar); no es una ventana anabólica obligatoria.",
+        "first_intake_minute": null,
+        "last_intake_minute": null,
+        "interval_minutes": null,
+        "intakes": [],
+        "strategies": [],
+        "default_strategy": null,
+        "reminders": [],
+        "reminder_note": "Alternativa: se toma en lugar del principal; no se programan recordatorios."
+       }
+      }
+     },
+     {
+      "producto": 13,
+      "nombre": "SiS Protein Bars",
+      "usage_plan": {
+       "type": "servings",
+       "servings": 1,
+       "hours": 1.5,
+       "per_serving": {
+        "nutrient": "protein",
+        "amount": 20,
+        "unit": "g"
+       },
+       "caffeine": null,
+       "orientative": null,
+       "contextual_target": null,
+       "applicability": {
+        "level": "direct",
+        "notes": []
+       },
+       "text": "1 porción (20 g)",
+       "policy_version": "p-2026-12-29",
+       "timing_plan": {
+        "version": 1,
+        "phase": "despues",
+        "session_minutes": 90,
+        "format": "discrete",
+        "optional": true,
+        "official_instruction": null,
+        "reference": "session_end",
+        "mode": "after",
+        "servings": 1,
+        "window": {
+         "from_minute": 0,
+         "to_minute": 120,
+         "basis": "operational_policy"
+        },
+        "basis": "operational_policy",
+        "policies": [
+         "P7"
+        ],
+        "basis_note": "P7: después de terminar, orientativamente en las 2 h siguientes; el aviso 30 min después de terminar es un criterio del sistema, no una ventana obligatoria.",
+        "first_intake_minute": null,
+        "last_intake_minute": null,
+        "interval_minutes": null,
+        "intakes": [],
+        "strategies": [],
+        "default_strategy": null,
+        "reminders": [],
+        "reminder_note": "Alternativa: se toma en lugar del principal; no se programan recordatorios."
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "explicaciones": [
+   {
+    "producto": 25,
+    "origen": "llm",
+    "texto": "Este producto aporta carbohidratos como combustible durante la sesión de resistencia, apoyado por directrices de organizaciones como el AIS y la ISSN para ejercicio de 1 a 2.5 horas. La evidencia disponible corresponde a los ingredientes y formulaciones analizadas, no al producto comercial específico. Asimismo, estudios sobre formulaciones de maltodextrina y fructosa indican que diferentes formatos de consumo (como geles o bebidas) muestran oxidaciones comparables, lo cual se presenta como contexto y no invalida la utilidad del nutriente. Forma parte de la estrategia principal del recomendado…"
+   },
+   {
+    "producto": 36,
+    "origen": "llm",
+    "texto": "Este producto actúa como apoyo nutricional opcional para la reposición de electrolitos y líquidos. Las directrices del AIS respaldan el uso de sodio y líquidos en situaciones específicas como el ejercicio en ambientes calurosos o con niveles elevados de sudoración. Esta evidencia aplica al ingrediente y se fundamenta en un respaldo contextual de menor certeza, sin constituir una necesidad demostrada para ti, ya que la aplicación no mide tus pérdidas reales de sudor."
+   },
+   {
+    "producto": 11,
+    "origen": "llm",
+    "texto": "Este producto se presenta como un apoyo nutricional opcional enfocado en el aporte de proteínas. Las directrices de la ISSN señalan que la ingesta proteica en torno al ejercicio puede contribuir a la respuesta anabólica, siendo el momento de consumo flexible y dependiente de la ingesta diaria total y de la tolerancia personal. La evidencia respalda al nutriente y a la formulación, no al producto comercial de forma directa, y la ingesta puede cubrirse igualmente mediante alimentos convencionales."
+   }
+  ],
+  "respaldo": [
+   {
+    "producto": 25,
+    "texto": "AIS Sports Supplement Framework: Sports Drinks (Group A) (s. f.): Para ejercicio de resistencia de 1–2.5 h, AIS sitúa el objetivo de carbohidratos durante el ejercicio en 30–60 g/h."
+   },
+   {
+    "producto": 36,
+    "texto": "AIS Sports Supplement Framework: Electrolyte Replacement Supplements (Group A) (s. f.): AIS respalda la reposición de electrolitos en situaciones específicas: preejercicio en calor/hiperhidratación, durante pérdidas altas o prolongadas de sudor y postejercicio para rehidratación tras déficits moderados-grandes. Es un apoyo opcional."
+   },
+   {
+    "producto": 11,
+    "texto": "International Society of Sports Nutrition Position Stand: protein and exercise (2017): La proteína ingerida antes o después del ejercicio puede contribuir a la respuesta anabólica; el timing óptimo es flexible y depende de tolerancia y de la ingesta total diaria. Es un apoyo opcional."
+   }
+  ]
+ },
+ {
+  "sesion": 50,
+  "formulario": {
+   "type": "cardio",
+   "intensity": "baja",
+   "durationMin": 120,
+   "weather": "soleado",
+   "sport_type": "ciclismo de ruta",
+   "notes": null
+  },
+  "normalizado": {
+   "type": "cardio",
+   "intensity": "bajo",
+   "durationMin": 120,
+   "weather": "calido",
+   "sport_type": "ciclismo de ruta",
+   "notes": null
+  },
+  "politicas": "p-2026-12-29",
+  "modo_gemini": "llm",
+  "error_proveedor": null,
+  "latencia_ms": 2291,
+  "plan_identico_con_y_sin_gemini": true,
+  "notas_sesion": [],
+  "cafeina": null,
+  "decisiones": [
+   {
+    "slot": "antes|protein_support",
+    "reason": "P1: sesión de intensidad baja, sin objetivo muscular o de recuperación: no se ofrece proteína"
+   },
+   {
+    "slot": "despues|protein_support",
+    "reason": "P1: sesión de intensidad baja, sin objetivo muscular o de recuperación: no se ofrece proteína"
+   }
+  ],
+  "fases_omitidas": [
+   {
+    "timing": "antes",
+    "reason": "Había opciones con evidencia, pero no se recomiendan: P1: sesión de intensidad baja, sin objetivo muscular o de recuperación: no se ofrece proteína."
+   },
+   {
+    "timing": "despues",
+    "reason": "Había opciones con evidencia, pero no se recomiendan: P1: sesión de intensidad baja, sin objetivo muscular o de recuperación: no se ofrece proteína."
+   },
+   {
+    "timing": "diario",
+    "reason": "Ningún claim revisado justifica un uso diario para los productos candidatos (no se infiere de la categoría)."
+   }
+  ],
+  "rechazadas": [],
+  "plan": [
+   {
+    "producto": 25,
+    "nombre": "BETA Fuel 40g Gel Orange",
+    "fase": "durante",
+    "funcion": "fueling",
+    "opcional": false,
+    "cantidad": "2–3 porción(es) en la sesión (≈40–60 g/h en promedio)",
+    "instrucciones": "2–3 porción(es) de este producto en la sesión (total 80–120 g, ≈40–60 g/h en promedio); cuándo: 2 tomas, aprox. en los min 30 y 90; una cada 60 min (momentos orientativos, criterio del sistema P5); según la ficha oficial: 1–3 geles por hora",
+    "objetivo": {
+     "nutrient": "carbohydrate",
+     "type": "range",
+     "min": 30,
+     "max": 60,
+     "unit": "g/h",
+     "tier": "principal",
+     "upper_orientative": null,
+     "contextual_min": null,
+     "contextual_max": null
+    },
+    "usage_plan": {
+     "type": "rate",
+     "servings_per_hour_min": 1,
+     "servings_per_hour_max": 1.5,
+     "interval_minutes_min": 40,
+     "interval_minutes_max": 60,
+     "achievable": {
+      "min": 32,
+      "max": 60,
+      "unit": "g/h"
+     },
+     "repeat_same_product": true,
+     "hours": 2,
+     "per_serving": {
+      "nutrient": "carbohydrate",
+      "amount": 40,
+      "unit": "g"
+     },
+     "caffeine": null,
+     "orientative": null,
+     "contextual_target": null,
+     "applicability": {
+      "level": "direct",
+      "notes": []
+     },
+     "text": "2–3 porción(es) en la sesión (≈40–60 g/h en promedio)",
+     "policy_version": "p-2026-12-29",
+     "policy_notes": [],
+     "optional": false,
+     "discrete": {
+      "viable": true,
+      "target_type": "range",
+      "servings_min": 2,
+      "servings_max": 3,
+      "total_g_min": 80,
+      "total_g_max": 120,
+      "avg_g_per_hour_min": 40,
+      "avg_g_per_hour_max": 60,
+      "servings_per_hour_min": 1,
+      "servings_per_hour_max": 1.5,
+      "interval_minutes_min": 40,
+      "interval_minutes_max": 60,
+      "complements": []
+     },
+     "timing_plan": {
+      "version": 1,
+      "phase": "durante",
+      "session_minutes": 120,
+      "format": "discrete",
+      "optional": false,
+      "reference": "session_start",
+      "mode": "distributed",
+      "servings": 2,
+      "first_intake_minute": 30,
+      "last_intake_minute": 90,
+      "interval_minutes": 60,
+      "interval_approx_minutes": null,
+      "intakes": [
+       {
+        "minute": 30,
+        "reminder_minute": 30,
+        "window": {
+         "from_minute": 15,
+         "to_minute": 45
+        },
+        "mode": "intake",
+        "product_id": 25
+       },
+       {
+        "minute": 90,
+        "reminder_minute": 90,
+        "window": {
+         "from_minute": 75,
+         "to_minute": 105
+        },
+        "mode": "intake",
+        "product_id": 25
+       }
+      ],
+      "window": {
+       "from_minute": 15,
+       "to_minute": 105,
+       "basis": "operational_policy"
+      },
+      "basis": "operational_policy",
+      "policies": [
+       "P5"
+      ],
+      "basis_note": "P5: los minutos de cada toma son una distribución práctica del sistema (tomas repartidas a lo largo de la sesión); la evidencia fija la cantidad, no el minuto.",
+      "strategies": [
+       {
+        "id": "minimum",
+        "label": "Plan mínimo para el objetivo",
+        "kind": "minimum",
+        "includes_optional": false,
+        "servings": 2,
+        "products": [
+         {
+          "product_id": 25,
+          "product_name": "BETA Fuel 40g Gel Orange",
+          "servings": 2,
+          "carbohydrate_g": 80,
+          "caffeine_mg": 0
+         }
+        ],
+        "total_carbohydrate_g": 80,
+        "caffeine_mg": 0,
+        "caffeine_mg_per_kg": 0,
+        "intakes": [
+         {
+          "minute": 30,
+          "reminder_minute": 30,
+          "window": {
+           "from_minute": 15,
+           "to_minute": 45
+          },
+          "mode": "intake",
+          "product_id": 25
+         },
+         {
+          "minute": 90,
+          "reminder_minute": 90,
+          "window": {
+           "from_minute": 75,
+           "to_minute": 105
+          },
+          "mode": "intake",
+          "product_id": 25
+         }
+        ],
+        "first_intake_minute": 30,
+        "last_intake_minute": 90,
+        "interval_minutes": 60,
+        "interval_approx_minutes": null,
+        "window": {
+         "from_minute": 15,
+         "to_minute": 105
+        },
+        "basis": "operational_policy",
+        "rounding": "5min",
+        "constraints": [],
+        "reminders": true
+       },
+       {
+        "id": "maximum",
+        "label": "Plan de mayor ingesta (dentro del objetivo)",
+        "kind": "maximum",
+        "includes_optional": false,
+        "servings": 3,
+        "products": [
+         {
+          "product_id": 25,
+          "product_name": "BETA Fuel 40g Gel Orange",
+          "servings": 3,
+          "carbohydrate_g": 120,
+          "caffeine_mg": 0
+         }
+        ],
+        "total_carbohydrate_g": 120,
+        "caffeine_mg": 0,
+        "caffeine_mg_per_kg": 0,
+        "intakes": [
+         {
+          "minute": 20,
+          "reminder_minute": 20,
+          "window": {
+           "from_minute": 5,
+           "to_minute": 35
+          },
+          "mode": "intake",
+          "product_id": 25
+         },
+         {
+          "minute": 60,
+          "reminder_minute": 60,
+          "window": {
+           "from_minute": 45,
+           "to_minute": 75
+          },
+          "mode": "intake",
+          "product_id": 25
+         },
+         {
+          "minute": 100,
+          "reminder_minute": 100,
+          "window": {
+           "from_minute": 85,
+           "to_minute": 110
+          },
+          "mode": "intake",
+          "product_id": 25
+         }
+        ],
+        "first_intake_minute": 20,
+        "last_intake_minute": 100,
+        "interval_minutes": 40,
+        "interval_approx_minutes": null,
+        "window": {
+         "from_minute": 5,
+         "to_minute": 110
+        },
+        "basis": "operational_policy",
+        "rounding": "5min",
+        "constraints": [],
+        "reminders": false
+       }
+      ],
+      "default_strategy": "minimum",
+      "reminders": [
+       {
+        "reference": "session_start",
+        "minute": 30,
+        "kind": "intake",
+        "label": "Toma 1 de 2"
+       },
+       {
+        "reference": "session_start",
+        "minute": 90,
+        "kind": "intake",
+        "label": "Toma 2 de 2"
+       }
+      ],
+      "reminder_note": null
+     }
+    },
+    "alternativas": [
+     {
+      "producto": 17,
+      "nombre": "BETA FUEL 80 Dual Source Energy Drink",
+      "usage_plan": {
+       "type": "rate",
+       "servings_per_hour_min": 0.5,
+       "servings_per_hour_max": 0.5,
+       "interval_minutes_min": null,
+       "interval_minutes_max": null,
+       "achievable": {
+        "min": 32,
+        "max": 56,
+        "unit": "g/h"
+       },
+       "repeat_same_product": true,
+       "hours": 2,
+       "per_serving": {
+        "nutrient": "carbohydrate",
+        "amount": 80,
+        "unit": "g"
+       },
+       "caffeine": null,
+       "orientative": null,
+       "contextual_target": null,
+       "applicability": {
+        "level": "direct",
+        "notes": []
+       },
+       "text": "1 porción(es) en la sesión (≈40 g/h en promedio)",
+       "policy_version": "p-2026-12-29",
+       "discrete": {
+        "viable": true,
+        "target_type": "range",
+        "servings_min": 1,
+        "servings_max": 1,
+        "total_g_min": 80,
+        "total_g_max": 80,
+        "avg_g_per_hour_min": 40,
+        "avg_g_per_hour_max": 40,
+        "servings_per_hour_min": 0.5,
+        "servings_per_hour_max": 0.5,
+        "interval_minutes_min": null,
+        "interval_minutes_max": null,
+        "complements": []
+       },
+       "timing_plan": {
+        "version": 1,
+        "phase": "durante",
+        "session_minutes": 120,
+        "format": "progressive_drink",
+        "optional": false,
+        "reference": "session_start",
+        "mode": "progressive",
+        "servings": 1,
+        "first_intake_minute": null,
+        "last_intake_minute": null,
+        "interval_minutes": null,
+        "interval_approx_minutes": null,
+        "intakes": [
+         {
+          "minute": null,
+          "reminder_minute": 5,
+          "window": {
+           "from_minute": 5,
+           "to_minute": 110
+          },
+          "mode": "progressive",
+          "product_id": 17
+         }
+        ],
+        "window": {
+         "from_minute": 5,
+         "to_minute": 110,
+         "basis": "operational_policy"
+        },
+        "basis": "operational_policy",
+        "policies": [
+         "P5"
+        ],
+        "basis_note": "P5: los minutos de cada toma son una distribución práctica del sistema (tomas repartidas a lo largo de la sesión); la evidencia fija la cantidad, no el minuto.",
+        "strategies": [
+         {
+          "id": "minimum",
+          "label": "Plan mínimo para el objetivo",
+          "kind": "minimum",
+          "includes_optional": false,
+          "servings": 1,
+          "products": [
+           {
+            "product_id": 17,
+            "product_name": "BETA FUEL 80 Dual Source Energy Drink",
+            "servings": 1,
+            "carbohydrate_g": 80,
+            "caffeine_mg": 0
+           }
+          ],
+          "total_carbohydrate_g": 80,
+          "caffeine_mg": 0,
+          "caffeine_mg_per_kg": 0,
+          "intakes": [
+           {
+            "minute": null,
+            "reminder_minute": 5,
+            "window": {
+             "from_minute": 5,
+             "to_minute": 110
+            },
+            "mode": "progressive",
+            "product_id": 17
+           }
+          ],
+          "first_intake_minute": null,
+          "last_intake_minute": null,
+          "interval_minutes": null,
+          "interval_approx_minutes": null,
+          "window": {
+           "from_minute": 5,
+           "to_minute": 110
+          },
+          "basis": "operational_policy",
+          "rounding": "minute",
+          "constraints": [],
+          "reminders": false
+         }
+        ],
+        "default_strategy": "minimum",
+        "reminders": [],
+        "reminder_note": "Alternativa: se toma en lugar del principal; no se programan recordatorios."
+       }
+      }
+     }
+    ]
+   },
+   {
+    "producto": 36,
+    "nombre": "HYDRO Tablet Berry",
+    "fase": "durante",
+    "funcion": "hydration",
+    "opcional": true,
+    "cantidad": "1 porción (500 ml, ≈690 mg/L de sodio; rango respaldado 500–700 mg/L)",
+    "instrucciones": "1 porción (opcional); se prepara en 500 ml (volumen de preparación de una porción, no tus necesidades totales de hidratación); cuándo: durante el ejercicio, de forma flexible según tu tolerancia; sin horario ni plazo para terminar la porción (criterio del sistema P8)",
+    "objetivo": {
+     "nutrient": "sodium",
+     "type": "derived",
+     "min": 500,
+     "max": 700,
+     "unit": "mg/L",
+     "tier": "contextual",
+     "upper_orientative": null,
+     "contextual_min": null,
+     "contextual_max": null
+    },
+    "usage_plan": {
+     "type": "servings",
+     "servings": 1,
+     "concentration_mg_per_l": 690,
+     "hours": 2,
+     "per_serving": {
+      "nutrient": "sodium",
+      "amount": 345,
+      "unit": "mg"
+     },
+     "caffeine": null,
+     "orientative": null,
+     "contextual_target": null,
+     "applicability": {
+      "level": "direct",
+      "notes": []
+     },
+     "text": "1 porción (500 ml, ≈690 mg/L de sodio; rango respaldado 500–700 mg/L)",
+     "policy_version": "p-2026-12-29",
+     "preparation": {
+      "volume_ml": 500,
+      "note": "Los 500 ml corresponden al volumen de preparación de una porción de este producto y no representan tus necesidades totales de hidratación durante el entrenamiento.",
+      "needs_note": "El volumen que necesitas depende de tus pérdidas individuales de sudor, el ambiente, la duración y tu tolerancia.",
+      "basis": "operational_policy"
+     },
+     "policy_notes": [
+      "P8: apoyo de hidratación opcional; la evidencia lo respalda según el ambiente o la sudoración, no como una necesidad demostrada para ti. La app no mide tus pérdidas de sudor."
+     ],
+     "optional": true,
+     "timing_plan": {
+      "version": 1,
+      "phase": "durante",
+      "session_minutes": 120,
+      "format": "progressive_drink",
+      "optional": true,
+      "reference": "session_start",
+      "mode": "flexible",
+      "servings": 1,
+      "window": null,
+      "basis": "operational_policy",
+      "policies": [
+       "P8"
+      ],
+      "basis_note": "P8: consumo flexible durante el ejercicio, sin horario ni plazo para terminar la porción. Ni la evidencia ni la ficha oficial revisadas fijan una pauta.",
+      "first_intake_minute": null,
+      "last_intake_minute": null,
+      "interval_minutes": null,
+      "intakes": [],
+      "strategies": [],
+      "default_strategy": null,
+      "reminders": [],
+      "reminder_note": "Apoyo opcional: no se programan recordatorios automáticos mientras no elijas esta opción."
+     }
+    },
+    "alternativas": []
+   }
+  ],
+  "explicaciones": [
+   {
+    "producto": 25,
+    "origen": "llm",
+    "texto": "La evidencia disponible corresponde al ingrediente o la formulación, no a este producto específico. Las guías del AIS señalan que para ejercicios de resistencia de duración moderada, el aporte de carbohidratos apoya el rendimiento según el contexto del ejercicio C1, C2. Asimismo, las revisiones especializadas sitúan el objetivo habitual en rangos orientativos para eventos de esta duración C4. Respecto a la formulación de carbohidratos, los estudios comparativos indican que las tasas de oxidación exógena y la capacidad de ejercicio son comparables entre diferentes formatos de consumo (como gel…"
+   },
+   {
+    "producto": 36,
+    "origen": "llm",
+    "texto": "Este producto se presenta como un apoyo nutricional opcional y un complemento opcional, respaldado según el ambiente o la sudoración, y no como una necesidad demostrada para ti. La evidencia disponible corresponde al ingrediente o la formulación, no al producto específico, y cuenta con un respaldo contextual menor e incierto. Las pautas oficiales respaldan la reposición de electrolitos en situaciones específicas como el ejercicio en condiciones de calor o ante pérdidas elevadas de sudor C7."
+   }
+  ],
+  "respaldo": [
+   {
+    "producto": 25,
+    "texto": "AIS Sports Supplement Framework: Sports Drinks (Group A) (s. f.): Para ejercicio de resistencia de 1–2.5 h, AIS sitúa el objetivo de carbohidratos durante el ejercicio en 30–60 g/h."
+   },
+   {
+    "producto": 36,
+    "texto": "AIS Sports Supplement Framework: Electrolyte Replacement Supplements (Group A) (s. f.): AIS respalda la reposición de electrolitos en situaciones específicas: preejercicio en calor/hiperhidratación, durante pérdidas altas o prolongadas de sudor y postejercicio para rehidratación tras déficits moderados-grandes. Es un apoyo opcional."
+   }
+  ]
+ },
+ {
+  "sesion": 51,
+  "formulario": {
+   "type": "cardio",
+   "intensity": "alta",
+   "durationMin": 185,
+   "weather": "soleado",
+   "sport_type": "ciclismo de montaña",
+   "notes": null
+  },
+  "normalizado": {
+   "type": "cardio",
+   "intensity": "alto",
+   "durationMin": 185,
+   "weather": "calido",
+   "sport_type": "ciclismo de montaña",
+   "notes": null
+  },
+  "politicas": "p-2026-12-29",
+  "modo_gemini": "fallback",
+  "error_proveedor": "[GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent: [503 Service Unavailable] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+  "latencia_ms": 643,
+  "plan_identico_con_y_sin_gemini": true,
+  "notas_sesion": [],
+  "cafeina": {
+   "base": {
+    "mg_min": 0,
+    "mg_max": 0,
+    "mg_per_kg_min": 0,
+    "mg_per_kg_max": 0
+   },
+   "with_optional": {
+    "mg_min": 200,
+    "mg_max": 200,
+    "mg_per_kg_min": 2.56,
+    "mg_per_kg_max": 2.56
+   },
+   "optional_products": [
+    "BETA Fuel + Nootropics Gel"
+   ]
+  },
+  "decisiones": [
+   {
+    "slot": "antes|protein_support",
+    "reason": "P1: proteína no ofrecida en la fase \"antes\" para esta sesión"
+   }
+  ],
+  "fases_omitidas": [
+   {
+    "timing": "antes",
+    "reason": "Había opciones con evidencia, pero no se recomiendan: P1: proteína no ofrecida en la fase \"antes\" para esta sesión."
+   },
+   {
+    "timing": "diario",
+    "reason": "Ningún claim revisado justifica un uso diario para los productos candidatos (no se infiere de la categoría)."
+   }
+  ],
+  "rechazadas": [],
+  "plan": [
+   {
+    "producto": 25,
+    "nombre": "BETA Fuel 40g Gel Orange",
+    "fase": "durante",
+    "funcion": "fueling",
+    "opcional": false,
+    "cantidad": "3–4 porción(es) en la sesión (≈39–52 g/h en promedio)",
+    "instrucciones": "3–4 porción(es) de este producto en la sesión (total 120–160 g, ≈39–52 g/h en promedio); opción distinta, si eliges BETA Fuel + Nootropics Gel: 2–3 porción(es) de este producto más BETA Fuel + Nootropics Gel (40 g) (total 120–160 g, ≈39–52 g/h en promedio); son dos opciones, no se suman; cuándo: 3 tomas, aprox. en los min 30, 95 y 155; aprox. una cada 63 min (momentos orientativos, criterio del sistema P5); según la ficha oficial: 1–3 geles por hora",
+    "objetivo": {
+     "nutrient": "carbohydrate",
+     "type": "range",
+     "min": 30,
+     "max": 60,
+     "unit": "g/h",
+     "tier": "principal",
+     "upper_orientative": 90,
+     "contextual_min": 60,
+     "contextual_max": 70
+    },
+    "usage_plan": {
+     "type": "rate",
+     "servings_per_hour_min": 0.97,
+     "servings_per_hour_max": 1.3,
+     "interval_minutes_min": 46,
+     "interval_minutes_max": 62,
+     "achievable": {
+      "min": 32,
+      "max": 60,
+      "unit": "g/h"
+     },
+     "repeat_same_product": true,
+     "hours": 3.08,
+     "per_serving": {
+      "nutrient": "carbohydrate",
+      "amount": 40,
+      "unit": "g"
+     },
+     "caffeine": null,
+     "orientative": {
+      "max_g_per_hour": 90,
+      "servings_per_hour_max": 2.2,
+      "note": "Máximo orientativo de la evidencia (hasta 90 g/h con formulación de varios carbohidratos), no un objetivo obligatorio: solo si lo toleras y lo has practicado."
+     },
+     "contextual_target": {
+      "min": 60,
+      "max": 70,
+      "unit": "g/h",
+      "note": "Objetivo contextual para competición (60–70 g/h, revisión narrativa de nivel C): no obligatorio. La app no distingue entrenamiento de competición y usa la intensidad alta como aproximación."
+     },
+     "applicability": {
+      "level": "direct",
+      "notes": []
+     },
+     "text": "3–4 porción(es) en la sesión (≈39–52 g/h en promedio)",
+     "policy_version": "p-2026-12-29",
+     "policy_notes": [],
+     "optional": false,
+     "discrete": {
+      "viable": true,
+      "target_type": "range",
+      "servings_min": 2,
+      "servings_max": 3,
+      "total_g_min": 120,
+      "total_g_max": 160,
+      "avg_g_per_hour_min": 39,
+      "avg_g_per_hour_max": 52,
+      "servings_per_hour_min": 0.65,
+      "servings_per_hour_max": 0.97,
+      "interval_minutes_min": 62,
+      "interval_minutes_max": 93,
+      "complements": [
+       {
+        "product_id": 5,
+        "product_name": "BETA Fuel + Nootropics Gel",
+        "carbohydrate_g": 40,
+        "optional": true
+       }
+      ]
+     },
+     "discrete_without_optional": {
+      "viable": true,
+      "target_type": "range",
+      "servings_min": 3,
+      "servings_max": 4,
+      "total_g_min": 120,
+      "total_g_max": 160,
+      "avg_g_per_hour_min": 39,
+      "avg_g_per_hour_max": 52,
+      "servings_per_hour_min": 0.97,
+      "servings_per_hour_max": 1.3,
+      "interval_minutes_min": 46,
+      "interval_minutes_max": 62,
+      "complements": [],
+      "without": [
+       "BETA Fuel + Nootropics Gel"
+      ]
+     },
+     "includes": [
+      {
+       "product_id": 5,
+       "product_name": "BETA Fuel + Nootropics Gel",
+       "carbohydrate_g": 40,
+       "replaces_servings": 1
+      }
+     ],
+     "timing_plan": {
+      "version": 1,
+      "phase": "durante",
+      "session_minutes": 185,
+      "format": "discrete",
+      "optional": false,
+      "reference": "session_start",
+      "mode": "distributed",
+      "servings": 3,
+      "first_intake_minute": 30,
+      "last_intake_minute": 155,
+      "interval_minutes": null,
+      "interval_approx_minutes": 63,
+      "intakes": [
+       {
+        "minute": 30,
+        "reminder_minute": 30,
+        "window": {
+         "from_minute": 15,
+         "to_minute": 45
+        },
+        "mode": "intake",
+        "product_id": 25
+       },
+       {
+        "minute": 95,
+        "reminder_minute": 95,
+        "window": {
+         "from_minute": 80,
+         "to_minute": 110
+        },
+        "mode": "intake",
+        "product_id": 25
+       },
+       {
+        "minute": 155,
+        "reminder_minute": 155,
+        "window": {
+         "from_minute": 140,
+         "to_minute": 170
+        },
+        "mode": "intake",
+        "product_id": 25
+       }
+      ],
+      "window": {
+       "from_minute": 15,
+       "to_minute": 170,
+       "basis": "operational_policy"
+      },
+      "basis": "operational_policy",
+      "policies": [
+       "P5"
+      ],
+      "basis_note": "P5: los minutos de cada toma son una distribución práctica del sistema (tomas repartidas a lo largo de la sesión); la evidencia fija la cantidad, no el minuto.",
+      "strategies": [
+       {
+        "id": "minimum",
+        "label": "Plan mínimo para el objetivo",
+        "kind": "minimum",
+        "includes_optional": false,
+        "servings": 3,
+        "products": [
+         {
+          "product_id": 25,
+          "product_name": "BETA Fuel 40g Gel Orange",
+          "servings": 3,
+          "carbohydrate_g": 120,
+          "caffeine_mg": 0
+         }
+        ],
+        "total_carbohydrate_g": 120,
+        "caffeine_mg": 0,
+        "caffeine_mg_per_kg": 0,
+        "intakes": [
+         {
+          "minute": 30,
+          "reminder_minute": 30,
+          "window": {
+           "from_minute": 15,
+           "to_minute": 45
+          },
+          "mode": "intake",
+          "product_id": 25
+         },
+         {
+          "minute": 95,
+          "reminder_minute": 95,
+          "window": {
+           "from_minute": 80,
+           "to_minute": 110
+          },
+          "mode": "intake",
+          "product_id": 25
+         },
+         {
+          "minute": 155,
+          "reminder_minute": 155,
+          "window": {
+           "from_minute": 140,
+           "to_minute": 170
+          },
+          "mode": "intake",
+          "product_id": 25
+         }
+        ],
+        "first_intake_minute": 30,
+        "last_intake_minute": 155,
+        "interval_minutes": null,
+        "interval_approx_minutes": 63,
+        "window": {
+         "from_minute": 15,
+         "to_minute": 170
+        },
+        "basis": "operational_policy",
+        "rounding": "5min",
+        "constraints": [],
+        "reminders": true
+       },
+       {
+        "id": "maximum",
+        "label": "Plan de mayor ingesta (dentro del objetivo)",
+        "kind": "maximum",
+        "includes_optional": false,
+        "servings": 4,
+        "products": [
+         {
+          "product_id": 25,
+          "product_name": "BETA Fuel 40g Gel Orange",
+          "servings": 4,
+          "carbohydrate_g": 160,
+          "caffeine_mg": 0
+         }
+        ],
+        "total_carbohydrate_g": 160,
+        "caffeine_mg": 0,
+        "caffeine_mg_per_kg": 0,
+        "intakes": [
+         {
+          "minute": 25,
+          "reminder_minute": 25,
+          "window": {
+           "from_minute": 10,
+           "to_minute": 40
+          },
+          "mode": "intake",
+          "product_id": 25
+         },
+         {
+          "minute": 70,
+          "reminder_minute": 70,
+          "window": {
+           "from_minute": 55,
+           "to_minute": 85
+          },
+          "mode": "intake",
+          "product_id": 25
+         },
+         {
+          "minute": 115,
+          "reminder_minute": 115,
+          "window": {
+           "from_minute": 100,
+           "to_minute": 130
+          },
+          "mode": "intake",
+          "product_id": 25
+         },
+         {
+          "minute": 160,
+          "reminder_minute": 160,
+          "window": {
+           "from_minute": 145,
+           "to_minute": 175
+          },
+          "mode": "intake",
+          "product_id": 25
+         }
+        ],
+        "first_intake_minute": 25,
+        "last_intake_minute": 160,
+        "interval_minutes": 45,
+        "interval_approx_minutes": null,
+        "window": {
+         "from_minute": 10,
+         "to_minute": 175
+        },
+        "basis": "operational_policy",
+        "rounding": "5min",
+        "constraints": [],
+        "reminders": false
+       },
+       {
+        "id": "with_optional_minimum",
+        "label": "Si eliges BETA Fuel + Nootropics Gel",
+        "kind": "with_optional_minimum",
+        "includes_optional": true,
+        "servings": 2,
+        "products": [
+         {
+          "product_id": 25,
+          "product_name": "BETA Fuel 40g Gel Orange",
+          "servings": 2,
+          "carbohydrate_g": 80,
+          "caffeine_mg": 0
+         },
+         {
+          "product_id": 5,
+          "product_name": "BETA Fuel + Nootropics Gel",
+          "servings": 1,
+          "carbohydrate_g": 40,
+          "caffeine_mg": 200,
+          "optional": true
+         }
+        ],
+        "total_carbohydrate_g": 120,
+        "caffeine_mg": 200,
+        "caffeine_mg_per_kg": 2.56,
+        "intakes": [
+         {
+          "minute": 30,
+          "reminder_minute": 30,
+          "window": {
+           "from_minute": 15,
+           "to_minute": 45
+          },
+          "mode": "intake",
+          "product_id": 25
+         },
+         {
+          "minute": 95,
+          "reminder_minute": 95,
+          "window": {
+           "from_minute": 80,
+           "to_minute": 110
+          },
+          "mode": "intake",
+          "product_id": 25
+         },
+         {
+          "minute": 155,
+          "reminder_minute": 155,
+          "window": {
+           "from_minute": 140,
+           "to_minute": 170
+          },
+          "mode": "intake",
+          "product_id": 5
+         }
+        ],
+        "first_intake_minute": 30,
+        "last_intake_minute": 155,
+        "interval_minutes": null,
+        "interval_approx_minutes": 63,
+        "window": {
+         "from_minute": 15,
+         "to_minute": 170
+        },
+        "basis": "operational_policy",
+        "rounding": "5min",
+        "constraints": [
+         "Sustituye porciones del combustible principal: no se suma al plan sin opcional."
+        ],
+        "reminders": false
+       },
+       {
+        "id": "with_optional_maximum",
+        "label": "Si eliges BETA Fuel + Nootropics Gel",
+        "kind": "with_optional_maximum",
+        "includes_optional": true,
+        "servings": 3,
+        "products": [
+         {
+          "product_id": 25,
+          "product_name": "BETA Fuel 40g Gel Orange",
+          "servings": 3,
+          "carbohydrate_g": 120,
+          "caffeine_mg": 0
+         },
+         {
+          "product_id": 5,
+          "product_name": "BETA Fuel + Nootropics Gel",
+          "servings": 1,
+          "carbohydrate_g": 40,
+          "caffeine_mg": 200,
+          "optional": true
+         }
+        ],
+        "total_carbohydrate_g": 160,
+        "caffeine_mg": 200,
+        "caffeine_mg_per_kg": 2.56,
+        "intakes": [
+         {
+          "minute": 25,
+          "reminder_minute": 25,
+          "window": {
+           "from_minute": 10,
+           "to_minute": 40
+          },
+          "mode": "intake",
+          "product_id": 25
+         },
+         {
+          "minute": 70,
+          "reminder_minute": 70,
+          "window": {
+           "from_minute": 55,
+           "to_minute": 85
+          },
+          "mode": "intake",
+          "product_id": 25
+         },
+         {
+          "minute": 115,
+          "reminder_minute": 115,
+          "window": {
+           "from_minute": 100,
+           "to_minute": 130
+          },
+          "mode": "intake",
+          "product_id": 25
+         },
+         {
+          "minute": 160,
+          "reminder_minute": 160,
+          "window": {
+           "from_minute": 145,
+           "to_minute": 175
+          },
+          "mode": "intake",
+          "product_id": 5
+         }
+        ],
+        "first_intake_minute": 25,
+        "last_intake_minute": 160,
+        "interval_minutes": 45,
+        "interval_approx_minutes": null,
+        "window": {
+         "from_minute": 10,
+         "to_minute": 175
+        },
+        "basis": "operational_policy",
+        "rounding": "5min",
+        "constraints": [
+         "Sustituye porciones del combustible principal: no se suma al plan sin opcional."
+        ],
+        "reminders": false
+       }
+      ],
+      "default_strategy": "minimum",
+      "reminders": [
+       {
+        "reference": "session_start",
+        "minute": 30,
+        "kind": "intake",
+        "label": "Toma 1 de 3"
+       },
+       {
+        "reference": "session_start",
+        "minute": 95,
+        "kind": "intake",
+        "label": "Toma 2 de 3"
+       },
+       {
+        "reference": "session_start",
+        "minute": 155,
+        "kind": "intake",
+        "label": "Toma 3 de 3"
+       }
+      ],
+      "reminder_note": null
+     }
+    },
+    "alternativas": [
+     {
+      "producto": 17,
+      "nombre": "BETA FUEL 80 Dual Source Energy Drink",
+      "usage_plan": {
+       "type": "rate",
+       "servings_per_hour_min": 0.65,
+       "servings_per_hour_max": 0.65,
+       "interval_minutes_min": 93,
+       "interval_minutes_max": 93,
+       "achievable": {
+        "min": 32,
+        "max": 56,
+        "unit": "g/h"
+       },
+       "repeat_same_product": true,
+       "hours": 3.08,
+       "per_serving": {
+        "nutrient": "carbohydrate",
+        "amount": 80,
+        "unit": "g"
+       },
+       "caffeine": null,
+       "orientative": {
+        "max_g_per_hour": 90,
+        "servings_per_hour_max": 1,
+        "note": "Máximo orientativo de la evidencia (hasta 90 g/h con formulación de varios carbohidratos), no un objetivo obligatorio: solo si lo toleras y lo has practicado."
+       },
+       "contextual_target": {
+        "min": 60,
+        "max": 70,
+        "unit": "g/h",
+        "note": "Objetivo contextual para competición (60–70 g/h, revisión narrativa de nivel C): no obligatorio. La app no distingue entrenamiento de competición y usa la intensidad alta como aproximación."
+       },
+       "applicability": {
+        "level": "direct",
+        "notes": []
+       },
+       "text": "2 porción(es) en la sesión (≈52 g/h en promedio)",
+       "policy_version": "p-2026-12-29",
+       "discrete": {
+        "viable": true,
+        "target_type": "range",
+        "servings_min": 1,
+        "servings_max": 1,
+        "total_g_min": 120,
+        "total_g_max": 120,
+        "avg_g_per_hour_min": 39,
+        "avg_g_per_hour_max": 39,
+        "servings_per_hour_min": 0.32,
+        "servings_per_hour_max": 0.32,
+        "interval_minutes_min": null,
+        "interval_minutes_max": null,
+        "complements": [
+         {
+          "product_id": 5,
+          "product_name": "BETA Fuel + Nootropics Gel",
+          "carbohydrate_g": 40,
+          "optional": true
+         }
+        ]
+       },
+       "discrete_without_optional": {
+        "viable": true,
+        "target_type": "range",
+        "servings_min": 2,
+        "servings_max": 2,
+        "total_g_min": 160,
+        "total_g_max": 160,
+        "avg_g_per_hour_min": 52,
+        "avg_g_per_hour_max": 52,
+        "servings_per_hour_min": 0.65,
+        "servings_per_hour_max": 0.65,
+        "interval_minutes_min": 93,
+        "interval_minutes_max": 93,
+        "complements": [],
+        "without": [
+         "BETA Fuel + Nootropics Gel"
+        ]
+       },
+       "timing_plan": {
+        "version": 1,
+        "phase": "durante",
+        "session_minutes": 185,
+        "format": "progressive_drink",
+        "optional": false,
+        "reference": "session_start",
+        "mode": "progressive",
+        "servings": 2,
+        "first_intake_minute": null,
+        "last_intake_minute": null,
+        "interval_minutes": null,
+        "interval_approx_minutes": 88,
+        "intakes": [
+         {
+          "minute": null,
+          "reminder_minute": 5,
+          "window": {
+           "from_minute": 5,
+           "to_minute": 92
+          },
+          "mode": "progressive",
+          "product_id": 17
+         },
+         {
+          "minute": null,
+          "reminder_minute": 93,
+          "window": {
+           "from_minute": 93,
+           "to_minute": 175
+          },
+          "mode": "progressive",
+          "product_id": 17
+         }
+        ],
+        "window": {
+         "from_minute": 5,
+         "to_minute": 175,
+         "basis": "operational_policy"
+        },
+        "basis": "operational_policy",
+        "policies": [
+         "P5"
+        ],
+        "basis_note": "P5: los minutos de cada toma son una distribución práctica del sistema (tomas repartidas a lo largo de la sesión); la evidencia fija la cantidad, no el minuto.",
+        "strategies": [
+         {
+          "id": "minimum",
+          "label": "Plan mínimo para el objetivo",
+          "kind": "minimum",
+          "includes_optional": false,
+          "servings": 2,
+          "products": [
+           {
+            "product_id": 17,
+            "product_name": "BETA FUEL 80 Dual Source Energy Drink",
+            "servings": 2,
+            "carbohydrate_g": 160,
+            "caffeine_mg": 0
+           }
+          ],
+          "total_carbohydrate_g": 160,
+          "caffeine_mg": 0,
+          "caffeine_mg_per_kg": 0,
+          "intakes": [
+           {
+            "minute": null,
+            "reminder_minute": 5,
+            "window": {
+             "from_minute": 5,
+             "to_minute": 92
+            },
+            "mode": "progressive",
+            "product_id": 17
+           },
+           {
+            "minute": null,
+            "reminder_minute": 93,
+            "window": {
+             "from_minute": 93,
+             "to_minute": 175
+            },
+            "mode": "progressive",
+            "product_id": 17
+           }
+          ],
+          "first_intake_minute": null,
+          "last_intake_minute": null,
+          "interval_minutes": null,
+          "interval_approx_minutes": 88,
+          "window": {
+           "from_minute": 5,
+           "to_minute": 175
+          },
+          "basis": "operational_policy",
+          "rounding": "minute",
+          "constraints": [],
+          "reminders": false
+         }
+        ],
+        "default_strategy": "minimum",
+        "discarded_strategies": [
+         {
+          "id": "with_optional_minimum",
+          "reason": "ninguna toma de la distribución cae dentro de la ventana oficial del producto opcional"
+         }
+        ],
+        "reminders": [],
+        "reminder_note": "Alternativa: se toma en lugar del principal; no se programan recordatorios."
+       }
+      }
+     }
+    ]
+   },
+   {
+    "producto": 36,
+    "nombre": "HYDRO Tablet Berry",
+    "fase": "durante",
+    "funcion": "hydration",
+    "opcional": true,
+    "cantidad": "1 porción (500 ml, ≈690 mg/L de sodio; rango respaldado 500–700 mg/L)",
+    "instrucciones": "1 porción (opcional); se prepara en 500 ml (volumen de preparación de una porción, no tus necesidades totales de hidratación); cuándo: durante el ejercicio, de forma flexible según tu tolerancia; sin horario ni plazo para terminar la porción (criterio del sistema P8)",
+    "objetivo": {
+     "nutrient": "sodium",
+     "type": "derived",
+     "min": 500,
+     "max": 700,
+     "unit": "mg/L",
+     "tier": "contextual",
+     "upper_orientative": null,
+     "contextual_min": null,
+     "contextual_max": null
+    },
+    "usage_plan": {
+     "type": "servings",
+     "servings": 1,
+     "concentration_mg_per_l": 690,
+     "hours": 3.08,
+     "per_serving": {
+      "nutrient": "sodium",
+      "amount": 345,
+      "unit": "mg"
+     },
+     "caffeine": null,
+     "orientative": null,
+     "contextual_target": null,
+     "applicability": {
+      "level": "direct",
+      "notes": []
+     },
+     "text": "1 porción (500 ml, ≈690 mg/L de sodio; rango respaldado 500–700 mg/L)",
+     "policy_version": "p-2026-12-29",
+     "preparation": {
+      "volume_ml": 500,
+      "note": "Los 500 ml corresponden al volumen de preparación de una porción de este producto y no representan tus necesidades totales de hidratación durante el entrenamiento.",
+      "needs_note": "El volumen que necesitas depende de tus pérdidas individuales de sudor, el ambiente, la duración y tu tolerancia.",
+      "basis": "operational_policy"
+     },
+     "policy_notes": [
+      "P8: apoyo de hidratación opcional; la evidencia lo respalda según el ambiente o la sudoración, no como una necesidad demostrada para ti. La app no mide tus pérdidas de sudor."
+     ],
+     "optional": true,
+     "timing_plan": {
+      "version": 1,
+      "phase": "durante",
+      "session_minutes": 185,
+      "format": "progressive_drink",
+      "optional": true,
+      "reference": "session_start",
+      "mode": "flexible",
+      "servings": 1,
+      "window": null,
+      "basis": "operational_policy",
+      "policies": [
+       "P8"
+      ],
+      "basis_note": "P8: consumo flexible durante el ejercicio, sin horario ni plazo para terminar la porción. Ni la evidencia ni la ficha oficial revisadas fijan una pauta.",
+      "first_intake_minute": null,
+      "last_intake_minute": null,
+      "interval_minutes": null,
+      "intakes": [],
+      "strategies": [],
+      "default_strategy": null,
+      "reminders": [],
+      "reminder_note": "Apoyo opcional: no se programan recordatorios automáticos mientras no elijas esta opción."
+     }
+    },
+    "alternativas": []
+   },
+   {
+    "producto": 5,
+    "nombre": "BETA Fuel + Nootropics Gel",
+    "fase": "durante",
+    "funcion": "caffeine",
+    "opcional": true,
+    "cantidad": "1 porción (200 mg ≈ 2.56 mg/kg)",
+    "instrucciones": "1 porción (opcional); si lo tomas, sustituye 1 porción(es) de BETA Fuel 40g Gel Orange (sus 40 g de carbohidrato cuentan en ese objetivo); cuándo: ventana de la ficha oficial: min 125–185 de la sesión; si eliges esta opción, el minuto orientativo depende de la estrategia: aprox. min 155 con el plan mínimo o min 160 con el plan de mayor ingesta (criterio del sistema P5); según la ficha oficial: máximo 1 porción al día",
+    "objetivo": {
+     "nutrient": "caffeine",
+     "type": "derived",
+     "min": 2,
+     "max": 3,
+     "unit": "mg/kg",
+     "tier": "contextual",
+     "upper_orientative": null,
+     "contextual_min": null,
+     "contextual_max": null
+    },
+    "usage_plan": {
+     "type": "servings",
+     "servings": 1,
+     "dose_mg_per_kg": 2.56,
+     "hours": 3.08,
+     "per_serving": {
+      "nutrient": "caffeine",
+      "amount": 200,
+      "unit": "mg"
+     },
+     "caffeine": {
+      "mg_min": 200,
+      "mg_max": 200,
+      "mg_per_kg_min": 2.56,
+      "mg_per_kg_max": 2.56
+     },
+     "orientative": null,
+     "contextual_target": null,
+     "applicability": {
+      "level": "direct",
+      "notes": []
+     },
+     "text": "1 porción (200 mg ≈ 2.56 mg/kg)",
+     "policy_version": "p-2026-12-29",
+     "policy_notes": [
+      "P4: \"ejercicio prolongado\" se interpreta como > 150 min (límite AIS de ejercicio prolongado); el fabricante no fija una duración",
+      "Apoyo nutricional opcional: no conocemos tu alimentación diaria, así que no es una necesidad demostrada para ti.",
+      "Las dosis de cafeína de la evidencia son dosis ergogénicas estudiadas, no límites universales de seguridad: la respuesta es individual. Pruébala antes en entrenamiento."
+     ],
+     "optional": true,
+     "window": {
+      "from_minute": 125,
+      "to_minute": 185,
+      "minutes": 60,
+      "basis": "ventana orientativa al final de la sesión declarada por la ficha oficial"
+     },
+     "replaces": {
+      "product_id": 25,
+      "product_name": "BETA Fuel 40g Gel Orange",
+      "servings": 1,
+      "carbohydrate_g": 40
+     },
+     "timing_plan": {
+      "version": 1,
+      "phase": "durante",
+      "session_minutes": 185,
+      "format": "discrete",
+      "optional": true,
+      "reference": "session_start",
+      "mode": "window",
+      "servings": 1,
+      "window": {
+       "from_minute": 125,
+       "to_minute": 185,
+       "basis": "manufacturer"
+      },
+      "basis": "manufacturer",
+      "policies": [
+       "P4",
+       "P5"
+      ],
+      "basis_note": "La ventana (última parte de la sesión) procede de la ficha oficial; el minuto orientativo dentro de ella y el margen de 10 min antes del final son criterios del sistema (P5), no del fabricante.",
+      "operational_intake": null,
+      "operational_intakes_by_strategy": [
+       {
+        "strategy_id": "with_optional_minimum",
+        "minute": 155,
+        "window": {
+         "from_minute": 140,
+         "to_minute": 170
+        }
+       },
+       {
+        "strategy_id": "with_optional_maximum",
+        "minute": 160,
+        "window": {
+         "from_minute": 145,
+         "to_minute": 175
+        }
+       }
+      ],
+      "first_intake_minute": null,
+      "last_intake_minute": null,
+      "interval_minutes": null,
+      "intakes": [],
+      "strategies": [],
+      "default_strategy": null,
+      "reminders": [],
+      "reminder_note": "Apoyo opcional: no se programan recordatorios automáticos mientras no elijas esta opción."
+     }
+    },
+    "alternativas": []
+   },
+   {
+    "producto": 11,
+    "nombre": "REGO Rapid Recovery",
+    "fase": "despues",
+    "funcion": "protein_support",
+    "opcional": true,
+    "cantidad": "1 porción (20 g)",
+    "instrucciones": "1 porción (opcional); cuándo: después de terminar, dentro de ~30 min según la ficha oficial",
+    "objetivo": {
+     "nutrient": "protein",
+     "type": "derived",
+     "min": 20,
+     "max": 40,
+     "unit": "g",
+     "tier": "principal",
+     "upper_orientative": null,
+     "contextual_min": null,
+     "contextual_max": null
+    },
+    "usage_plan": {
+     "type": "servings",
+     "servings": 1,
+     "hours": 3.08,
+     "per_serving": {
+      "nutrient": "protein",
+      "amount": 20,
+      "unit": "g"
+     },
+     "caffeine": null,
+     "orientative": null,
+     "contextual_target": null,
+     "applicability": {
+      "level": "direct",
+      "notes": []
+     },
+     "text": "1 porción (20 g)",
+     "policy_version": "p-2026-12-29",
+     "policy_notes": [
+      "P1: una sola toma proteica por sesión, preferentemente después del ejercicio.",
+      "La evidencia prioriza la ingesta proteica diaria total; esta toma puede cubrirse también con alimentos.",
+      "Apoyo nutricional opcional: no conocemos tu alimentación diaria, así que no es una necesidad demostrada para ti."
+     ],
+     "optional": true,
+     "timing_plan": {
+      "version": 1,
+      "phase": "despues",
+      "session_minutes": 185,
+      "format": "discrete",
+      "optional": true,
+      "official_instruction": {
+       "text": "Inmediatamente después; otras páginas oficiales de SiS mencionan dentro de ~30 min.",
+       "claim_key": "current-rego-post",
+       "basis": "manufacturer"
+      },
+      "reference": "session_end",
+      "mode": "after",
+      "servings": 1,
+      "window": {
+       "from_minute": 0,
+       "to_minute": 30,
+       "basis": "manufacturer"
+      },
+      "basis": "manufacturer",
+      "policies": [
+       "P7"
+      ],
+      "basis_note": "Ventana de la ficha oficial del producto (hasta ~30 min después de terminar); no es una ventana anabólica obligatoria.",
+      "first_intake_minute": null,
+      "last_intake_minute": null,
+      "interval_minutes": null,
+      "intakes": [],
+      "strategies": [],
+      "default_strategy": null,
+      "reminders": [],
+      "reminder_note": "Apoyo opcional: no se programan recordatorios automáticos mientras no elijas esta opción."
+     }
+    },
+    "alternativas": [
+     {
+      "producto": 12,
+      "nombre": "REGO Rapid Recovery+",
+      "usage_plan": {
+       "type": "servings",
+       "servings": 1,
+       "hours": 3.08,
+       "per_serving": {
+        "nutrient": "protein",
+        "amount": 24,
+        "unit": "g"
+       },
+       "caffeine": null,
+       "orientative": null,
+       "contextual_target": null,
+       "applicability": {
+        "level": "direct",
+        "notes": []
+       },
+       "text": "1 porción (24 g)",
+       "policy_version": "p-2026-12-29",
+       "timing_plan": {
+        "version": 1,
+        "phase": "despues",
+        "session_minutes": 185,
+        "format": "discrete",
+        "optional": true,
+        "official_instruction": {
+         "text": "Dentro de aproximadamente 30 min de finalizar, según la página oficial de gama.",
+         "claim_key": "current-regoplus-post",
+         "basis": "manufacturer"
+        },
+        "reference": "session_end",
+        "mode": "after",
+        "servings": 1,
+        "window": {
+         "from_minute": 0,
+         "to_minute": 30,
+         "basis": "manufacturer"
+        },
+        "basis": "manufacturer",
+        "policies": [
+         "P7"
+        ],
+        "basis_note": "Ventana de la ficha oficial del producto (hasta ~30 min después de terminar); no es una ventana anabólica obligatoria.",
+        "first_intake_minute": null,
+        "last_intake_minute": null,
+        "interval_minutes": null,
+        "intakes": [],
+        "strategies": [],
+        "default_strategy": null,
+        "reminders": [],
+        "reminder_note": "Alternativa: se toma en lugar del principal; no se programan recordatorios."
+       }
+      }
+     },
+     {
+      "producto": 13,
+      "nombre": "SiS Protein Bars",
+      "usage_plan": {
+       "type": "servings",
+       "servings": 1,
+       "hours": 3.08,
+       "per_serving": {
+        "nutrient": "protein",
+        "amount": 20,
+        "unit": "g"
+       },
+       "caffeine": null,
+       "orientative": null,
+       "contextual_target": null,
+       "applicability": {
+        "level": "direct",
+        "notes": []
+       },
+       "text": "1 porción (20 g)",
+       "policy_version": "p-2026-12-29",
+       "timing_plan": {
+        "version": 1,
+        "phase": "despues",
+        "session_minutes": 185,
+        "format": "discrete",
+        "optional": true,
+        "official_instruction": null,
+        "reference": "session_end",
+        "mode": "after",
+        "servings": 1,
+        "window": {
+         "from_minute": 0,
+         "to_minute": 120,
+         "basis": "operational_policy"
+        },
+        "basis": "operational_policy",
+        "policies": [
+         "P7"
+        ],
+        "basis_note": "P7: después de terminar, orientativamente en las 2 h siguientes; el aviso 30 min después de terminar es un criterio del sistema, no una ventana obligatoria.",
+        "first_intake_minute": null,
+        "last_intake_minute": null,
+        "interval_minutes": null,
+        "intakes": [],
+        "strategies": [],
+        "default_strategy": null,
+        "reminders": [],
+        "reminder_note": "Alternativa: se toma en lugar del principal; no se programan recordatorios."
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "explicaciones": [
+   {
+    "producto": 25,
+    "origen": "fallback",
+    "texto": "AIS Sports Supplement Framework: Sports Drinks (Group A) (s. f.): Para eventos de ultra-resistencia de duración >2.5–3 h, AIS indica objetivos de carbohidratos de hasta 90 g/h; las ingestas altas se favorecen con múltiples carbohidratos transportables."
+   },
+   {
+    "producto": 36,
+    "origen": "fallback",
+    "texto": "AIS Sports Supplement Framework: Electrolyte Replacement Supplements (Group A) (s. f.): AIS respalda la reposición de electrolitos en situaciones específicas: preejercicio en calor/hiperhidratación, durante pérdidas altas o prolongadas de sudor y postejercicio para rehidratación tras déficits moderados-grandes. Es un apoyo opcional."
+   },
+   {
+    "producto": 5,
+    "origen": "fallback",
+    "texto": "IOC consensus statement: dietary supplements and the high-performance athlete (2018): El consenso también describe dosis menores de cafeína (<3 mg/kg, alrededor de 200 mg) administradas antes y durante ejercicio de resistencia, habitualmente junto con carbohidratos. Es un apoyo opcional."
+   },
+   {
+    "producto": 11,
+    "origen": "fallback",
+    "texto": "International Society of Sports Nutrition Position Stand: protein and exercise (2017): La proteína ingerida antes o después del ejercicio puede contribuir a la respuesta anabólica; el timing óptimo es flexible y depende de tolerancia y de la ingesta total diaria. Es un apoyo opcional."
+   }
+  ],
+  "respaldo": [
+   {
+    "producto": 25,
+    "texto": "AIS Sports Supplement Framework: Sports Drinks (Group A) (s. f.): Para eventos de ultra-resistencia de duración >2.5–3 h, AIS indica objetivos de carbohidratos de hasta 90 g/h; las ingestas altas se favorecen con múltiples carbohidratos transportables."
+   },
+   {
+    "producto": 36,
+    "texto": "AIS Sports Supplement Framework: Electrolyte Replacement Supplements (Group A) (s. f.): AIS respalda la reposición de electrolitos en situaciones específicas: preejercicio en calor/hiperhidratación, durante pérdidas altas o prolongadas de sudor y postejercicio para rehidratación tras déficits moderados-grandes. Es un apoyo opcional."
+   },
+   {
+    "producto": 5,
+    "texto": "IOC consensus statement: dietary supplements and the high-performance athlete (2018): El consenso también describe dosis menores de cafeína (<3 mg/kg, alrededor de 200 mg) administradas antes y durante ejercicio de resistencia, habitualmente junto con carbohidratos. Es un apoyo opcional."
+   },
+   {
+    "producto": 11,
+    "texto": "International Society of Sports Nutrition Position Stand: protein and exercise (2017): La proteína ingerida antes o después del ejercicio puede contribuir a la respuesta anabólica; el timing óptimo es flexible y depende de tolerancia y de la ingesta total diaria. Es un apoyo opcional."
+   }
+  ]
+ },
+ {
+  "sesion": 52,
+  "formulario": {
+   "type": "cardio",
+   "intensity": "media",
+   "durationMin": 240,
+   "weather": "soleado",
+   "sport_type": "trail",
+   "notes": null
+  },
+  "normalizado": {
+   "type": "cardio",
+   "intensity": "medio",
+   "durationMin": 240,
+   "weather": "calido",
+   "sport_type": "trail",
+   "notes": null
+  },
+  "politicas": "p-2026-12-29",
+  "modo_gemini": "llm",
+  "error_proveedor": null,
+  "latencia_ms": 6345,
+  "plan_identico_con_y_sin_gemini": true,
+  "notas_sesion": [],
+  "cafeina": {
+   "base": {
+    "mg_min": 0,
+    "mg_max": 0,
+    "mg_per_kg_min": 0,
+    "mg_per_kg_max": 0
+   },
+   "with_optional": {
+    "mg_min": 200,
+    "mg_max": 200,
+    "mg_per_kg_min": 2.56,
+    "mg_per_kg_max": 2.56
+   },
+   "optional_products": [
+    "BETA Fuel + Nootropics Gel"
+   ]
+  },
+  "decisiones": [
+   {
+    "slot": "antes|protein_support",
+    "reason": "P1: proteína no ofrecida en la fase \"antes\" para esta sesión"
+   }
+  ],
+  "fases_omitidas": [
+   {
+    "timing": "antes",
+    "reason": "Había opciones con evidencia, pero no se recomiendan: P1: proteína no ofrecida en la fase \"antes\" para esta sesión."
+   },
+   {
+    "timing": "diario",
+    "reason": "Ningún claim revisado justifica un uso diario para los productos candidatos (no se infiere de la categoría)."
+   }
+  ],
+  "rechazadas": [],
+  "plan": [
+   {
+    "producto": 25,
+    "nombre": "BETA Fuel 40g Gel Orange",
+    "fase": "durante",
+    "funcion": "fueling",
+    "opcional": false,
+    "cantidad": "hasta 9 porciones en la sesión (≈ hasta 90 g/h; máximo orientativo, sin mínimo fijado por la evidencia)",
+    "instrucciones": "hasta 9 porciones de este producto en la sesión según tu tolerancia (total ≤ 360 g, ≈ hasta 90 g/h; máximo orientativo, no una cantidad necesaria: la evidencia revisada no fija un mínimo para esta sesión); opción distinta, si eliges BETA Fuel + Nootropics Gel: hasta 8 porción(es) de este producto más BETA Fuel + Nootropics Gel (40 g) (total ≤ 360 g, ≈ hasta 90 g/h); son dos opciones, no se suman; cuándo: sin pauta fija ni calendario: máximo orientativo según tu tolerancia; según la ficha oficial: 1–3 geles por hora",
+    "objetivo": {
+     "nutrient": "carbohydrate",
+     "type": "up_to",
+     "min": null,
+     "max": 90,
+     "unit": "g/h",
+     "tier": "principal",
+     "upper_orientative": null,
+     "contextual_min": null,
+     "contextual_max": null
+    },
+    "usage_plan": {
+     "type": "rate",
+     "servings_per_hour_min": null,
+     "servings_per_hour_max": 2.25,
+     "interval_minutes_min": null,
+     "interval_minutes_max": null,
+     "achievable": {
+      "min": null,
+      "max": 88,
+      "unit": "g/h"
+     },
+     "repeat_same_product": true,
+     "hours": 4,
+     "per_serving": {
+      "nutrient": "carbohydrate",
+      "amount": 40,
+      "unit": "g"
+     },
+     "caffeine": null,
+     "orientative": null,
+     "contextual_target": null,
+     "applicability": {
+      "level": "direct",
+      "notes": []
+     },
+     "text": "hasta 9 porciones en la sesión (≈ hasta 90 g/h; máximo orientativo, sin mínimo fijado por la evidencia)",
+     "policy_version": "p-2026-12-29",
+     "policy_notes": [],
+     "optional": false,
+     "discrete": {
+      "viable": true,
+      "target_type": "up_to",
+      "servings_min": null,
+      "servings_max": 8,
+      "total_g_min": null,
+      "total_g_max": 360,
+      "avg_g_per_hour_min": null,
+      "avg_g_per_hour_max": 90,
+      "servings_per_hour_min": null,
+      "servings_per_hour_max": 2,
+      "interval_minutes_min": null,
+      "interval_minutes_max": null,
+      "complements": [
+       {
+        "product_id": 5,
+        "product_name": "BETA Fuel + Nootropics Gel",
+        "carbohydrate_g": 40,
+        "optional": true
+       }
+      ]
+     },
+     "discrete_without_optional": {
+      "viable": true,
+      "target_type": "up_to",
+      "servings_min": null,
+      "servings_max": 9,
+      "total_g_min": null,
+      "total_g_max": 360,
+      "avg_g_per_hour_min": null,
+      "avg_g_per_hour_max": 90,
+      "servings_per_hour_min": null,
+      "servings_per_hour_max": 2.25,
+      "interval_minutes_min": null,
+      "interval_minutes_max": null,
+      "complements": [],
+      "without": [
+       "BETA Fuel + Nootropics Gel"
+      ]
+     },
+     "includes": [
+      {
+       "product_id": 5,
+       "product_name": "BETA Fuel + Nootropics Gel",
+       "carbohydrate_g": 40,
+       "replaces_servings": 1
+      }
+     ],
+     "timing_plan": {
+      "version": 1,
+      "phase": "durante",
+      "session_minutes": 240,
+      "format": "discrete",
+      "optional": false,
+      "reference": "session_start",
+      "mode": "max_only",
+      "servings": null,
+      "servings_max": 9,
+      "window": {
+       "from_minute": 0,
+       "to_minute": 240,
+       "basis": "undetermined"
+      },
+      "basis": "undetermined",
+      "policies": [],
+      "basis_note": "Máximo orientativo sin mínimo respaldado: no hay pauta ni calendario obligatorio; se ajusta a tu tolerancia.",
+      "first_intake_minute": null,
+      "last_intake_minute": null,
+      "interval_minutes": null,
+      "intakes": [],
+      "strategies": [
+       {
+        "id": "orientative_max",
+        "label": "Máximo orientativo (según tolerancia)",
+        "kind": "orientative_max",
+        "includes_optional": false,
+        "servings": null,
+        "servings_max": 9,
+        "total_carbohydrate_g_max": 360,
+        "caffeine_mg_max": 0,
+        "intakes": [],
+        "reminders": false,
+        "basis": "undetermined"
+       },
+       {
+        "id": "with_optional_orientative_max",
+        "label": "Si eliges BETA Fuel + Nootropics Gel",
+        "kind": "orientative_max",
+        "includes_optional": true,
+        "servings": null,
+        "servings_max": 8,
+        "total_carbohydrate_g_max": 360,
+        "caffeine_mg_max": 200,
+        "intakes": [],
+        "reminders": false,
+        "basis": "undetermined",
+        "constraints": [
+         "Sustituye porciones del combustible principal: no se suma al plan sin opcional."
+        ]
+       }
+      ],
+      "default_strategy": "orientative_max",
+      "reminders": [],
+      "reminder_note": "Máximo orientativo: no se programan recordatorios."
+     }
+    },
+    "alternativas": [
+     {
+      "producto": 17,
+      "nombre": "BETA FUEL 80 Dual Source Energy Drink",
+      "usage_plan": {
+       "type": "rate",
+       "servings_per_hour_min": null,
+       "servings_per_hour_max": 1,
+       "interval_minutes_min": null,
+       "interval_minutes_max": null,
+       "achievable": {
+        "min": null,
+        "max": 80,
+        "unit": "g/h"
+       },
+       "repeat_same_product": true,
+       "hours": 4,
+       "per_serving": {
+        "nutrient": "carbohydrate",
+        "amount": 80,
+        "unit": "g"
+       },
+       "caffeine": null,
+       "orientative": null,
+       "contextual_target": null,
+       "applicability": {
+        "level": "direct",
+        "notes": []
+       },
+       "text": "hasta 4 porciones en la sesión (≈ hasta 80 g/h; máximo orientativo, sin mínimo fijado por la evidencia)",
+       "policy_version": "p-2026-12-29",
+       "discrete": {
+        "viable": true,
+        "target_type": "up_to",
+        "servings_min": null,
+        "servings_max": 4,
+        "total_g_min": null,
+        "total_g_max": 360,
+        "avg_g_per_hour_min": null,
+        "avg_g_per_hour_max": 90,
+        "servings_per_hour_min": null,
+        "servings_per_hour_max": 1,
+        "interval_minutes_min": null,
+        "interval_minutes_max": null,
+        "complements": [
+         {
+          "product_id": 5,
+          "product_name": "BETA Fuel + Nootropics Gel",
+          "carbohydrate_g": 40,
+          "optional": true
+         }
+        ]
+       },
+       "discrete_without_optional": {
+        "viable": true,
+        "target_type": "up_to",
+        "servings_min": null,
+        "servings_max": 4,
+        "total_g_min": null,
+        "total_g_max": 320,
+        "avg_g_per_hour_min": null,
+        "avg_g_per_hour_max": 80,
+        "servings_per_hour_min": null,
+        "servings_per_hour_max": 1,
+        "interval_minutes_min": null,
+        "interval_minutes_max": null,
+        "complements": [],
+        "without": [
+         "BETA Fuel + Nootropics Gel"
+        ]
+       },
+       "timing_plan": {
+        "version": 1,
+        "phase": "durante",
+        "session_minutes": 240,
+        "format": "progressive_drink",
+        "optional": false,
+        "reference": "session_start",
+        "mode": "max_only",
+        "servings": null,
+        "servings_max": 4,
+        "window": {
+         "from_minute": 0,
+         "to_minute": 240,
+         "basis": "undetermined"
+        },
+        "basis": "undetermined",
+        "policies": [],
+        "basis_note": "Máximo orientativo sin mínimo respaldado: no hay pauta ni calendario obligatorio; se ajusta a tu tolerancia.",
+        "first_intake_minute": null,
+        "last_intake_minute": null,
+        "interval_minutes": null,
+        "intakes": [],
+        "strategies": [
+         {
+          "id": "orientative_max",
+          "label": "Máximo orientativo (según tolerancia)",
+          "kind": "orientative_max",
+          "includes_optional": false,
+          "servings": null,
+          "servings_max": 4,
+          "total_carbohydrate_g_max": 320,
+          "caffeine_mg_max": 0,
+          "intakes": [],
+          "reminders": false,
+          "basis": "undetermined"
+         },
+         {
+          "id": "with_optional_orientative_max",
+          "label": "Si eliges BETA Fuel + Nootropics Gel",
+          "kind": "orientative_max",
+          "includes_optional": true,
+          "servings": null,
+          "servings_max": 4,
+          "total_carbohydrate_g_max": 360,
+          "caffeine_mg_max": 200,
+          "intakes": [],
+          "reminders": false,
+          "basis": "undetermined",
+          "constraints": [
+           "Sustituye porciones del combustible principal: no se suma al plan sin opcional."
+          ]
+         }
+        ],
+        "default_strategy": "orientative_max",
+        "reminders": [],
+        "reminder_note": "Máximo orientativo: no se programan recordatorios."
+       }
+      }
+     }
+    ]
+   },
+   {
+    "producto": 36,
+    "nombre": "HYDRO Tablet Berry",
+    "fase": "durante",
+    "funcion": "hydration",
+    "opcional": true,
+    "cantidad": "1 porción (500 ml, ≈690 mg/L de sodio; rango respaldado 500–700 mg/L)",
+    "instrucciones": "1 porción (opcional); se prepara en 500 ml (volumen de preparación de una porción, no tus necesidades totales de hidratación); cuándo: durante el ejercicio, de forma flexible según tu tolerancia; sin horario ni plazo para terminar la porción (criterio del sistema P8)",
+    "objetivo": {
+     "nutrient": "sodium",
+     "type": "derived",
+     "min": 500,
+     "max": 700,
+     "unit": "mg/L",
+     "tier": "contextual",
+     "upper_orientative": null,
+     "contextual_min": null,
+     "contextual_max": null
+    },
+    "usage_plan": {
+     "type": "servings",
+     "servings": 1,
+     "concentration_mg_per_l": 690,
+     "hours": 4,
+     "per_serving": {
+      "nutrient": "sodium",
+      "amount": 345,
+      "unit": "mg"
+     },
+     "caffeine": null,
+     "orientative": null,
+     "contextual_target": null,
+     "applicability": {
+      "level": "direct",
+      "notes": []
+     },
+     "text": "1 porción (500 ml, ≈690 mg/L de sodio; rango respaldado 500–700 mg/L)",
+     "policy_version": "p-2026-12-29",
+     "preparation": {
+      "volume_ml": 500,
+      "note": "Los 500 ml corresponden al volumen de preparación de una porción de este producto y no representan tus necesidades totales de hidratación durante el entrenamiento.",
+      "needs_note": "El volumen que necesitas depende de tus pérdidas individuales de sudor, el ambiente, la duración y tu tolerancia.",
+      "basis": "operational_policy"
+     },
+     "policy_notes": [
+      "P8: apoyo de hidratación opcional; la evidencia lo respalda según el ambiente o la sudoración, no como una necesidad demostrada para ti. La app no mide tus pérdidas de sudor."
+     ],
+     "optional": true,
+     "timing_plan": {
+      "version": 1,
+      "phase": "durante",
+      "session_minutes": 240,
+      "format": "progressive_drink",
+      "optional": true,
+      "reference": "session_start",
+      "mode": "flexible",
+      "servings": 1,
+      "window": null,
+      "basis": "operational_policy",
+      "policies": [
+       "P8"
+      ],
+      "basis_note": "P8: consumo flexible durante el ejercicio, sin horario ni plazo para terminar la porción. Ni la evidencia ni la ficha oficial revisadas fijan una pauta.",
+      "first_intake_minute": null,
+      "last_intake_minute": null,
+      "interval_minutes": null,
+      "intakes": [],
+      "strategies": [],
+      "default_strategy": null,
+      "reminders": [],
+      "reminder_note": "Apoyo opcional: no se programan recordatorios automáticos mientras no elijas esta opción."
+     }
+    },
+    "alternativas": []
+   },
+   {
+    "producto": 5,
+    "nombre": "BETA Fuel + Nootropics Gel",
+    "fase": "durante",
+    "funcion": "caffeine",
+    "opcional": true,
+    "cantidad": "1 porción (200 mg ≈ 2.56 mg/kg)",
+    "instrucciones": "1 porción (opcional); si lo tomas, sustituye 1 porción(es) de BETA Fuel 40g Gel Orange (sus 40 g de carbohidrato cuentan en ese objetivo); cuándo: ventana de la ficha oficial: min 180–240 de la sesión; si eliges esta opción, aprox. en el min 210 (criterio del sistema P5); según la ficha oficial: máximo 1 porción al día",
+    "objetivo": {
+     "nutrient": "caffeine",
+     "type": "derived",
+     "min": 2,
+     "max": 3,
+     "unit": "mg/kg",
+     "tier": "contextual",
+     "upper_orientative": null,
+     "contextual_min": null,
+     "contextual_max": null
+    },
+    "usage_plan": {
+     "type": "servings",
+     "servings": 1,
+     "dose_mg_per_kg": 2.56,
+     "hours": 4,
+     "per_serving": {
+      "nutrient": "caffeine",
+      "amount": 200,
+      "unit": "mg"
+     },
+     "caffeine": {
+      "mg_min": 200,
+      "mg_max": 200,
+      "mg_per_kg_min": 2.56,
+      "mg_per_kg_max": 2.56
+     },
+     "orientative": null,
+     "contextual_target": null,
+     "applicability": {
+      "level": "direct",
+      "notes": []
+     },
+     "text": "1 porción (200 mg ≈ 2.56 mg/kg)",
+     "policy_version": "p-2026-12-29",
+     "policy_notes": [
+      "P4: \"ejercicio prolongado\" se interpreta como > 150 min (límite AIS de ejercicio prolongado); el fabricante no fija una duración",
+      "Apoyo nutricional opcional: no conocemos tu alimentación diaria, así que no es una necesidad demostrada para ti.",
+      "Las dosis de cafeína de la evidencia son dosis ergogénicas estudiadas, no límites universales de seguridad: la respuesta es individual. Pruébala antes en entrenamiento."
+     ],
+     "optional": true,
+     "window": {
+      "from_minute": 180,
+      "to_minute": 240,
+      "minutes": 60,
+      "basis": "ventana orientativa al final de la sesión declarada por la ficha oficial"
+     },
+     "replaces": {
+      "product_id": 25,
+      "product_name": "BETA Fuel 40g Gel Orange",
+      "servings": 1,
+      "carbohydrate_g": 40
+     },
+     "timing_plan": {
+      "version": 1,
+      "phase": "durante",
+      "session_minutes": 240,
+      "format": "discrete",
+      "optional": true,
+      "reference": "session_start",
+      "mode": "window",
+      "servings": 1,
+      "window": {
+       "from_minute": 180,
+       "to_minute": 240,
+       "basis": "manufacturer"
+      },
+      "basis": "manufacturer",
+      "policies": [
+       "P4",
+       "P5"
+      ],
+      "basis_note": "La ventana (última parte de la sesión) procede de la ficha oficial; el minuto orientativo dentro de ella y el margen de 10 min antes del final son criterios del sistema (P5), no del fabricante.",
+      "operational_intake": {
+       "minute": 210,
+       "window": {
+        "from_minute": 195,
+        "to_minute": 225
+       },
+       "basis": "operational_policy"
+      },
+      "operational_intakes_by_strategy": null,
+      "first_intake_minute": 210,
+      "last_intake_minute": 210,
+      "interval_minutes": null,
+      "intakes": [
+       {
+        "minute": 210,
+        "reminder_minute": 210,
+        "window": {
+         "from_minute": 195,
+         "to_minute": 225
+        },
+        "mode": "intake",
+        "product_id": 5
+       }
+      ],
+      "strategies": [],
+      "default_strategy": null,
+      "reminders": [],
+      "reminder_note": "Apoyo opcional: no se programan recordatorios automáticos mientras no elijas esta opción."
+     }
+    },
+    "alternativas": []
+   },
+   {
+    "producto": 11,
+    "nombre": "REGO Rapid Recovery",
+    "fase": "despues",
+    "funcion": "protein_support",
+    "opcional": true,
+    "cantidad": "1 porción (20 g)",
+    "instrucciones": "1 porción (opcional); cuándo: después de terminar, dentro de ~30 min según la ficha oficial",
+    "objetivo": {
+     "nutrient": "protein",
+     "type": "derived",
+     "min": 20,
+     "max": 40,
+     "unit": "g",
+     "tier": "principal",
+     "upper_orientative": null,
+     "contextual_min": null,
+     "contextual_max": null
+    },
+    "usage_plan": {
+     "type": "servings",
+     "servings": 1,
+     "hours": 4,
+     "per_serving": {
+      "nutrient": "protein",
+      "amount": 20,
+      "unit": "g"
+     },
+     "caffeine": null,
+     "orientative": null,
+     "contextual_target": null,
+     "applicability": {
+      "level": "direct",
+      "notes": []
+     },
+     "text": "1 porción (20 g)",
+     "policy_version": "p-2026-12-29",
+     "policy_notes": [
+      "P1: una sola toma proteica por sesión, preferentemente después del ejercicio.",
+      "La evidencia prioriza la ingesta proteica diaria total; esta toma puede cubrirse también con alimentos.",
+      "Apoyo nutricional opcional: no conocemos tu alimentación diaria, así que no es una necesidad demostrada para ti."
+     ],
+     "optional": true,
+     "timing_plan": {
+      "version": 1,
+      "phase": "despues",
+      "session_minutes": 240,
+      "format": "discrete",
+      "optional": true,
+      "official_instruction": {
+       "text": "Inmediatamente después; otras páginas oficiales de SiS mencionan dentro de ~30 min.",
+       "claim_key": "current-rego-post",
+       "basis": "manufacturer"
+      },
+      "reference": "session_end",
+      "mode": "after",
+      "servings": 1,
+      "window": {
+       "from_minute": 0,
+       "to_minute": 30,
+       "basis": "manufacturer"
+      },
+      "basis": "manufacturer",
+      "policies": [
+       "P7"
+      ],
+      "basis_note": "Ventana de la ficha oficial del producto (hasta ~30 min después de terminar); no es una ventana anabólica obligatoria.",
+      "first_intake_minute": null,
+      "last_intake_minute": null,
+      "interval_minutes": null,
+      "intakes": [],
+      "strategies": [],
+      "default_strategy": null,
+      "reminders": [],
+      "reminder_note": "Apoyo opcional: no se programan recordatorios automáticos mientras no elijas esta opción."
+     }
+    },
+    "alternativas": [
+     {
+      "producto": 12,
+      "nombre": "REGO Rapid Recovery+",
+      "usage_plan": {
+       "type": "servings",
+       "servings": 1,
+       "hours": 4,
+       "per_serving": {
+        "nutrient": "protein",
+        "amount": 24,
+        "unit": "g"
+       },
+       "caffeine": null,
+       "orientative": null,
+       "contextual_target": null,
+       "applicability": {
+        "level": "direct",
+        "notes": []
+       },
+       "text": "1 porción (24 g)",
+       "policy_version": "p-2026-12-29",
+       "timing_plan": {
+        "version": 1,
+        "phase": "despues",
+        "session_minutes": 240,
+        "format": "discrete",
+        "optional": true,
+        "official_instruction": {
+         "text": "Dentro de aproximadamente 30 min de finalizar, según la página oficial de gama.",
+         "claim_key": "current-regoplus-post",
+         "basis": "manufacturer"
+        },
+        "reference": "session_end",
+        "mode": "after",
+        "servings": 1,
+        "window": {
+         "from_minute": 0,
+         "to_minute": 30,
+         "basis": "manufacturer"
+        },
+        "basis": "manufacturer",
+        "policies": [
+         "P7"
+        ],
+        "basis_note": "Ventana de la ficha oficial del producto (hasta ~30 min después de terminar); no es una ventana anabólica obligatoria.",
+        "first_intake_minute": null,
+        "last_intake_minute": null,
+        "interval_minutes": null,
+        "intakes": [],
+        "strategies": [],
+        "default_strategy": null,
+        "reminders": [],
+        "reminder_note": "Alternativa: se toma en lugar del principal; no se programan recordatorios."
+       }
+      }
+     },
+     {
+      "producto": 13,
+      "nombre": "SiS Protein Bars",
+      "usage_plan": {
+       "type": "servings",
+       "servings": 1,
+       "hours": 4,
+       "per_serving": {
+        "nutrient": "protein",
+        "amount": 20,
+        "unit": "g"
+       },
+       "caffeine": null,
+       "orientative": null,
+       "contextual_target": null,
+       "applicability": {
+        "level": "direct",
+        "notes": []
+       },
+       "text": "1 porción (20 g)",
+       "policy_version": "p-2026-12-29",
+       "timing_plan": {
+        "version": 1,
+        "phase": "despues",
+        "session_minutes": 240,
+        "format": "discrete",
+        "optional": true,
+        "official_instruction": null,
+        "reference": "session_end",
+        "mode": "after",
+        "servings": 1,
+        "window": {
+         "from_minute": 0,
+         "to_minute": 120,
+         "basis": "operational_policy"
+        },
+        "basis": "operational_policy",
+        "policies": [
+         "P7"
+        ],
+        "basis_note": "P7: después de terminar, orientativamente en las 2 h siguientes; el aviso 30 min después de terminar es un criterio del sistema, no una ventana obligatoria.",
+        "first_intake_minute": null,
+        "last_intake_minute": null,
+        "interval_minutes": null,
+        "intakes": [],
+        "strategies": [],
+        "default_strategy": null,
+        "reminders": [],
+        "reminder_note": "Alternativa: se toma en lugar del principal; no se programan recordatorios."
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "explicaciones": [
+   {
+    "producto": 25,
+    "origen": "llm",
+    "texto": "La evidencia respalda el uso de carbohidratos durante eventos de resistencia prolongados para favorecer el rendimiento, recomendando el empleo de múltiples transportadores cuando se buscan ingestas elevadas. Existe evidencia sobre la formulación que indica que ciertas proporciones de fructosa y maltodextrina permiten tasas altas de oxidación exógena, aunque la bibliografía disponible proviene de estudios específicos en ciclistas y ensayos sobre formatos de consumo que no demuestran por sí solos la superioridad directa del producto comercial. Cabe destacar que la evidencia procede de los ingre…"
+   },
+   {
+    "producto": 36,
+    "origen": "llm",
+    "texto": "Este producto se plantea como un apoyo nutricional opcional para la hidratación y el aporte de electrolitos. La literatura institucional respalda la reposición de sodio en situaciones específicas como el ejercicio en condiciones de calor o ante pérdidas elevadas por sudor. La evidencia disponible se refiere al ingrediente y a la formulación, cuenta con un respaldo contextual menor e incierto, y el volumen de preparación indicado corresponde únicamente a la porción sin reflejar las necesidades totales de hidratación."
+   },
+   {
+    "producto": 5,
+    "origen": "llm",
+    "texto": "Se ofrece como un apoyo nutricional opcional que aporta cafeína para su uso durante la actividad de resistencia. Las directrices científicas contemplan el uso de dosis moderadas o bajas de cafeína administradas antes y durante el ejercicio, habitualmente combinadas con carbohidratos. La evidencia procede de estudios sobre el ingrediente y no directamente del producto comercial, con un respaldo de carácter contextual e incierto, por lo que su conveniencia depende de la respuesta individual y debe probarse previamente."
+   },
+   {
+    "producto": 11,
+    "origen": "llm",
+    "texto": "Este producto actúa como un complemento opcional enfocado en el aporte proteico para la recuperación. Las directrices generales señalan que la ingesta de proteínas contribuye a la respuesta anabólica asociada al ejercicio, estando su optimización sujeta a la tolerancia individual y al total diario consumido. La literatura existente respalda el nutriente y la formulación, no el producto específico, y se enmarca dentro de las pautas generales de ingesta proteica."
+   }
+  ],
+  "respaldo": [
+   {
+    "producto": 25,
+    "texto": "AIS Sports Supplement Framework: Sports Drinks (Group A) (s. f.): Para eventos de ultra-resistencia de duración >2.5–3 h, AIS indica objetivos de carbohidratos de hasta 90 g/h; las ingestas altas se favorecen con múltiples carbohidratos transportables."
+   },
+   {
+    "producto": 36,
+    "texto": "AIS Sports Supplement Framework: Electrolyte Replacement Supplements (Group A) (s. f.): AIS respalda la reposición de electrolitos en situaciones específicas: preejercicio en calor/hiperhidratación, durante pérdidas altas o prolongadas de sudor y postejercicio para rehidratación tras déficits moderados-grandes. Es un apoyo opcional."
+   },
+   {
+    "producto": 5,
+    "texto": "IOC consensus statement: dietary supplements and the high-performance athlete (2018): El consenso también describe dosis menores de cafeína (<3 mg/kg, alrededor de 200 mg) administradas antes y durante ejercicio de resistencia, habitualmente junto con carbohidratos. Es un apoyo opcional."
+   },
+   {
+    "producto": 11,
+    "texto": "International Society of Sports Nutrition Position Stand: protein and exercise (2017): La proteína ingerida antes o después del ejercicio puede contribuir a la respuesta anabólica; el timing óptimo es flexible y depende de tolerancia y de la ingesta total diaria. Es un apoyo opcional."
+   }
+  ]
+ },
+ {
+  "sesion": 53,
+  "formulario": {
+   "type": "fuerza",
+   "intensity": "alta",
+   "durationMin": 60,
+   "weather": "soleado",
+   "sport_type": "10K",
+   "notes": null
+  },
+  "normalizado": {
+   "type": "fuerza",
+   "intensity": "alto",
+   "durationMin": 60,
+   "weather": "calido",
+   "sport_type": "10K",
+   "notes": null
+  },
+  "politicas": "p-2026-12-29",
+  "modo_gemini": "llm",
+  "error_proveedor": null,
+  "latencia_ms": 1932,
+  "plan_identico_con_y_sin_gemini": true,
+  "notas_sesion": [],
+  "cafeina": null,
+  "decisiones": [
+   {
+    "slot": "antes|protein_support",
+    "reason": "P1: como máximo una toma proteica por sesión (se prefiere después del ejercicio)"
+   }
+  ],
+  "fases_omitidas": [
+   {
+    "timing": "antes",
+    "reason": "Había opciones con evidencia, pero no se recomiendan: P1: como máximo una toma proteica por sesión (se prefiere después del ejercicio)."
+   },
+   {
+    "timing": "diario",
+    "reason": "Ningún claim revisado justifica un uso diario para los productos candidatos (no se infiere de la categoría)."
+   }
+  ],
+  "rechazadas": [],
+  "plan": [
+   {
+    "producto": 36,
+    "nombre": "HYDRO Tablet Berry",
+    "fase": "durante",
+    "funcion": "hydration",
+    "opcional": true,
+    "cantidad": "1 porción (500 ml, ≈690 mg/L de sodio; rango respaldado 500–700 mg/L)",
+    "instrucciones": "1 porción (opcional); se prepara en 500 ml (volumen de preparación de una porción, no tus necesidades totales de hidratación); cuándo: durante el ejercicio, de forma flexible según tu tolerancia; sin horario ni plazo para terminar la porción (criterio del sistema P8)",
+    "objetivo": {
+     "nutrient": "sodium",
+     "type": "derived",
+     "min": 500,
+     "max": 700,
+     "unit": "mg/L",
+     "tier": "contextual",
+     "upper_orientative": null,
+     "contextual_min": null,
+     "contextual_max": null
+    },
+    "usage_plan": {
+     "type": "servings",
+     "servings": 1,
+     "concentration_mg_per_l": 690,
+     "hours": 1,
+     "per_serving": {
+      "nutrient": "sodium",
+      "amount": 345,
+      "unit": "mg"
+     },
+     "caffeine": null,
+     "orientative": null,
+     "contextual_target": null,
+     "applicability": {
+      "level": "direct",
+      "notes": []
+     },
+     "text": "1 porción (500 ml, ≈690 mg/L de sodio; rango respaldado 500–700 mg/L)",
+     "policy_version": "p-2026-12-29",
+     "preparation": {
+      "volume_ml": 500,
+      "note": "Los 500 ml corresponden al volumen de preparación de una porción de este producto y no representan tus necesidades totales de hidratación durante el entrenamiento.",
+      "needs_note": "El volumen que necesitas depende de tus pérdidas individuales de sudor, el ambiente, la duración y tu tolerancia.",
+      "basis": "operational_policy"
+     },
+     "policy_notes": [
+      "P8: apoyo de hidratación opcional; la evidencia lo respalda según el ambiente o la sudoración, no como una necesidad demostrada para ti. La app no mide tus pérdidas de sudor."
+     ],
+     "optional": true,
+     "timing_plan": {
+      "version": 1,
+      "phase": "durante",
+      "session_minutes": 60,
+      "format": "progressive_drink",
+      "optional": true,
+      "reference": "session_start",
+      "mode": "flexible",
+      "servings": 1,
+      "window": null,
+      "basis": "operational_policy",
+      "policies": [
+       "P8"
+      ],
+      "basis_note": "P8: consumo flexible durante el ejercicio, sin horario ni plazo para terminar la porción. Ni la evidencia ni la ficha oficial revisadas fijan una pauta.",
+      "first_intake_minute": null,
+      "last_intake_minute": null,
+      "interval_minutes": null,
+      "intakes": [],
+      "strategies": [],
+      "default_strategy": null,
+      "reminders": [],
+      "reminder_note": "Apoyo opcional: no se programan recordatorios automáticos mientras no elijas esta opción."
+     }
+    },
+    "alternativas": []
+   },
+   {
+    "producto": 11,
+    "nombre": "REGO Rapid Recovery",
+    "fase": "despues",
+    "funcion": "protein_support",
+    "opcional": true,
+    "cantidad": "1 porción (20 g)",
+    "instrucciones": "1 porción (opcional); cuándo: después de terminar, dentro de ~30 min según la ficha oficial",
+    "objetivo": {
+     "nutrient": "protein",
+     "type": "derived",
+     "min": 20,
+     "max": 40,
+     "unit": "g",
+     "tier": "principal",
+     "upper_orientative": null,
+     "contextual_min": null,
+     "contextual_max": null
+    },
+    "usage_plan": {
+     "type": "servings",
+     "servings": 1,
+     "hours": 1,
+     "per_serving": {
+      "nutrient": "protein",
+      "amount": 20,
+      "unit": "g"
+     },
+     "caffeine": null,
+     "orientative": null,
+     "contextual_target": null,
+     "applicability": {
+      "level": "direct",
+      "notes": []
+     },
+     "text": "1 porción (20 g)",
+     "policy_version": "p-2026-12-29",
+     "policy_notes": [
+      "P1: una sola toma proteica por sesión, preferentemente después del ejercicio.",
+      "La evidencia prioriza la ingesta proteica diaria total; esta toma puede cubrirse también con alimentos.",
+      "Apoyo nutricional opcional: no conocemos tu alimentación diaria, así que no es una necesidad demostrada para ti."
+     ],
+     "optional": true,
+     "timing_plan": {
+      "version": 1,
+      "phase": "despues",
+      "session_minutes": 60,
+      "format": "discrete",
+      "optional": true,
+      "official_instruction": {
+       "text": "Inmediatamente después; otras páginas oficiales de SiS mencionan dentro de ~30 min.",
+       "claim_key": "current-rego-post",
+       "basis": "manufacturer"
+      },
+      "reference": "session_end",
+      "mode": "after",
+      "servings": 1,
+      "window": {
+       "from_minute": 0,
+       "to_minute": 30,
+       "basis": "manufacturer"
+      },
+      "basis": "manufacturer",
+      "policies": [
+       "P7"
+      ],
+      "basis_note": "Ventana de la ficha oficial del producto (hasta ~30 min después de terminar); no es una ventana anabólica obligatoria.",
+      "first_intake_minute": null,
+      "last_intake_minute": null,
+      "interval_minutes": null,
+      "intakes": [],
+      "strategies": [],
+      "default_strategy": null,
+      "reminders": [],
+      "reminder_note": "Apoyo opcional: no se programan recordatorios automáticos mientras no elijas esta opción."
+     }
+    },
+    "alternativas": [
+     {
+      "producto": 12,
+      "nombre": "REGO Rapid Recovery+",
+      "usage_plan": {
+       "type": "servings",
+       "servings": 1,
+       "hours": 1,
+       "per_serving": {
+        "nutrient": "protein",
+        "amount": 24,
+        "unit": "g"
+       },
+       "caffeine": null,
+       "orientative": null,
+       "contextual_target": null,
+       "applicability": {
+        "level": "direct",
+        "notes": []
+       },
+       "text": "1 porción (24 g)",
+       "policy_version": "p-2026-12-29",
+       "timing_plan": {
+        "version": 1,
+        "phase": "despues",
+        "session_minutes": 60,
+        "format": "discrete",
+        "optional": true,
+        "official_instruction": {
+         "text": "Dentro de aproximadamente 30 min de finalizar, según la página oficial de gama.",
+         "claim_key": "current-regoplus-post",
+         "basis": "manufacturer"
+        },
+        "reference": "session_end",
+        "mode": "after",
+        "servings": 1,
+        "window": {
+         "from_minute": 0,
+         "to_minute": 30,
+         "basis": "manufacturer"
+        },
+        "basis": "manufacturer",
+        "policies": [
+         "P7"
+        ],
+        "basis_note": "Ventana de la ficha oficial del producto (hasta ~30 min después de terminar); no es una ventana anabólica obligatoria.",
+        "first_intake_minute": null,
+        "last_intake_minute": null,
+        "interval_minutes": null,
+        "intakes": [],
+        "strategies": [],
+        "default_strategy": null,
+        "reminders": [],
+        "reminder_note": "Alternativa: se toma en lugar del principal; no se programan recordatorios."
+       }
+      }
+     },
+     {
+      "producto": 13,
+      "nombre": "SiS Protein Bars",
+      "usage_plan": {
+       "type": "servings",
+       "servings": 1,
+       "hours": 1,
+       "per_serving": {
+        "nutrient": "protein",
+        "amount": 20,
+        "unit": "g"
+       },
+       "caffeine": null,
+       "orientative": null,
+       "contextual_target": null,
+       "applicability": {
+        "level": "direct",
+        "notes": []
+       },
+       "text": "1 porción (20 g)",
+       "policy_version": "p-2026-12-29",
+       "timing_plan": {
+        "version": 1,
+        "phase": "despues",
+        "session_minutes": 60,
+        "format": "discrete",
+        "optional": true,
+        "official_instruction": null,
+        "reference": "session_end",
+        "mode": "after",
+        "servings": 1,
+        "window": {
+         "from_minute": 0,
+         "to_minute": 120,
+         "basis": "operational_policy"
+        },
+        "basis": "operational_policy",
+        "policies": [
+         "P7"
+        ],
+        "basis_note": "P7: después de terminar, orientativamente en las 2 h siguientes; el aviso 30 min después de terminar es un criterio del sistema, no una ventana obligatoria.",
+        "first_intake_minute": null,
+        "last_intake_minute": null,
+        "interval_minutes": null,
+        "intakes": [],
+        "strategies": [],
+        "default_strategy": null,
+        "reminders": [],
+        "reminder_note": "Alternativa: se toma en lugar del principal; no se programan recordatorios."
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "explicaciones": [
+   {
+    "producto": 36,
+    "origen": "llm",
+    "texto": "Este producto actúa como apoyo nutricional opcional para la hidratación y el aporte de sodio. Su respaldo se basa en el ingrediente y la formulación, y cuenta con evidencia contextual de nivel menor e incierto. Las directrices oficiales apoyan la reposición de electrolitos en situaciones específicas como el ejercicio en ambientes calurosos o con pérdidas elevadas de sudor, según se indica en la literatura sobre el sodio y la hidratación."
+   },
+   {
+    "producto": 11,
+    "origen": "llm",
+    "texto": "Este complemento opcional aporta proteína para la recuperación. La evidencia disponible se refiere al ingrediente y la formulación, no de forma directa al producto específico. Las directrices indican que la proteína ingerida en las fases en torno al ejercicio puede contribuir a la respuesta anabólica, siendo el timing flexible y dependiendo de la tolerancia y de la ingesta proteica diaria total."
+   }
+  ],
+  "respaldo": [
+   {
+    "producto": 36,
+    "texto": "AIS Sports Supplement Framework: Electrolyte Replacement Supplements (Group A) (s. f.): AIS respalda la reposición de electrolitos en situaciones específicas: preejercicio en calor/hiperhidratación, durante pérdidas altas o prolongadas de sudor y postejercicio para rehidratación tras déficits moderados-grandes. Es un apoyo opcional."
+   },
+   {
+    "producto": 11,
+    "texto": "International Society of Sports Nutrition Position Stand: protein and exercise (2017): La proteína ingerida antes o después del ejercicio puede contribuir a la respuesta anabólica; el timing óptimo es flexible y depende de tolerancia y de la ingesta total diaria. Es un apoyo opcional."
+   }
+  ]
+ }
+]

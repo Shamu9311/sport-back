@@ -11,7 +11,7 @@
 import {
   P5_ROUND_MINUTES, P5_END_MARGIN_MINUTES, P5_MAX_HALF_WINDOW_MINUTES, P5_NOTE, P6_NOTE,
   P7_PRE_WINDOW, P7_PRE_REMINDER_MINUTES, P7_POST_WINDOW, P7_POST_REMINDER_MINUTES, P7_PRE_NOTE, P7_POST_NOTE,
-  OPTIONAL_NO_REMINDER_NOTE,
+  OPTIONAL_NO_REMINDER_NOTE, P8_TIMING_NOTE,
 } from './recommendationPolicy.js';
 
 export const TIMING_PLAN_VERSION = 1;
@@ -241,6 +241,12 @@ export function buildTimingPlan(pair, session, { chosen = [], alternative = fals
   const undetermined = (why) => base(pair, session, { reference: 'session_start', mode: 'undetermined', servings: null, window: null,
     basis: 'undetermined', policies: [], basis_note: why, intakes: [], strategies: [], default_strategy: null,
     first_intake_minute: null, last_intake_minute: null, interval_minutes: null, reminders: [], reminder_note: reminderNote });
+  // P8: hidratación contextual → consumo flexible. No depende de la duración ni se reparte con P5.
+  if (pair.contextual_hydration) {
+    return base(pair, session, { reference: 'session_start', mode: 'flexible', servings: pair.plan?.servings ?? 1, window: null,
+      basis: 'operational_policy', policies: ['P8'], basis_note: P8_TIMING_NOTE, first_intake_minute: null, last_intake_minute: null,
+      interval_minutes: null, intakes: [], strategies: [], default_strategy: null, reminders: [], reminder_note: reminderNote });
+  }
   if (!D) return undetermined('Duración de la sesión desconocida: no se puede fijar un momento de consumo.');
 
   const progressive = consumptionFormat(pair) === 'progressive_drink';
@@ -410,6 +416,7 @@ export function timingPlanText(tp) {
         : 'después de terminar, orientativamente en las 2 h siguientes (criterio del sistema P7)';
     case 'daily': return null;
     case 'undetermined': return 'momento no determinado';
+    case 'flexible': return 'durante el ejercicio, de forma flexible según tu tolerancia; sin horario ni plazo para terminar la porción (criterio del sistema P8)';
     case 'max_only': return 'sin pauta fija ni calendario: máximo orientativo según tu tolerancia';
     case 'window': {
       const head = `ventana de la ficha oficial: min ${tp.window.from_minute}–${tp.window.to_minute} de la sesión`;

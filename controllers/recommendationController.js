@@ -3,6 +3,7 @@ import pool from '../config/db.js';
 import { getCandidateProducts } from '../services/retrievalService.js';
 import { generateRecommendations } from '../services/llmService.js';
 import { sendError, sendSuccess } from '../utils/apiResponse.js';
+import { normalizeTrainingData } from '../services/inputNormalization.js';
 import Feedback from '../models/feedbackModel.js';
 import Recommendation from '../models/recommendationModel.js';
 import { isEvidenceRagEnabled } from '../services/evidenceRetrievalService.js';
@@ -20,13 +21,13 @@ export const getRecommendations = async (req, res) => {
         const userProfile = profileRows[0];
 
         // 2. Paso de Recuperación (Retriever) - Ahora con soporte de vector search
-        const trainingData = req.body.trainingData || {};
+        const trainingData = normalizeTrainingData(req.body?.trainingData || {});
         const enrichedProfile = {
             ...userProfile,
             training_type: trainingData.type || userProfile.training_type,
             sport_type: trainingData.sport_type || userProfile.sport_type,
             intensity: trainingData.intensity || userProfile.intensity,
-            duration: trainingData.durationMin || trainingData.duration || userProfile.duration,
+            duration: trainingData.durationMin || userProfile.duration,
         };
         const candidateProducts = await getCandidateProducts(enrichedProfile, trainingData);
 
@@ -47,7 +48,7 @@ export const getRecommendations = async (req, res) => {
                 result.recommendations.map((rec) => toRecommendationInput(rec, { userId, sessionId: null })));
             return sendSuccess(res, 200, {
                 message: saved.length ? result.llmReasoning : 'No hay evidencia suficiente para recomendar productos en este contexto.',
-                data: { recommendations: saved, omitted_phases: result.omittedPhases, caffeine_total: result.caffeine },
+                data: { recommendations: saved, omitted_phases: result.omittedPhases, caffeine_total: result.caffeine, session_notes: result.sessionNotes || [] },
             });
         }
 
@@ -144,6 +145,7 @@ export const getRecommendations = async (req, res) => {
         });
 
     } catch (error) {
+        if (error.statusCode === 400) return sendError(res, 400, error.message);
         console.error("Error in getRecommendations controller:", error);
         // Distinguir errores
         if (error.message.includes("User profile not found") || error.message.includes("No candidate products")) {

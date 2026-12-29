@@ -2,22 +2,15 @@ import TrainingSession from '../models/trainingSessionModel.js';
 import Recommendation from '../models/recommendationModel.js';
 import TrainingRecommendationService from '../services/trainingRecommendationService.js';
 import { sendError, sendSuccess } from '../utils/apiResponse.js';
-
-/** Cafeína total de la sesión (Evidence RAG): suma de la cafeína de todas las porciones de las recomendaciones. */
-function caffeineTotal(recommendations) {
-  const parts = recommendations.map((r) => r.usage_plan?.caffeine).filter(Boolean);
-  if (!parts.length) return null;
-  const sum = (k) => Math.round(parts.reduce((t, p) => t + (p[k] || 0), 0) * 100) / 100;
-  return { mg_min: sum('mg_min'), mg_max: sum('mg_max'), mg_per_kg_min: sum('mg_per_kg_min'), mg_per_kg_max: sum('mg_per_kg_max') };
-}
+import { InvalidInputError, normalizeDuration, normalizeField, trainingDataFromSession } from '../services/inputNormalization.js';
+import { caffeineTotal } from '../services/caffeineSummary.js';
 
 const TIME_RE = /^([01]\d|2[0-3]):([0-5]\d)(:[0-5]\d)?$/;
 
 function validateTrainingFields(body, { requireAll = false } = {}) {
   const duration = body.duration_min ?? body.durationMin;
   if (requireAll || duration !== undefined) {
-    const d = parseInt(duration, 10);
-    if (!Number.isFinite(d) || d < 1 || d > 1440) {
+    if (normalizeDuration(duration).status !== 'ok') {
       return 'La duración debe estar entre 1 y 1440 minutos.';
     }
   }
@@ -34,6 +27,13 @@ function validateTrainingFields(body, { requireAll = false } = {}) {
     if (!formatted) {
       return 'Fecha de sesión inválida.';
     }
+  }
+  // La intensidad es obligatoria: decide qué evidencia y qué políticas se aplican. Un valor desconocido en cualquier
+  // campo categórico se rechaza; nunca se guarda ni se interpreta como otro valor.
+  for (const field of ['intensity', 'weather', 'type', 'sport_type']) {
+    const { status } = normalizeField(field, body[field]);
+    const required = field === 'intensity' && (requireAll || body[field] !== undefined);
+    if (status === 'unknown' || (required && status === 'missing')) return new InvalidInputError(field, body[field]).message;
   }
   return null;
 }
@@ -78,7 +78,7 @@ export const createSession = async (req, res) => {
       userId,
       sessionDate: session_date,
       startTime: start_time,
-      durationMin: duration_min,
+      durationMin: normalizeDuration(duration_min).value,
       intensity,
       type,
       weather,
@@ -87,19 +87,11 @@ export const createSession = async (req, res) => {
     });
 
     try {
-      const trainingData = {
-        type,
-        intensity,
-        durationMin: duration_min,
-        weather,
-        sport_type,
-        notes,
-      };
-
+      // Siempre los valores GUARDADOS (ya normalizados), nunca req.body: igual que al editar
       TrainingRecommendationService.generateTrainingRecommendations(
         userId,
         session.session_id,
-        trainingData
+        trainingDataFromSession(session)
       ).catch((err) => console.error('Error generando recomendaciones:', err));
     } catch (recError) {
       console.error('Error en generación de recomendaciones:', recError);
@@ -169,14 +161,8 @@ export const updateSession = async (req, res) => {
       recommendationsRegenerating = true;
       await Recommendation.deleteBySession(sessionId);
       const userId = req.user.id;
-      TrainingRecommendationService.generateTrainingRecommendations(userId, sessionId, {
-        type: updatedSession.type,
-        intensity: updatedSession.intensity,
-        durationMin: updatedSession.duration_min,
-        weather: updatedSession.weather,
-        sport_type: updatedSession.sport_type,
-        notes: updatedSession.notes,
-      }).catch((err) => console.error('Error regenerando recomendaciones:', err));
+      TrainingRecommendationService.generateTrainingRecommendations(userId, sessionId, trainingDataFromSession(updatedSession))
+        .catch((err) => console.error('Error regenerando recomendaciones:', err));
     }
 
     return sendSuccess(res, 200, {
