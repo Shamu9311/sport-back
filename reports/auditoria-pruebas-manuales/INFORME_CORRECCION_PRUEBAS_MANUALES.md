@@ -336,7 +336,7 @@ Las estrategias `with_optional_*` ya incluyen los 40 g y los 200 mg de Nootropic
 
 **Contraste con lo esperado:** los nueve resultados coinciden con los indicados en la aprobación. En la 44 y la 52 no se inventa un mínimo.
 
-La BETA Fuel 80 como alternativa: hasta 4 porciones en la 52 y hasta 6 en la 44, sin opcionales. En la 51 son 2 porciones sin opcional y 1 con Nootropics.
+La BETA Fuel 80 como alternativa: hasta 4 porciones en la 52 y hasta 6 en la 44, sin opcionales. En la 51 son 2 porciones sin opcional. Combinada con Nootropics la cantidad calculada sería 1 porción (120 g en total), pero el servidor descarta esa estrategia (`discarded_strategies`): al repartir las tomas, ninguna cae dentro de la ventana oficial de Nootropics. Por eso no aparece en la tabla.
 
 ## 8. Pruebas automatizadas
 
@@ -482,6 +482,7 @@ Los 8 registros que faltan en `product_ingredients` son el carbohidrato por porc
 - **Validador:** se basa en patrones de texto. Puede rechazar alguna frase correcta (se usa el respaldo) y no detecta toda contradicción posible.
 - **Intensidad media prolongada:** solo hay máximo, porque el corpus no respalda un mínimo.
 - **Clima:** se mantienen equivalencias amplias, como `soleado` = calor.
+- **Alternativa BETA Fuel 80 con Nootropics en 185 min:** no tiene una distribución temporal viable. La cantidad calculada (1 porción) queda en `usage_plan.discrete`, pero no hay estrategia que la use.
 - **Estado al editar:** la lectura breve de `ready` con lista vacía sigue pendiente.
 - **Recomendaciones históricas:** conservan los errores con los que se generaron. No sirven para validar la versión nueva.
 
