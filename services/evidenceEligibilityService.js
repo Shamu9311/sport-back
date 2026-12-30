@@ -1040,6 +1040,25 @@ function syncQuantity(up) {
   up.text = discreteQuantity(shown);
 }
 
+/**
+ * El plan con el producto opcional solo se ofrece si tiene una estrategia temporal viable. Si se descartó, los campos de
+ * consumo quedan con el plan sin el opcional y el cálculo descartado pasa a timing_plan.discarded_strategies (traza técnica).
+ */
+function dropDiscardedOptional(up) {
+  const tp = up.timing_plan;
+  if (!up.discrete_without_optional || (tp?.strategies || []).some((s) => s.includes_optional)) return;
+  const discarded = up.discrete;
+  const { without, ...plan } = up.discrete_without_optional;
+  up.discrete = plan;
+  delete up.discrete_without_optional;
+  tp.discarded_strategies = (tp.discarded_strategies || []).map((s) => (s.id.startsWith('with_optional')
+    ? { ...s, available: false, discarded_plan: { servings_min: discarded.servings_min, servings_max: discarded.servings_max,
+      total_g_max: discarded.total_g_max, complements: discarded.complements } } : { ...s, available: false }));
+  up.not_combinable_with = { product_names: without,
+    note: `En esta sesión no se ofrece un plan que combine este producto con ${without.join(' ni con ')}: no hay una distribución de tomas compatible. No los combines por tu cuenta.` };
+  syncQuantity(up);
+}
+
 /** La cantidad no puede anunciar más porciones de las que tienen una distribución temporal viable (P5). */
 function capToFeasible(pair, up, session) {
   const strategies = (up.timing_plan?.strategies || []).filter((s) => s.servings != null);
@@ -1309,7 +1328,10 @@ export function selectSlots(eligible, { session = {}, caffeineBands = [], max = 
   for (const rec of [...chosen.filter(isFuel), ...chosen.filter((r) => !isFuel(r))]) {
     rec.usage_plan.timing_plan = buildTimingPlan(rec, session, { chosen });
     const tp = rec.usage_plan.timing_plan;
-    if (isFuel(rec)) capToFeasible(rec, rec.usage_plan, session);
+    if (isFuel(rec)) {
+      dropDiscardedOptional(rec.usage_plan);
+      capToFeasible(rec, rec.usage_plan, session);
+    }
     rec.plan = { ...rec.plan, quantity: rec.usage_plan.text, interval_minutes: tp.interval_minutes ?? null };
   }
 
@@ -1337,6 +1359,7 @@ export function selectSlots(eligible, { session = {}, caffeineBands = [], max = 
       }
       alt.usage_plan.timing_plan = buildTimingPlan({ ...fit.pair, optional: rec.optional, contextual_hydration: isContextualHydration(rec.role, fit.pair),
         usage_plan: alt.usage_plan }, session, { chosen, alternative: true });
+      dropDiscardedOptional(alt.usage_plan);
       if (alt.usage_plan.discrete) capToFeasible(fit.pair, alt.usage_plan, session);
       rec.alternatives.push(alt);
     }

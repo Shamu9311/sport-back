@@ -2,7 +2,7 @@
 
 - **Fecha:** 2026-12-29.
 - **Alcance:** solo diagnóstico, en modo de solo lectura. No se modificó código, prompt, corpus, políticas, recomendaciones históricas ni base de datos. El único archivo creado en el repositorio es este informe.
-- **Objeto:** sesiones 44 y 46–53 (`user_id` 19, `profile_id` 15), creadas en la app el 2026-12-29.
+- **Objeto:** sesiones 44 y 46–53, creadas en la app el 2026-12-29.
 
 ---
 
@@ -948,7 +948,7 @@ No se propone modificarlas. Las nueve sesiones se generaron con la entrada defec
 
 Todas de solo lectura:
 
-- `user_profiles` y `user_product_feedback` del usuario 19 (sin feedback).
+- `user_profiles` y `user_product_feedback` del perfil de prueba (sin feedback).
 - `training_sessions`, `recommendations`, `recommendation_alternatives` y `recommendation_evidence` de las sesiones 44 y 46–53, y la evidencia de la 43.
 - En ambas BD: conteos de todas las tablas, `schema_migrations`, `evidence_sources`, `evidence_claims`, `v_claim_timing_support`, `product_type_functional_roles`, `functional_role_nutrients`, `product_ingredients` y `product_formulations`.
 - Modelos de `product_embeddings` y `evidence_chunks`.

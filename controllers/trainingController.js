@@ -3,6 +3,7 @@ import Recommendation from '../models/recommendationModel.js';
 import TrainingRecommendationService from '../services/trainingRecommendationService.js';
 import { sendError, sendSuccess } from '../utils/apiResponse.js';
 import { InvalidInputError, normalizeDuration, normalizeField, trainingDataFromSession } from '../services/inputNormalization.js';
+import { isEvidenceRagEnabled } from '../services/evidenceRetrievalService.js';
 import { caffeineTotal } from '../services/caffeineSummary.js';
 
 const TIME_RE = /^([01]\d|2[0-3]):([0-5]\d)(:[0-5]\d)?$/;
@@ -112,15 +113,15 @@ export const getSessionRecommendations = async (req, res) => {
     const { id: sessionId } = req.params;
     const userId = req.user.id;
 
-    const recommendations = await TrainingRecommendationService.getTrainingSessionRecommendations(
+    // Estado y lista de la misma instantánea (el de req.trainingSession se leyó antes y puede estar superado)
+    const { status, note, recommendations } = await TrainingRecommendationService.getTrainingSessionRecommendations(
       userId,
       sessionId
     );
 
     // meta solo se informa en Evidence RAG: permite al frontend distinguir "generando" de "sin evidencia suficiente"
-    const session = req.trainingSession || {};
-    const meta = session.recommendation_status
-      ? { recommendation_status: session.recommendation_status, recommendation_note: session.recommendation_note || null,
+    const meta = status
+      ? { recommendation_status: status, recommendation_note: note || null,
         caffeine_total: caffeineTotal(recommendations) }
       : undefined;
     return sendSuccess(res, 200, { data: recommendations, ...(meta ? { meta } : {}) });
@@ -159,7 +160,10 @@ export const updateSession = async (req, res) => {
 
     if (regenerate) {
       recommendationsRegenerating = true;
-      await Recommendation.deleteBySession(sessionId);
+      // 'pending' ANTES de borrar y en la misma transacción: el estado nunca dice 'ready' con la lista ya vacía
+      const status = isEvidenceRagEnabled() ? 'pending' : null;
+      await Recommendation.resetForRegeneration(sessionId, status);
+      Object.assign(updatedSession, { recommendation_status: status, recommendation_note: null });
       const userId = req.user.id;
       TrainingRecommendationService.generateTrainingRecommendations(userId, sessionId, trainingDataFromSession(updatedSession))
         .catch((err) => console.error('Error regenerando recomendaciones:', err));

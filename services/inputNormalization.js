@@ -128,6 +128,12 @@ export function trainingDataFromSession(session) {
   };
 }
 
+/** ¿Los datos que influyen en las recomendaciones son los mismos? (las notas no influyen: no provocan regeneración) */
+export function sameTrainingInputs(a, b) {
+  const [x, y] = [normalizeTrainingData(a), normalizeTrainingData(b)];
+  return ['type', 'intensity', 'durationMin', 'weather', 'sport_type'].every((k) => (x[k] ?? null) === (y[k] ?? null));
+}
+
 export const PROFILE_FIELDS = ['gender', 'activity_level', 'training_frequency', 'primary_goal', 'sweat_level', 'caffeine_tolerance'];
 
 /** La BD admite UNA restricción: con varias se rechaza en lugar de descartar alguna en silencio. */

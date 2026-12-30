@@ -10,6 +10,7 @@ import pool from '../../config/db.js';
 import { ingestFiles, listManifestFiles } from '../../scripts/ingestEvidence.js';
 import { normalizeSession } from '../../services/evidenceEligibilityService.js';
 import { POLICY_VERSION } from '../../services/recommendationPolicy.js';
+import Recommendation from '../../models/recommendationModel.js';
 import TrainingRecommendationService from '../../services/trainingRecommendationService.js';
 import { resetUserData } from '../db/resetTestDb.js';
 import { resetEvidenceAndIngredients, normalizeCatalog, withClient, silent } from '../evidence/helpers.js';
@@ -37,8 +38,9 @@ async function settled(token, id) {
   for (let i = 0; i < 240; i += 1) {
     const res = await request(app).get(`/api/training/${id}/recommendations`).set(authHeader(token));
     const status = res.body?.meta?.recommendation_status;
-    // Tras editar, el estado anterior ('ready') puede seguir visible un instante con la lista ya vacía
-    if ((status === 'ready' && res.body.data.length) || status === 'none') return { recs: res.body.data, meta: res.body.meta };
+    // 'ready' significa que la lista ya está: nunca puede verse 'ready' con la lista vacía ni 'pending' con la anterior
+    expect({ status, vacia: res.body.data.length === 0 }).toEqual({ status, vacia: status !== 'ready' });
+    if (status === 'ready' || status === 'none') return { recs: res.body.data, meta: res.body.meta };
     if (status === 'failed') throw new Error(`generación fallida en la sesión ${id}`);
     await new Promise((r) => setTimeout(r, 250));
   }
@@ -159,8 +161,13 @@ describe('Crear entrenamientos por la API: las nueve sesiones manuales', () => {
     expect(S.mtb185.meta.caffeine_total).toMatchObject({ base: { mg_max: 0 }, with_optional: { mg_min: 200, mg_max: 200, mg_per_kg_max: 2.56 } });
     // H6: la bebida de 80 g tiene un rango, no una equivalencia 1:1 con el gel de 40 g
     const alt = byId(S.mtb185.recs, GEL).alternatives.find((a) => a.product_id === DRINK).usage_plan;
-    expect(alt.discrete_without_optional).toMatchObject({ servings_min: 2, servings_max: 2, total_g_max: 160 });
-    expect(alt.discrete).toMatchObject({ servings_max: 1, total_g_max: 120 });
+    expect(alt.discrete).toMatchObject({ servings_min: 2, servings_max: 2, total_g_max: 160, complements: [] });
+    // La combinación con Nootropics se descartó: solo queda como traza, no en los campos de consumo
+    expect(alt.discrete_without_optional).toBeUndefined();
+    expect(alt.timing_plan.strategies.map((s) => s.id)).toEqual(['minimum']);
+    expect(alt.timing_plan.discarded_strategies).toEqual([expect.objectContaining({ id: 'with_optional_minimum', available: false,
+      reason: expect.stringContaining('ventana oficial'), discarded_plan: expect.objectContaining({ servings_max: 1, total_g_max: 120 }) })]);
+    expect(alt.not_combinable_with.note).toContain('Nootropics');
     expect(alt.timing_plan).toMatchObject({ mode: 'progressive', reminders: [] });
   });
 
@@ -246,6 +253,41 @@ describe('Crear, regenerar y generar bajo demanda dan el mismo plan', () => {
     const pick = (recs) => recs.map((r) => [r.product_id, r.usage_plan]).sort((a, b) => a[0] - b[0]);
     expect(pick(ui.body.data.recommendations)).toEqual(pick(first.recs));
   }, 120000);
+});
+
+describe('Estado durante la regeneración', () => {
+  it('al editar, el estado y la lista son coherentes en todo momento y una generación superada se descarta', async () => {
+    const who = await athlete(HIGH_SWEAT);
+    const s = await create(who, { ...MTB, duration_min: 185, intensity: 'alta', weather: 'soleado' });
+    const get = async () => (await request(app).get(`/api/training/${s.id}/recommendations`).set(authHeader(who.token))).body;
+    // Las dos regeneraciones se retienen y se lanzan a mano (sin temporizadores): se observa justo el instante del fallo
+    const held = [];
+    const hold = (...args) => { held.push(args); return Promise.resolve([]); };
+    spy.mockImplementationOnce(hold).mockImplementationOnce(hold);
+    const edit = (body) => request(app).put(`/api/training/${s.id}`).set(authHeader(who.token)).send(body);
+    const res = await edit({ duration_min: 60 });
+    expect(res.body.data.recommendation_status).toBe('pending');
+    expect(await get()).toMatchObject({ data: [], meta: { recommendation_status: 'pending', recommendation_note: null } });
+    await edit({ duration_min: 30, intensity: 'baja' });
+    expect(held.map((args) => args[2].durationMin)).toEqual([60, 30]);
+    // La primera edición (60 min) termina tarde: su resultado no se guarda ni cambia el estado
+    expect(await TrainingRecommendationService.generateTrainingRecommendations(...held[0])).toEqual([]);
+    expect(await get()).toMatchObject({ data: [], meta: { recommendation_status: 'pending' } });
+    await TrainingRecommendationService.generateTrainingRecommendations(...held[1]);
+    const end = await get();
+    expect(end.meta.recommendation_status).toBe('ready');
+    expect(ids(end.data)).toEqual([HYDRO]);
+  }, 120000);
+
+  it('una lectura simultánea al borrado nunca ve «ready» con la lista vacía', async () => {
+    const who = await athlete(HIGH_SWEAT);
+    const s = await create(who, { ...MTB, duration_min: 60, intensity: 'alta', weather: 'soleado' });
+    const reads = Array.from({ length: 6 }, () => Recommendation.getByTrainingSession(who.user.id, s.id));
+    const [, ...seen] = await Promise.all([Recommendation.resetForRegeneration(s.id, 'pending'), ...reads]);
+    seen.push(await Recommendation.getByTrainingSession(who.user.id, s.id));
+    for (const x of seen) expect(x.recommendations.length > 0).toBe(x.status === 'ready');
+    expect(seen.at(-1)).toMatchObject({ status: 'pending', recommendations: [] });
+  }, 60000);
 });
 
 describe('Valores inválidos: error controlado y nada guardado', () => {

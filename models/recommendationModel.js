@@ -1,5 +1,6 @@
 import { BaseModel } from './BaseModel.js';
 import { withTransaction } from '../config/db.js';
+import { sameTrainingInputs, trainingDataFromSession } from '../services/inputNormalization.js';
 
 /**
  * Evidencia de una recomendación para mostrar al usuario: título, año, tipo, resumen y DOI/URL.
@@ -33,10 +34,14 @@ class Recommendation extends BaseModel {
   static tableName = 'recommendations';
   static primaryKey = 'recommendation_id';
 
-  // Obtener recomendaciones para un entrenamiento específico
+  /**
+   * Recomendaciones de un entrenamiento JUNTO con su estado de generación. Una sola consulta = una sola instantánea: el
+   * estado y la lista nunca proceden de momentos distintos (p. ej. 'ready' leído antes y la lista ya borrada después).
+   */
   static async getByTrainingSession(userId, sessionId) {
     const { rows } = await this.pool.query(`
-      SELECT r.*,
+      SELECT s.recommendation_status AS session_status, s.recommendation_note AS session_note,
+             r.*,
              p.name as product_name,
              p.image_url,
              p.description,
@@ -45,16 +50,47 @@ class Recommendation extends BaseModel {
              r.recommended_quantity,
              r.timing_minutes,
              ${EVIDENCE_JSON}
-      FROM recommendations r
-      JOIN products p ON r.product_id = p.product_id
-      WHERE r.user_id = $1 AND r.session_id = $2
+      FROM training_sessions s
+      LEFT JOIN (recommendations r JOIN products p ON r.product_id = p.product_id)
+        ON r.session_id = s.session_id AND r.user_id = $1
+      WHERE s.session_id = $2
       ORDER BY r.recommended_at DESC, r.recommendation_id ASC
     `, [userId, sessionId]);
-    return rows;
+    return {
+      status: rows[0]?.session_status ?? null,
+      note: rows[0]?.session_note ?? null,
+      recommendations: rows.filter((r) => r.recommendation_id != null)
+        .map(({ session_status: _status, session_note: _note, ...rec }) => rec),
+    };
   }
 
-  static async deleteBySession(sessionId) {
-    await this.pool.query(`DELETE FROM ${this.tableName} WHERE session_id = $1`, [sessionId]);
+  /**
+   * Antes de regenerar: marca el estado ('pending'; null en el flujo antiguo) y DESPUÉS borra las recomendaciones, en
+   * una transacción. Nadie puede ver 'ready' con la lista vacía.
+   */
+  static async resetForRegeneration(sessionId, status) {
+    await withTransaction(async (client) => {
+      await client.query(
+        'UPDATE training_sessions SET recommendation_status = $2, recommendation_note = NULL WHERE session_id = $1', [sessionId, status]);
+      await client.query(`DELETE FROM ${this.tableName} WHERE session_id = $1`, [sessionId]);
+    });
+  }
+
+  /**
+   * Cierra una generación: guarda las recomendaciones y el estado final en la misma transacción. Si la sesión se editó
+   * mientras tanto (otros datos) u otra generación ya la cerró, el resultado está obsoleto y se descarta.
+   * @returns {Promise<object[]|null>} recomendaciones guardadas, o null si el resultado se descartó
+   */
+  static async finishGeneration(sessionId, { trainingData, inputs = [], status = null, note = null }) {
+    return withTransaction(async (client) => {
+      const { rows: [current] } = await client.query('SELECT * FROM training_sessions WHERE session_id = $1 FOR UPDATE', [sessionId]);
+      if (!current || current.recommendation_status !== 'pending' || !sameTrainingInputs(trainingDataFromSession(current), trainingData)) return null;
+      await client.query(`DELETE FROM ${this.tableName} WHERE session_id = $1`, [sessionId]);
+      const saved = await this.insertBatch(client, inputs);
+      await client.query('UPDATE training_sessions SET recommendation_status = $2, recommendation_note = $3 WHERE session_id = $1',
+        [sessionId, status ?? (saved.length ? 'ready' : 'none'), note ? String(note).slice(0, 1000) : null]);
+      return saved;
+    });
   }
 
   static VALID_TIMINGS = ['antes', 'durante', 'despues', 'diario'];
@@ -166,24 +202,26 @@ class Recommendation extends BaseModel {
   static async createRecommendationsBatch(inputs) {
     if (!inputs || inputs.length === 0) return [];
     try {
-      return await withTransaction(async (client) => {
-        const ids = [];
-        for (const input of inputs) {
-          await client.query('SAVEPOINT rec_item');
-          try {
-            ids.push(await this.insertRecommendation(client, input));
-            await client.query('RELEASE SAVEPOINT rec_item');
-          } catch (error) {
-            await client.query('ROLLBACK TO SAVEPOINT rec_item');
-            console.error(`Error creando recomendación para producto ${input.productId}:`, error.message);
-          }
-        }
-        return ids.length ? this.selectWithProduct(client, ids) : [];
-      });
+      return await withTransaction((client) => this.insertBatch(client, inputs));
     } catch (error) {
       console.error('Error en createRecommendationsBatch:', error);
       throw error;
     }
+  }
+
+  static async insertBatch(client, inputs) {
+    const ids = [];
+    for (const input of inputs) {
+      await client.query('SAVEPOINT rec_item');
+      try {
+        ids.push(await this.insertRecommendation(client, input));
+        await client.query('RELEASE SAVEPOINT rec_item');
+      } catch (error) {
+        await client.query('ROLLBACK TO SAVEPOINT rec_item');
+        console.error(`Error creando recomendación para producto ${input.productId}:`, error.message);
+      }
+    }
+    return ids.length ? this.selectWithProduct(client, ids) : [];
   }
 
   // Obtener productos recomendados (sin ORDER BY RAND: paginación por offset derivado del usuario)

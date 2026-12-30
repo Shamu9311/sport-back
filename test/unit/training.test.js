@@ -14,7 +14,7 @@ vi.mock('../../models/trainingSessionModel.js', () => ({
 
 vi.mock('../../models/recommendationModel.js', () => ({
   default: {
-    deleteBySession: vi.fn().mockResolvedValue(undefined),
+    resetForRegeneration: vi.fn().mockResolvedValue(undefined),
   },
 }));
 
@@ -100,7 +100,7 @@ describe('Sesiones de entrenamiento - unitarias', () => {
     const res = mockRes();
     await updateSession(req, res);
     expect(TrainingSession.updateSession).toHaveBeenCalledWith('3', { duration_min: 60 });
-    expect(Recommendation.deleteBySession).toHaveBeenCalledWith('3');
+    expect(Recommendation.resetForRegeneration).toHaveBeenCalledWith('3', process.env.USE_EVIDENCE_RAG === 'true' ? 'pending' : null);
     expect(res.status).toHaveBeenCalledWith(200);
   });
 
@@ -115,7 +115,7 @@ describe('Sesiones de entrenamiento - unitarias', () => {
     };
     const res = mockRes();
     await updateSession(req, res);
-    expect(Recommendation.deleteBySession).not.toHaveBeenCalled();
+    expect(Recommendation.resetForRegeneration).not.toHaveBeenCalled();
     expect(res.json.mock.calls[0][0].recommendationsRegenerating).toBe(false);
   });
 

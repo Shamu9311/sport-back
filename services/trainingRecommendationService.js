@@ -5,12 +5,10 @@ import { isEvidenceRagEnabled } from './evidenceRetrievalService.js';
 import { generateEvidenceRecommendations, toRecommendationInput } from './evidenceRecommendationService.js';
 import Feedback from '../models/feedbackModel.js';
 
-/** Estado de generación de la sesión (solo Evidence RAG; el flujo antiguo no lo usa). */
-async function setSessionStatus(sessionId, status, note = null) {
-  if (!sessionId) return;
+/** Inicio de la generación (solo Evidence RAG; el flujo antiguo no usa el estado). El final lo fija finishGeneration. */
+async function markPending(sessionId) {
   await User.pool.query(
-    'UPDATE training_sessions SET recommendation_status = $2, recommendation_note = $3 WHERE session_id = $1',
-    [sessionId, status, note ? String(note).slice(0, 1000) : null]
+    "UPDATE training_sessions SET recommendation_status = 'pending', recommendation_note = NULL WHERE session_id = $1", [sessionId]
   ).catch((e) => console.error('No se pudo actualizar el estado de recomendaciones:', e.message));
 }
 
@@ -19,7 +17,7 @@ export default class TrainingRecommendationService {
     const evidenceMode = isEvidenceRagEnabled();
     try {
       console.log(`Generando recomendaciones para usuario ${userId}, sesión ${sessionId}`);
-      if (evidenceMode) await setSessionStatus(sessionId, 'pending');
+      if (evidenceMode) await markPending(sessionId);
       
       // 1. Obtener el perfil del usuario
       const { rows: userProfile } = await User.pool.query(
@@ -71,7 +69,7 @@ export default class TrainingRecommendationService {
       
       if (!products || products.length === 0) {
         console.warn('No hay productos disponibles para recomendar');
-        if (evidenceMode) await setSessionStatus(sessionId, 'none', 'No hay productos candidatos para tu perfil.');
+        if (evidenceMode) await Recommendation.finishGeneration(sessionId, { trainingData, status: 'none', note: 'No hay productos candidatos para tu perfil.' });
         return [];
       }
 
@@ -156,7 +154,10 @@ export default class TrainingRecommendationService {
       
     } catch (error) {
       console.error('Error en generateTrainingRecommendations:', error);
-      if (evidenceMode) await setSessionStatus(sessionId, 'failed', 'No se pudieron generar las recomendaciones.');
+      if (evidenceMode) {
+        await Recommendation.finishGeneration(sessionId, { trainingData, status: 'failed', note: 'No se pudieron generar las recomendaciones.' })
+          .catch((e) => console.error('No se pudo actualizar el estado de recomendaciones:', e.message));
+      }
       // En caso de error, devolver un array vacío para no interrumpir el flujo
       return [];
     }
@@ -167,11 +168,14 @@ export default class TrainingRecommendationService {
     const positiveProductIds = userId ? await Feedback.getPositiveFeedbackProducts(userId).catch(() => []) : [];
     const result = await generateEvidenceRecommendations({ profile, trainingData, candidates, positiveProductIds });
     const inputs = result.recommendations.map((rec) => toRecommendationInput(rec, { userId, sessionId }));
-    const saved = await Recommendation.createRecommendationsBatch(inputs);
-    const note = saved.length
+    const note = inputs.length
       ? (result.sessionNotes || []).map((n) => n.text).join(' ') || null
       : result.omittedPhases.map((o) => `${o.timing}: ${o.reason}`).join(' | ') || result.llmReasoning;
-    await setSessionStatus(sessionId, saved.length ? 'ready' : 'none', note);
+    const saved = await Recommendation.finishGeneration(sessionId, { trainingData, inputs, note });
+    if (!saved) {
+      console.log(`Evidence RAG: resultado obsoleto descartado para la sesión ${sessionId} (la sesión cambió o ya se generó)`);
+      return [];
+    }
     console.log(`Evidence RAG (${result.mode}): ${saved.length} recomendación(es) para la sesión ${sessionId}`);
     return saved;
   }
